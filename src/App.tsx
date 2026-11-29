@@ -620,12 +620,21 @@ export default function App() {
       )}
 
       {/* Main Content Area */}
-      <main className="min-h-screen flex-1 bg-[linear-gradient(180deg,#f8faf7_0%,#f1f6f0_48%,#ffffff_100%)] pb-0">
+      <main className="min-h-screen flex-1 bg-[linear-gradient(180deg,#06381C_0%,#0A4A26_52%,#053223_100%)] pb-0">
         {!searchResults && (
           <>
             <CategoriesSection selectedCategory={selectedCategory} onSelectCategory={(catId) => setSelectedCategory(catId)} products={liveProducts} />
             {!categoryFilteredProducts && (
               <>
+
+            {/* Flash Sales banner and selected sale products appear before the main product catalogue. */}
+            <FlashSalesSection
+              products={flashSaleProducts}
+              activeFlashSale={activeFlashSale}
+              onAddToCart={handleAddToCart}
+              onBuyNow={handleBuyNow}
+              onViewDetails={(p) => setSelectedProductForDetail(p)}
+            />
 
             {/* Latest Products is shown first; product IDs are excluded from the full catalogue below. */}
             <NewProductsSection
@@ -655,13 +664,6 @@ export default function App() {
               )}
             </section>
 
-            <FlashSalesSection
-              products={flashSaleProducts}
-              activeFlashSale={activeFlashSale}
-              onAddToCart={handleAddToCart}
-              onBuyNow={handleBuyNow}
-              onViewDetails={(p) => setSelectedProductForDetail(p)}
-            />
             <PopularProductsSection
               products={homepagePopularProducts}
               onAddToCart={handleAddToCart}
