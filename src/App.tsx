@@ -601,9 +601,11 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="min-h-screen flex-1 bg-[linear-gradient(180deg,#f8faf7_0%,#f1f6f0_48%,#ffffff_100%)] pb-0">
-        {!searchResults && !categoryFilteredProducts && (
+        {!searchResults && (
           <>
             <CategoriesSection selectedCategory={selectedCategory} onSelectCategory={(catId) => setSelectedCategory(catId)} products={liveProducts} />
+            {!categoryFilteredProducts && (
+              <>
 
             {/* Full approved catalogue is the first product collection on the homepage. */}
             <section id="all-products-section" className="scroll-mt-24 mx-auto my-8 w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
@@ -664,6 +666,8 @@ export default function App() {
               onSelectCategory={setSelectedCategory}
             />
             <TrustBadges />
+              </>
+            )}
           </>
         )}
 
