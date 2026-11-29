@@ -1,7 +1,6 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { TopContactBar } from './components/TopContactBar';
 import { CategoriesSection } from './components/CategoriesSection';
-import { MobileBottomNav } from './components/MobileBottomNav';
 import { Header } from './components/Header';
 import { NavigationBar } from './components/NavigationBar';
 import { TrustBadges } from './components/TrustBadges';
@@ -34,7 +33,6 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [showAllProducts, setShowAllProducts] = useState(false);
   const [dismissedSpotlightId, setDismissedSpotlightId] = useState<string | null>(null);
 
   // Dynamic products list (only approved products appear on public marketplace)
@@ -602,10 +600,45 @@ export default function App() {
       )}
 
       {/* Main Content Area */}
-      <main className="min-h-screen flex-1 bg-[linear-gradient(180deg,#f8faf7_0%,#f1f6f0_48%,#ffffff_100%)] pb-20 md:pb-0">
+      <main className="min-h-screen flex-1 bg-[linear-gradient(180deg,#f8faf7_0%,#f1f6f0_48%,#ffffff_100%)] pb-0">
         {!searchResults && !categoryFilteredProducts && (
           <>
             <CategoriesSection selectedCategory={selectedCategory} onSelectCategory={(catId) => setSelectedCategory(catId)} products={liveProducts} />
+
+            {/* Full approved catalogue is the first product collection on the homepage. */}
+            <section id="all-products-section" className="scroll-mt-24 mx-auto my-8 w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
+              <div className="mb-5 rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm sm:p-5">
+                <div className="flex items-center gap-2">
+                  <span className="h-6 w-1.5 rounded-full bg-emerald-700" />
+                  <h2 className="text-xl font-black tracking-tight text-emerald-950 sm:text-2xl">All Products</h2>
+                </div>
+                <p className="ml-3 mt-1 text-xs font-medium text-slate-500 sm:text-sm">Browse all approved products from trusted sellers on Kasuwar Kanawa ({allProducts.length})</p>
+              </div>
+              {allProducts.length === 0 ? (
+                <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">No approved products are available yet.</div>
+              ) : (
+                <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+                  {allProducts.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      onAddToCart={handleAddToCart}
+                      onBuyNow={handleBuyNow}
+                      onViewDetails={(p) => setSelectedProductForDetail(p)}
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
+
+            {/* Latest admin-marked products appear after the full catalogue when available. */}
+            <NewProductsSection
+              products={newProducts}
+              onAddToCart={handleAddToCart}
+              onBuyNow={handleBuyNow}
+              onViewDetails={(p) => setSelectedProductForDetail(p)}
+            />
+
             <FlashSalesSection
               products={flashSaleProducts}
               activeFlashSale={activeFlashSale}
@@ -621,12 +654,6 @@ export default function App() {
             />
             <SpecialOffersSection
               products={specialOfferProducts}
-              onAddToCart={handleAddToCart}
-              onBuyNow={handleBuyNow}
-              onViewDetails={(p) => setSelectedProductForDetail(p)}
-            />
-            <NewProductsSection
-              products={homepageNewProducts}
               onAddToCart={handleAddToCart}
               onBuyNow={handleBuyNow}
               onViewDetails={(p) => setSelectedProductForDetail(p)}
@@ -726,56 +753,6 @@ export default function App() {
           </section>
         )}
 
-        {/* Full catalogue: compact recommendation row with an explicit expand action */}
-        {!searchResults && !categoryFilteredProducts && (
-          <section id="all-products-section" className="scroll-mt-24 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 my-10">
-            <div className="mb-5 flex flex-wrap items-end justify-between gap-3 rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm sm:p-5">
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="h-6 w-1.5 rounded-full bg-emerald-700" />
-                  <h2 className="text-xl font-black tracking-tight text-emerald-950 sm:text-2xl">All Products</h2>
-                </div>
-                <p className="ml-3 mt-1 text-xs font-medium text-slate-500 sm:text-sm">Browse all approved products from trusted sellers on Kasuwar Kanawa ({allProducts.length})</p>
-              </div>
-              {allProducts.length > 8 && (
-                <button
-                  type="button"
-                  onClick={() => setShowAllProducts((current) => !current)}
-                  className="rounded-full bg-emerald-700 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200"
-                  aria-expanded={showAllProducts}
-                >
-                  {showAllProducts ? 'Show Less' : 'View All Products'}
-                </button>
-              )}
-            </div>
-            {allProducts.length === 0 ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">No approved products are available yet.</div>
-            ) : (
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-                {(showAllProducts ? allProducts : allProducts.slice(0, 8)).map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    onAddToCart={handleAddToCart}
-                    onBuyNow={handleBuyNow}
-                    onViewDetails={(p) => setSelectedProductForDetail(p)}
-                  />
-                ))}
-              </div>
-            )}
-            {!showAllProducts && allProducts.length > 8 && (
-              <div className="mt-5 text-center">
-                <button
-                  type="button"
-                  onClick={() => setShowAllProducts(true)}
-                  className="rounded-lg border border-emerald-700 bg-white px-6 py-2.5 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50"
-                >
-                  See All {allProducts.length} Products
-                </button>
-              </div>
-            )}
-          </section>
-        )}
 
       </main>
 
@@ -883,8 +860,6 @@ export default function App() {
           }}
         />
       )}
-
-      <MobileBottomNav onHome={() => { setSelectedCategory('all'); setSearchQuery(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }} onOpenCart={() => setCartDrawerOpen(true)} onOpenAccount={() => { if (currentUser) { if (currentUser.accountType === 'seller') setSellerDashboardOpen(true); else if (currentUser.accountType === 'logistics') openLogisticsDashboard(); else if (currentUser.accountType === 'admin') openAdminPanel(); else setBuyerDashboardOpen(true); } else { setAuthInitialMode('login'); setAuthModalOpen(true); } }} />
 
       {/* 13. Footer with Kano Ribbon */}
       <Footer
