@@ -735,9 +735,9 @@ export default function App() {
                   <span className="h-6 w-1.5 rounded-full bg-emerald-700" />
                   <h2 className="text-xl font-black tracking-tight text-emerald-950 sm:text-2xl">All Products</h2>
                 </div>
-                <p className="ml-3 mt-1 text-xs font-medium text-slate-500 sm:text-sm">Browse approved products from trusted sellers on Kasuwar Kanawa ({homepageRecommendedProducts.length})</p>
+                <p className="ml-3 mt-1 text-xs font-medium text-slate-500 sm:text-sm">Browse all approved products from trusted sellers on Kasuwar Kanawa ({allProducts.length})</p>
               </div>
-              {homepageRecommendedProducts.length > 8 && (
+              {allProducts.length > 8 && (
                 <button
                   type="button"
                   onClick={() => setShowAllProducts((current) => !current)}
@@ -748,11 +748,11 @@ export default function App() {
                 </button>
               )}
             </div>
-            {homepageRecommendedProducts.length === 0 ? (
+            {allProducts.length === 0 ? (
               <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">No approved products are available yet.</div>
             ) : (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-                {(showAllProducts ? homepageRecommendedProducts : homepageRecommendedProducts.slice(0, 8)).map((product) => (
+                {(showAllProducts ? allProducts : allProducts.slice(0, 8)).map((product) => (
                   <ProductCard
                     key={product.id}
                     product={product}
@@ -763,14 +763,14 @@ export default function App() {
                 ))}
               </div>
             )}
-            {!showAllProducts && homepageRecommendedProducts.length > 8 && (
+            {!showAllProducts && allProducts.length > 8 && (
               <div className="mt-5 text-center">
                 <button
                   type="button"
                   onClick={() => setShowAllProducts(true)}
                   className="rounded-lg border border-emerald-700 bg-white px-6 py-2.5 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50"
                 >
-                  See All {homepageRecommendedProducts.length} Products
+                  See All {allProducts.length} Products
                 </button>
               </div>
             )}
