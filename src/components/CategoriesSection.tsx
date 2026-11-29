@@ -56,7 +56,7 @@ export const CategoriesSection: React.FC<Props> = ({ selectedCategory, onSelectC
 
       <nav
         aria-label="Product categories"
-        className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0"
+        className="sticky top-0 z-40 -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto bg-[#063b2a] px-4 py-3 pb-4 shadow-lg sm:mx-0 sm:px-0 sm:py-3"
       >
         {all.map((cat, index) => {
           const Icon = ICONS[cat.iconName] || ShoppingBasket;
