@@ -350,7 +350,9 @@ export default function App() {
     () => liveProducts.filter((p) => p.isNew).sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || '')).slice(0, 12),
     [liveProducts]
   );
-  const allProducts = useMemo(() => [...liveProducts].sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || '')), [liveProducts]);\n  // Keep Latest Products at the top and remove them from the All Products grid to avoid duplicate cards.\n  const catalogueWithoutLatest = useMemo(() => allProducts.filter((p) => !newProducts.some((latest) => latest.id === p.id)), [allProducts, newProducts]);
+  const allProducts = useMemo(() => [...liveProducts].sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || '')), [liveProducts]);
+  // Keep Latest Products at the top and remove them from the All Products grid to avoid duplicate cards.
+  const catalogueWithoutLatest = useMemo(() => allProducts.filter((p) => !newProducts.some((latest) => latest.id === p.id)), [allProducts, newProducts]);
   const specialOfferProducts = useMemo(
     () => liveProducts.filter((p) => (p.isSpecialOffer || (p.discountPercentage && p.discountPercentage >= 15)) && !p.isFlashSale),
     [liveProducts]
