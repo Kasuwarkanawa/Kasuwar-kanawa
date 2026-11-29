@@ -242,3 +242,10 @@ th { font-weight: 800; }
   .kasuwar-broadcast-window { overflow-x: auto; }
   .kasuwar-broadcast-group { white-space: normal; }
 }
+
+
+/* Preserve the deep-forest canvas behind homepage sections; keep their cards styled by their own utilities. */
+#root main {
+  background: transparent !important;
+  background-image: none !important;
+}
