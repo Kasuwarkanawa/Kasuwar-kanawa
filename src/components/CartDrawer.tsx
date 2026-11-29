@@ -82,19 +82,19 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           </div>
 
           {/* Kano Free Delivery Threshold Banner */}
-          <div className="p-3.5 bg-pink-50/90 border-b border-pink-100 text-xs">
+          <div className="p-3.5 bg-[#0b6846] border-b border-emerald-700 text-xs">
             {remainingForFree > 0 ? (
-              <p className="text-slate-700 font-medium">
+              <p className="text-green-50 font-medium">
                 Add <span className="font-bold text-[#E6007E]">{formatPrice(remainingForFree)}</span> more to qualify for{' '}
-                <strong className="text-emerald-700">FREE Kano Delivery!</strong>
+                <strong className="text-green-200">FREE Kano Delivery!</strong>
               </p>
             ) : (
-              <p className="text-emerald-700 font-bold flex items-center gap-1.5">
-                <Truck className="w-4 h-4 text-emerald-600 shrink-0" />
+              <p className="text-green-200 font-bold flex items-center gap-1.5">
+                <Truck className="w-4 h-4 text-green-300 shrink-0" />
                 <span>🎉 FREE Delivery Unlocked across Kano State!</span>
               </p>
             )}
-            <div className="w-full bg-slate-200 h-2 rounded-full mt-2 overflow-hidden">
+            <div className="w-full bg-[#063b2a] h-2 rounded-full mt-2 overflow-hidden">
               <div
                 className="bg-[#E6007E] h-full transition-all duration-300 rounded-full"
                 style={{ width: `${progressToFreeDelivery}%` }}
@@ -105,12 +105,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           {/* Cart Items List */}
           <div className="flex-1 overflow-y-auto p-4 space-y-3">
             {items.length === 0 ? (
-              <div className="h-full flex flex-col items-center justify-center text-center p-6 text-slate-500">
-                <div className="w-16 h-16 rounded-full bg-pink-50 flex items-center justify-center text-[#E6007E] mb-3">
+              <div className="h-full flex flex-col items-center justify-center text-center p-6 text-green-100">
+                <div className="w-16 h-16 rounded-full bg-[#063b2a] flex items-center justify-center text-[#E6007E] mb-3">
                   <ShoppingBag className="w-8 h-8 opacity-60" />
                 </div>
-                <h4 className="font-bold text-base text-slate-800">Your shopping cart is empty</h4>
-                <p className="text-xs text-slate-400 mt-1 max-w-xs">
+                <h4 className="font-bold text-base text-white">Your shopping cart is empty</h4>
+                <p className="text-xs text-green-100/80 mt-1 max-w-xs">
                   Discover flash sales, authentic Kano shadda, gadgets and special offers!
                 </p>
                 <button
@@ -131,7 +131,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-slate-50 transition-colors space-y-2.5"
+                    className="p-3.5 rounded-2xl border border-emerald-700 bg-[#0b6846] hover:bg-[#116b49] transition-colors space-y-2.5"
                   >
                     <div className="flex gap-3">
                       {/* Product Image */}
@@ -145,7 +145,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       {/* Product Details */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-1">
-                          <h4 className="text-xs font-bold text-slate-900 line-clamp-2 leading-tight">
+                          <h4 className="text-xs font-bold text-white line-clamp-2 leading-tight">
                             {item.product.name}
                           </h4>
                           <button
@@ -162,25 +162,25 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         {/* Selected Color, Size & Variation (Section 1) */}
                         <div className="flex flex-wrap gap-1.5 mt-1.5 text-[10px]">
                           {item.selectedColor && (
-                            <span className="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-slate-700 font-semibold">
-                              Selected design: <strong className="text-slate-900">{item.selectedColor}</strong>
+                            <span className="px-2 py-0.5 bg-[#063b2a] border border-emerald-700 rounded-md text-green-100 font-semibold">
+                              Selected design: <strong className="text-white">{item.selectedColor}</strong>
                             </span>
                           )}
                           {item.selectedSize && (
-                            <span className="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-slate-700 font-semibold">
-                              Size: <strong className="text-slate-900">{item.selectedSize}</strong>
+                            <span className="px-2 py-0.5 bg-[#063b2a] border border-emerald-700 rounded-md text-green-100 font-semibold">
+                              Size: <strong className="text-white">{item.selectedSize}</strong>
                             </span>
                           )}
                           {item.selectedVariation && (
-                            <span className="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-slate-700 font-semibold">
-                              Opt: <strong className="text-slate-900">{item.selectedVariation}</strong>
+                            <span className="px-2 py-0.5 bg-[#063b2a] border border-emerald-700 rounded-md text-green-100 font-semibold">
+                              Opt: <strong className="text-white">{item.selectedVariation}</strong>
                             </span>
                           )}
                         </div>
 
                         {/* Price & Discount */}
                         <div className="flex items-baseline gap-1.5 mt-2">
-                          <span className="text-xs font-black text-[#0B172E]">
+                          <span className="text-xs font-black text-white">
                             {formatPrice(item.product.price)}
                           </span>
                           {hasDiscount && (
@@ -198,24 +198,24 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     </div>
 
                     {/* Quantity Controls & Individual Product Total */}
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-200/60 text-xs">
+                    <div className="flex items-center justify-between pt-2 border-t border-emerald-700 text-xs">
                       {/* Quantity Management (- / +) */}
-                      <div className="flex items-center border border-slate-300 rounded-lg bg-white overflow-hidden shadow-2xs">
+                      <div className="flex items-center border border-emerald-700 rounded-lg bg-[#063b2a] overflow-hidden shadow-2xs">
                         <button
                           type="button"
                           onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
-                          className="px-2.5 py-1 hover:bg-slate-100 text-slate-700 font-bold transition-colors cursor-pointer"
+                          className="px-2.5 py-1 hover:bg-[#0b6846] text-green-100 font-bold transition-colors cursor-pointer"
                           aria-label="Decrease quantity"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="px-3 py-1 font-black text-slate-900 min-w-[28px] text-center text-xs">
+                        <span className="px-3 py-1 font-black text-white min-w-[28px] text-center text-xs">
                           {item.quantity}
                         </span>
                         <button
                           type="button"
                           onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
-                          className="px-2.5 py-1 hover:bg-slate-100 text-slate-700 font-bold transition-colors cursor-pointer"
+                          className="px-2.5 py-1 hover:bg-[#0b6846] text-green-100 font-bold transition-colors cursor-pointer"
                           aria-label="Increase quantity"
                         >
                           <Plus className="w-3 h-3" />
@@ -224,7 +224,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
                       {/* Individual Product Total */}
                       <div className="text-right">
-                        <span className="text-[10px] text-slate-400 block font-medium">Item Total</span>
+                        <span className="text-[10px] text-green-100/70 block font-medium">Item Total</span>
                         <span className="text-sm font-black text-[#E6007E] tabular-nums">
                           {formatPrice(itemTotal)}
                         </span>
@@ -238,36 +238,36 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
           {/* 3. AUTOMATIC PRICE CALCULATION SUMMARY & CHECKOUT BUTTON */}
           {items.length > 0 && (
-            <div className="p-4 sm:p-5 border-t border-slate-200 bg-white space-y-3.5 shadow-lg">
+            <div className="p-4 sm:p-5 border-t border-emerald-700 bg-[#063b2a] space-y-3.5 shadow-lg">
               {/* Detailed Breakdown */}
               <div className="space-y-1.5 text-xs">
-                <div className="flex justify-between text-slate-600">
+                <div className="flex justify-between text-green-100">
                   <span>Total Product Price:</span>
-                  <span className="font-bold text-slate-900 tabular-nums">{formatPrice(subtotal)}</span>
+                  <span className="font-bold text-white tabular-nums">{formatPrice(subtotal)}</span>
                 </div>
 
                 {totalDiscount > 0 && (
-                  <div className="flex justify-between text-emerald-700">
+                  <div className="flex justify-between text-green-200">
                     <span className="flex items-center gap-1">
-                      <Tag className="w-3.5 h-3.5 text-emerald-600" />
+                      <Tag className="w-3.5 h-3.5 text-green-300" />
                       <span>Product Discounts:</span>
                     </span>
                     <span className="font-bold tabular-nums">-{formatPrice(totalDiscount)}</span>
                   </div>
                 )}
 
-                <div className="flex justify-between text-slate-600">
+                <div className="flex justify-between text-green-100">
                   <span className="flex items-center gap-1">
                     <Truck className="w-3.5 h-3.5 text-slate-400" />
                     <span>Shipping Charge (Kano Delivery):</span>
                   </span>
-                  <span className={`font-bold tabular-nums ${shippingCharge === 0 ? 'text-emerald-600' : 'text-slate-900'}`}>
+                  <span className={`font-bold tabular-nums ${shippingCharge === 0 ? 'text-green-300' : 'text-white'}`}>
                     {shippingCharge === 0 ? 'FREE' : formatPrice(shippingCharge)}
                   </span>
                 </div>
 
-                <div className="pt-2 border-t border-slate-200 flex justify-between items-baseline">
-                  <span className="text-xs font-black text-slate-900 uppercase tracking-wider">
+                <div className="pt-2 border-t border-emerald-700 flex justify-between items-baseline">
+                  <span className="text-xs font-black text-white uppercase tracking-wider">
                     Final Order Total:
                   </span>
                   <span className="text-xl font-black text-[#E6007E] tabular-nums">
@@ -290,7 +290,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              <div className="text-[10px] text-slate-400 text-center flex items-center justify-center gap-1">
+              <div className="text-[10px] text-green-100/70 text-center flex items-center justify-center gap-1">
                 <span>🔒 Secure checkout • OPay Bank Transfer & Cash on Delivery supported</span>
               </div>
             </div>
