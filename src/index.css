@@ -274,17 +274,17 @@ input:focus, select:focus, textarea:focus {
   border-color: var(--kk-green) !important;
   box-shadow: 0 0 0 3px rgba(8,122,53,.12) !important;
 }
-button.bg-\\[\\#087A35\\], a.bg-\\[\\#087A35\\] { background: linear-gradient(135deg,var(--kk-green),var(--kk-green-dark)); }
-button.bg-\\[\\#E6007E\\], .bg-\\[\\#E6007E\\] { background-color: var(--kk-green) !important; }
-.text-\\[\\#E6007E\\], .text-pink-600, .text-pink-700 { color: var(--kk-green) !important; }
-.border-\\[\\#E6007E\\], .border-pink-200, .border-pink-100 { border-color: #cfe3d2 !important; }
-.bg-pink-50, .bg-pink-50\\/60, .bg-pink-50\\/90 { background-color: #f0f8f0 !important; }
+button[class~="bg-[#087A35]"], a[class~="bg-[#087A35]"] { background: linear-gradient(135deg,var(--kk-green),var(--kk-green-dark)); }
+button[class~="bg-[#E6007E]"], [class~="bg-[#E6007E]"] { background-color: var(--kk-green) !important; }
+[class~="text-[#E6007E]"], .text-pink-600, .text-pink-700 { color: var(--kk-green) !important; }
+[class~="border-[#E6007E]"], .border-pink-200, .border-pink-100 { border-color: #cfe3d2 !important; }
+.bg-pink-50, [class~="bg-pink-50/60"], [class~="bg-pink-50/90"] { background-color: #f0f8f0 !important; }
 .text-pink-200 { color: #d9f2df !important; }
-.bg-\\[\\#0B172E\\] { background: linear-gradient(135deg,#075b2c,#103d27) !important; }
-.border-\\[\\#1b2b4e\\] { border-color: rgba(255,255,255,.14) !important; }
-main .from-\\[\\#E6007E\\] { --tw-gradient-from: #087a35 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(8 122 53 / 0) var(--tw-gradient-to-position) !important; }
-main .via-\\[\\#FF007F\\] { --tw-gradient-via: #d6a52b var(--tw-gradient-via-position) !important; }
-main .to-\\[\\#0B172E\\] { --tw-gradient-to: #064426 var(--tw-gradient-to-position) !important; }
+[class~="bg-[#0B172E]"] { background: linear-gradient(135deg,#075b2c,#103d27) !important; }
+[class~="border-[#1b2b4e]"] { border-color: rgba(255,255,255,.14) !important; }
+main [class~="from-[#E6007E]"] { --tw-gradient-from: #087a35 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(8 122 53 / 0) var(--tw-gradient-to-position) !important; }
+main [class~="via-[#FF007F]"] { --tw-gradient-via: #d6a52b var(--tw-gradient-via-position) !important; }
+main [class~="to-[#0B172E]"] { --tw-gradient-to: #064426 var(--tw-gradient-to-position) !important; }
 
 /* Consistent elevated workspaces for every account area and modal. */
 .fixed.inset-0 > .fixed, .fixed.inset-0 > div > .fixed,
