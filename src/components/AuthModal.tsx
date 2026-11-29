@@ -160,7 +160,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       {/* Backdrop */}
       <div onClick={onClose} className="fixed inset-0 bg-[#031b14]/80 backdrop-blur-md transition-opacity" />
 
-      <div className="relative z-10 w-full max-w-xl overflow-hidden rounded-[26px] border border-emerald-100 bg-[#f8faf7] shadow-2xl animate-in zoom-in-95 duration-200">
+      <div data-kk-auth-modal className="relative z-10 w-full max-w-xl overflow-hidden rounded-[26px] border border-emerald-100 bg-[#f8faf7] shadow-2xl animate-in zoom-in-95 duration-200">
         {/* Header */}
         <div className="flex items-center justify-between bg-gradient-to-r from-[#063b2a] to-[#0b6846] p-4 text-white shadow-md sm:p-6">
           <div className="flex items-center gap-2.5">
@@ -197,6 +197,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 setMode('login');
                 setError(null);
               }}
+              data-kk-auth-tab={mode === 'login' ? 'active' : 'inactive'}
               className={`flex-1 py-3 text-center transition-colors cursor-pointer ${
                 mode === 'login'
                   ? 'bg-white text-[#E6007E] border-b-2 border-[#E6007E]'
@@ -213,6 +214,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 setRegistrationComplete(false);
                 setError(null);
               }}
+              data-kk-auth-tab={mode === 'register' ? 'active' : 'inactive'}
               className={`flex-1 py-3 text-center transition-colors cursor-pointer ${
                 mode === 'register'
                   ? 'bg-white text-[#E6007E] border-b-2 border-[#E6007E]'
@@ -386,6 +388,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <button
                     type="button"
                     onClick={() => { setAccountType('buyer'); if (!registrationLanguage) setRegistrationComplete(false); }}
+                    data-kk-account-selected={accountType === 'buyer'}
                     className={`p-3 rounded-xl border text-xs font-bold flex items-center gap-2 cursor-pointer transition-all ${
                       accountType === 'buyer'
                         ? 'border-[#E6007E] bg-pink-50 text-[#E6007E] ring-1 ring-[#E6007E]'
@@ -402,6 +405,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <button
                     type="button"
                     onClick={() => { setAccountType('seller'); if (!registrationLanguage) setRegistrationComplete(false); }}
+                    data-kk-account-selected={accountType === 'seller'}
                     className={`p-3 rounded-xl border text-xs font-bold flex items-center gap-2 cursor-pointer transition-all ${
                       accountType === 'seller'
                         ? 'border-[#E6007E] bg-pink-50 text-[#E6007E] ring-1 ring-[#E6007E]'
@@ -418,6 +422,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <button
                     type="button"
                     onClick={() => { setAccountType('logistics'); setRegistrationLanguage(null); }}
+                    data-kk-account-selected={accountType === 'logistics'}
                     className={`p-3 rounded-xl border text-xs font-bold flex items-center gap-2 cursor-pointer transition-all ${
                       accountType === 'logistics'
                         ? 'border-[#E6007E] bg-pink-50 text-[#E6007E] ring-1 ring-[#E6007E]'

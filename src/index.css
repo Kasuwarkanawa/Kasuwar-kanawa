@@ -10,1847 +10,235 @@
   --color-forest-gold: #EAB308;
 }
 
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+:root {
+  color-scheme: dark;
+  --kk-canvas: #053223;
+  --kk-surface: #0A4A26;
+  --kk-surface-raised: #0E5A30;
+  --kk-input: #042914;
+  --kk-gold: #EAB308;
+  --kk-ivory: #FCF8E8;
+  --kk-muted: #B8D1C2;
+  --kk-border: rgba(255,255,255,.16);
 }
 
-img,
-video,
-svg {
-  max-width: 100%;
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { min-height: 100%; width: 100%; min-width: 0; }
+html { scroll-behavior: smooth; background: var(--kk-canvas); }
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: #F4FFF6;
+  background: var(--kk-canvas);
+  overflow-x: hidden;
 }
-
-@media (max-width: 639px) {
-  html,
-  body,
-  #root {
-    width: 100%;
-    min-width: 0;
-  }
-
-  /* Make page-level flex and grid children shrink to the available viewport. */
-  #root > div,
-  main,
-  main section,
-  main section > *,
-  main section .grid,
-  main section .grid > *,
-  main section .flex,
-  main section .flex > *,
-  header,
-  header > div,
-  header > div > div,
-  header a,
-  header form,
-  nav,
-  nav > div,
-  nav [class*='md:hidden'] {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  /* Keep product grids at exactly two columns on narrow Android screens. */
-  main .grid.grid-cols-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* Allow long content to wrap instead of defining an oversized min-content width. */
-  main h1,
-  main h2,
-  main h3,
-  main h4,
-  main p,
-  a[href^='mailto:'] {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  main section [class*='aspect-'] {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  /* Keep the toast within the viewport on narrow phones. */
-  #root > div > .fixed.bottom-6.right-6 {
-    right: 0.75rem;
-    left: 0.75rem;
-    width: auto;
-    max-width: calc(100vw - 1.5rem);
-  }
-
-  /* Authentication dialog and form stay inside the viewport with vertical scrolling. */
-  [class*='max-w-lg'] {
-    width: calc(100vw - 1rem);
-    max-width: 32rem;
-    max-height: calc(100svh - 1rem);
-    min-width: 0;
-  }
-
-  [class*='max-w-lg'] [class*='max-h-[80vh]'] {
-    max-height: calc(100svh - 9rem);
-    min-width: 0;
-    overflow-x: clip;
-    overscroll-behavior: contain;
-  }
-
-  [class*='max-w-lg'] [class*='grid-cols-3'] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  [class*='max-w-lg'] input,
-  [class*='max-w-lg'] select,
-  [class*='max-w-lg'] textarea,
-  [class*='max-w-lg'] button {
-    min-width: 0;
-    max-width: 100%;
-  }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23EAB308' stroke-width='4'%3E%3Cpath d='M50 5L62 36 92 15 85 47 98 50 85 53 92 85 62 64 50 95 38 64 8 85 15 53 2 50 15 47 8 15 38 36Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 190px 190px;
 }
+#root { position: relative; z-index: 1; }
+img, video, svg { max-width: 100%; }
+header {
+  color: #F4FFF6;
+  background: var(--kk-canvas);
+  border-color: var(--kk-border);
+}
+main { min-width: 0; color: #F4FFF6; }
+main section { min-width: 0; scroll-margin-top: 6rem; }
+main section > h2, main section h2 { letter-spacing: -.025em; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible {
+  outline: 3px solid rgba(234,179,8,.8);
+  outline-offset: 2px;
+}
+input, select, textarea { min-width: 0; max-width: 100%; }
+input::placeholder, textarea::placeholder { opacity: 1; }
+table { border-collapse: separate; border-spacing: 0; }
+th { font-weight: 800; }
 
-/* The Product Details dialog stacks its gallery and information through tablet widths. */
 @media (max-width: 767px) {
-  [class*='max-h-[92vh]'] {
+  html, body, #root { width: 100%; min-width: 0; }
+  #root > div, main, main section, main section > *,
+  main section .grid, main section .grid > *,
+  main section .flex, main section .flex > *,
+  header, header > div, header > div > div,
+  header a, header form, nav, nav > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+  main { padding-bottom: max(5.5rem, env(safe-area-inset-bottom)); }
+  main section { scroll-margin-top: 1rem; }
+  main .grid.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main h1, main h2, main h3, main h4, main p,
+  main a[href^="mailto:"] { min-width: 0; overflow-wrap: anywhere; }
+  main section [class*="aspect-"] { width: 100%; max-width: 100%; }
+  nav[aria-label="Mobile quick navigation"] {
+    background: rgba(5,50,35,.97) !important;
+    border-top: 1px solid var(--kk-border) !important;
+    color: #F4FFF6 !important;
+    box-shadow: 0 -8px 28px rgba(0,0,0,.18);
+    backdrop-filter: blur(16px);
+  }
+  nav[aria-label="Mobile quick navigation"] button,
+  nav[aria-label="Mobile quick navigation"] a { color: #E4F5E8; }
+  [class*="max-h-[92vh]"] {
     width: calc(100vw - 1rem);
     max-width: 56rem;
     max-height: calc(100svh - 1rem);
     margin-block: 0;
     min-width: 0;
   }
-
-  [class*='max-h-[92vh]'] > [class*='overflow-y-auto'] {
+  [class*="max-h-[92vh]"] > [class*="overflow-y-auto"] {
     min-width: 0;
     min-height: 0;
     overflow-x: clip;
     overscroll-behavior: contain;
   }
-
-  [class*='max-h-[92vh]'] > [class*='overflow-y-auto'] > .grid {
-    /* Do not override the component's grid-cols-1 with a forced two-column layout. */
+  [class*="max-h-[92vh]"] > [class*="overflow-y-auto"] > .grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
-
-  [class*='max-h-[92vh]'] > [class*='overflow-y-auto'] > .grid > * {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  /* Bound the product gallery height and show the full image without distortion. */
-  [class*='max-h-[92vh]'] [class*='aspect-square'] {
+  [class*="max-h-[92vh]"] [class*="aspect-square"] {
     width: 100%;
     max-width: 100%;
     max-height: 35svh;
     aspect-ratio: 4 / 3;
   }
-
-  [class*='max-h-[92vh]'] [class*='aspect-square'] > img {
+  [class*="max-h-[92vh]"] [class*="aspect-square"] > img {
     display: block;
     width: 100%;
-    max-width: 100%;
     height: 100%;
     object-fit: contain;
   }
-
-  [class*='max-h-[92vh]'] [class*='overflow-x-auto'] {
+  [class*="max-h-[92vh]"] [class*="overflow-x-auto"] {
     width: 100%;
     max-width: 100%;
     overscroll-behavior-x: contain;
   }
-
-  [class*='max-h-[92vh]'] [class*='overflow-x-auto'] > button {
-    flex: 0 0 auto;
-  }
-
-  /* Wrap seller name and phone rather than squeezing or widening the modal. */
-  [class*='max-h-[92vh]'] > [class*='overflow-y-auto'] > .grid > div:first-child > div:last-child > div {
-    min-width: 0;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 0.25rem 0.75rem;
-  }
-
-  [class*='max-h-[92vh]'] > [class*='overflow-y-auto'] > .grid > div:first-child > div:last-child > div > :last-child {
-    min-width: 0;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-  }
-
-  [class*='max-h-[92vh]'] [class*='bg-pink-50/60'] {
-    min-width: 0;
-    flex-wrap: wrap;
-    gap: 0.5rem 0.75rem;
-  }
-
-  [class*='max-h-[92vh]'] h1,
-  [class*='max-h-[92vh]'] h3,
-  [class*='max-h-[92vh]'] p,
-  [class*='max-h-[92vh]'] span,
-  [class*='max-h-[92vh]'] a {
+  [class*="max-h-[92vh]"] [class*="overflow-x-auto"] > button { flex: 0 0 auto; }
+  [class*="max-h-[92vh]"] h1,
+  [class*="max-h-[92vh]"] h3,
+  [class*="max-h-[92vh]"] p,
+  [class*="max-h-[92vh]"] span,
+  [class*="max-h-[92vh]"] a {
     min-width: 0;
     overflow-wrap: anywhere;
   }
-
-  [class*='max-h-[92vh]'] button,
-  [class*='max-h-[92vh]'] a,
-  [class*='max-h-[92vh]'] input,
-  [class*='max-h-[92vh]'] select,
-  [class*='max-h-[92vh]'] textarea {
-    max-width: 100%;
-  }
+  [class*="max-h-[92vh]"] button,
+  [class*="max-h-[92vh]"] a,
+  [class*="max-h-[92vh]"] input,
+  [class*="max-h-[92vh]"] select,
+  [class*="max-h-[92vh]"] textarea { max-width: 100%; }
 }
-
-/* On extra-narrow phones, stack purchase actions instead of compressing their labels. */
 @media (max-width: 359px) {
-  [class*='max-h-[92vh]'] > [class*='overflow-y-auto'] > .grid > div:last-child > div:last-child > .grid {
+  [class*="max-h-[92vh]"] > [class*="overflow-y-auto"] > .grid > div:last-child > div:last-child > .grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* AREWA emblem watermark pattern. */
-body { background-color: #f8fafc; }
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .065;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23078b25' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M50 5L62 36 92 15 85 47 98 50 85 53 92 85 62 64 50 95 38 64 8 85 15 53 2 50 15 47 8 15 38 36Z M38 36L62 64 M62 36L38 64 M15 47L85 53 M50 5L50 95'/%3E%3C/g%3E%3C/svg%3E");
-  background-repeat: repeat; background-size: 150px 150px; background-position: 20px 20px;
-}
-#root { position: relative; z-index: 1; }
-
-
-/* Kasuwar Kanawa mobile-first green marketplace theme */
-html, body { background: #f8faf8; }
-@media (max-width: 767px) {
-  main { padding-bottom: 5.25rem; }
-  main section { scroll-margin-top: 1rem; }
-}
-header { border-color: #e5eee7 !important; }
-header .text-\[\#0B172E\] { color: #075b2c !important; }
-main .text-\[\#E6007E\], main .text-\[\#0B172E\] { color: #087a35 !important; }
-main .bg-\[\#E6007E\] { background-color: #087a35 !important; }
-main .border-\[\#E6007E\] { border-color: #087a35 !important; }
-main .ring-\[\#E6007E\] { --tw-ring-color: #087a35 !important; }
-main .from-\[\#E6007E\] { --tw-gradient-from: #087a35 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(8 122 53 / 0) var(--tw-gradient-to-position) !important; }
-main .via-\[\#FF007F\] { --tw-gradient-via: #16a34a var(--tw-gradient-via-position) !important; }
-main .to-\[\#0B172E\] { --tw-gradient-to: #064e3b var(--tw-gradient-to-position) !important; }
-
-
-/* KASUWAR KANAWA — unified marketplace design system (storefront + buyer + seller + admin + logistics) */
-:root {
-  --kk-green: #087a35;
-  --kk-green-dark: #075b2c;
-  --kk-green-deep: #064426;
-  --kk-gold: #d6a52b;
-  --kk-gold-soft: #fff6dc;
-  --kk-ink: #10251b;
-  --kk-muted: #64756a;
-  --kk-line: #e2ebe4;
-  --kk-surface: #ffffff;
-  --kk-canvas: #f4f8f4;
-}
-html { scroll-behavior: smooth; background: var(--kk-canvas); }
-body { color: var(--kk-ink); background: linear-gradient(180deg,#f8fbf7 0%,#f1f7f1 100%); }
-body::before { opacity: .018; background-size: 190px 190px; }
-#root { min-height: 100vh; }
-header { background: rgba(255,255,255,.97) !important; border-bottom: 1px solid var(--kk-line) !important; box-shadow: 0 5px 24px rgba(10,60,30,.055) !important; backdrop-filter: blur(14px); }
-header > div { max-width: 1440px; }
-main { color: var(--kk-ink); }
-main section { scroll-margin-top: 6rem; }
-main section > h2, main section h2 { letter-spacing: -.025em; }
-main section .rounded-2xl, main section .rounded-3xl { border-color: var(--kk-line); }
-main section .shadow-lg, main section .shadow-xl { box-shadow: 0 10px 30px rgba(12,55,28,.075); }
-main section .bg-white { background-color: #fff; }
-main section button, [role="dialog"] button { transition: background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease; }
-main section button:active, [role="dialog"] button:active { transform: translateY(1px); }
-main section input, main section select, main section textarea,
-[role="dialog"] input, [role="dialog"] select, [role="dialog"] textarea,
-input, select, textarea {
-  border-color: #dce8de;
-  border-radius: 12px;
-}
-input:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: var(--kk-green) !important;
-  box-shadow: 0 0 0 3px rgba(8,122,53,.12) !important;
-}
-button[class~="bg-[#087A35]"], a[class~="bg-[#087A35]"] { background: linear-gradient(135deg,var(--kk-green),var(--kk-green-dark)); }
-button[class~="bg-[#E6007E]"], [class~="bg-[#E6007E]"] { background-color: var(--kk-green) !important; }
-[class~="text-[#E6007E]"], .text-pink-600, .text-pink-700 { color: var(--kk-green) !important; }
-[class~="border-[#E6007E]"], .border-pink-200, .border-pink-100 { border-color: #cfe3d2 !important; }
-.bg-pink-50, [class~="bg-pink-50/60"], [class~="bg-pink-50/90"] { background-color: #f0f8f0 !important; }
-.text-pink-200 { color: #d9f2df !important; }
-[class~="bg-[#0B172E]"] { background: linear-gradient(135deg,#075b2c,#103d27) !important; }
-[class~="border-[#1b2b4e]"] { border-color: rgba(255,255,255,.14) !important; }
-main [class~="from-[#E6007E]"] { --tw-gradient-from: #087a35 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(8 122 53 / 0) var(--tw-gradient-to-position) !important; }
-main [class~="via-[#FF007F]"] { --tw-gradient-via: #d6a52b var(--tw-gradient-via-position) !important; }
-main [class~="to-[#0B172E]"] { --tw-gradient-to: #064426 var(--tw-gradient-to-position) !important; }
-
-/* Consistent elevated workspaces for every account area and modal. */
-.fixed.inset-0 > .fixed, .fixed.inset-0 > div > .fixed,
-[class*="max-h-[92vh]"], [class*="max-h-[90vh]"],
-[class*="max-h-[95vh]"] {
-  border: 1px solid rgba(214,165,43,.24);
-  border-radius: 22px;
-  box-shadow: 0 24px 80px rgba(5,40,20,.22);
-}
-[class*="bg-[#0B172E]"], [class*="bg-[#0b172e]"] {
-  background: linear-gradient(135deg,#075b2c,#103d27) !important;
-}
-[class*="bg-pink-50"] { background-color: #f0f8f0; }
-[class*="text-pink-"] { color: var(--kk-green); }
-[class*="border-pink-"] { border-color: #d6e8d8; }
-
-/* Shared dashboard surfaces, tables, tabs, and data panels. */
-[class*="rounded-xl"][class*="border"], [class*="rounded-2xl"][class*="border"],
-[class*="rounded-3xl"][class*="border"] { border-color: var(--kk-line); }
-table { border-collapse: separate; border-spacing: 0; }
-th { color: #315b40; background: #eff7ef; font-weight: 800; }
-td, th { border-color: var(--kk-line); }
-hr { border-color: var(--kk-line); }
-label { color: #365542; font-weight: 600; }
-button:focus-visible, a:focus-visible { outline: 3px solid rgba(214,165,43,.55); outline-offset: 2px; }
-
-/* Mobile marketplace shell and bottom navigation. */
-@media (max-width: 767px) {
-  body { background: #f4f8f4; }
-  main { padding-bottom: max(5.5rem, env(safe-area-inset-bottom)); }
-  header { position: relative; }
-  main section { margin-inline: auto; }
-  nav[aria-label="Mobile quick navigation"] {
-    background: rgba(255,255,255,.97) !important;
-    border-top: 1px solid #dce9dd !important;
-    box-shadow: 0 -8px 28px rgba(7,65,31,.12) !important;
-    padding-top: 9px;
-    backdrop-filter: blur(18px);
-  }
-  nav[aria-label="Mobile quick navigation"] button,
-  nav[aria-label="Mobile quick navigation"] a { color: #627468; }
-  nav[aria-label="Mobile quick navigation"] button:first-child { color: var(--kk-green); }
-  nav[aria-label="Mobile quick navigation"] svg { stroke-width: 2.2; }
-  [class*="max-h-[92vh]"], [class*="max-h-[90vh]"] { border-radius: 18px; }
-}
-@media (min-width: 768px) {
-  main { padding-bottom: 2rem; }
-}
-
-
-/* KASUWAR KANAWA — exact footer green across the entire site */
-:root {
-  --kk-site-background: #053223;
-}
-html, body {
-  min-height: 100%;
-  background: var(--kk-site-background) !important;
-  background-image: none !important;
-}
-body {
-  min-height: 100vh;
-  color: #f4fff6;
-}
-#root, main, main > div, main section {
-  min-height: 0;
-  background-color: transparent !important;
-  background-image: none !important;
-  color: #f4fff6;
-}
-header {
-  color: #f4fff6 !important;
-  background: var(--kk-site-background) !important;
-  border-color: rgba(255,255,255,.16) !important;
-  box-shadow: none !important;
-}
-header [class~="text-[#0B172E]"],
-header [class*="text-slate-"],
-header [class*="text-gray-"] {
-  color: #f4fff6 !important;
-}
-body::before {
-  opacity: .025;
-  background-size: 190px 190px;
-}
-@media (max-width: 767px) {
-  body { background: var(--kk-site-background) !important; }
-  nav[aria-label="Mobile quick navigation"] {
-    color: #f4fff6 !important;
-    background: var(--kk-site-background) !important;
-    border-top-color: rgba(255,255,255,.18) !important;
-    box-shadow: none !important;
-  }
-  nav[aria-label="Mobile quick navigation"] button,
-  nav[aria-label="Mobile quick navigation"] a {
-    color: #e4f5e8 !important;
-  }
-  nav[aria-label="Mobile quick navigation"] button:first-child {
-    color: #f2c85b !important;
-  }
-}
-
-
-/* Readability pass for dark-green canvas: keep dark text off dark surfaces. */
-:root {
-  --kk-text-primary: #f4fff6;
-  --kk-text-secondary: #c4d8cc;
-  --kk-text-muted: #a9c2b3;
-  --kk-gold: #f2d27a;
-}
-/* Main content headings and dark navy labels become high-contrast ivory. */
-main :is(h1,h2,h3,h4,h5,h6),
-main [class~="text-[#0B172E]"], main [class*="text-slate-900"],
-main [class*="text-slate-800"], main [class*="text-gray-900"],
-main [class*="text-gray-800"] {
-  color: var(--kk-text-primary) !important;
-}
-/* Muted descriptions and helper copy on transparent green sections. */
-main p, main small,
-main [class*="text-slate-500"], main [class*="text-slate-600"],
-main [class*="text-gray-500"], main [class*="text-gray-600"] {
-  color: var(--kk-text-secondary) !important;
-}
-/* Keep text on white/light cards readable with dark ink. */
-main :is(h1,h2,h3,h4,h5,h6,p,small,span,a,div,label):is(.bg-white *, [class*="bg-white"] *, [class*="bg-[#fff"] *, [class*="bg-[#f"] *) {
-  color: #0B172E !important;
-}
-/* Gold/bright-green accents remain visible against the dark canvas. */
-main [class*="text-[#D6A52B]"], main [class*="text-amber-"],
-main [class*="text-yellow-"] { color: var(--kk-gold) !important; }
-main [class*="text-[#087A35]"] { color: #57d58a !important; }
-main [class*="text-[#0B172E]"] { color: var(--kk-text-primary) !important; }
-
-
-/* Final high-contrast overrides for dark-green marketplace sections */
-#root main #categories-section h2,
-#root main #categories-section button > span:nth-of-type(2) {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-}
-#root main #categories-section > div:first-child > div > p:first-child,
-#root main [class*="uppercase"][class*="tracking-"] {
-  color: #f2d27a !important;
-  -webkit-text-fill-color: #f2d27a !important;
-}
-#root main #categories-section > div:first-child > div > p:nth-of-type(2),
-#root main #categories-section button > span:nth-of-type(3) {
-  color: #d5e7dc !important;
-  -webkit-text-fill-color: #d5e7dc !important;
-}
-/* Dark green/navy utility text must not remain on transparent green surfaces. */
-#root main [class*="text-slate-950"],
-#root main [class*="text-slate-900"],
-#root main [class*="text-slate-800"],
-#root main [class*="text-gray-950"],
-#root main [class*="text-gray-900"],
-#root main [class*="text-gray-800"],
-#root main [class*="text-[#13622B]"],
-#root main [class*="text-[#0B172E]"] {
-  color: #f4fff6 !important;
-  -webkit-text-fill-color: #f4fff6 !important;
-}
-/* Restore dark ink on explicitly light cards and controls. */
-#root main [class*="bg-white"] [class*="text-slate-950"],
-#root main [class*="bg-white"] [class*="text-slate-900"],
-#root main [class*="bg-white"] [class*="text-[#13622B]"],
-#root main [class*="bg-white"] [class*="text-[#0B172E]"] {
-  color: #123b27 !important;
-  -webkit-text-fill-color: #123b27 !important;
-}
-
-
-/* Contrast repair: dark text on every pale/white control over the dark-green canvas. */
-header input,
-header input[type="search"] {
-  color: #173a25 !important;
-  -webkit-text-fill-color: #173a25 !important;
-  background-color: #f8fafc !important;
-}
-header input::placeholder,
-header input[type="search"]::placeholder {
-  color: #64748b !important;
-  -webkit-text-fill-color: #64748b !important;
-  opacity: 1 !important;
-}
-header nav[aria-label="Main navigation"] a,
-header nav[aria-label="Main navigation"] button {
-  color: #263b30 !important;
-  -webkit-text-fill-color: #263b30 !important;
-}
-header nav[aria-label="Main navigation"] a *,
-header nav[aria-label="Main navigation"] button * {
-  -webkit-text-fill-color: currentColor;
-}
-#root main #categories-section > div:first-child > button {
-  color: #17452b !important;
-  -webkit-text-fill-color: #17452b !important;
-}
-#root main #popular-products-section span.bg-amber-50,
-#root main #popular-products-section span.bg-amber-50 * {
-  color: #854d0e !important;
-  -webkit-text-fill-color: #854d0e !important;
-}
-#root main #popular-products-section .text-emerald-700 {
-  color: #f2d27a !important;
-  -webkit-text-fill-color: #f2d27a !important;
-}
-
-
-/* Seller Add/Edit Product: force readable form controls on the dark site theme. */
-.seller-product-form input:not([type="file"]),
-.seller-product-form select,
-.seller-product-form textarea {
-  color: #0f172a !important;
-  -webkit-text-fill-color: #0f172a !important;
-  background-color: #ffffff !important;
-  caret-color: #0f172a !important;
+/* Authentication modal: a deliberately light, readable form on the forest canvas. */
+[data-kk-auth-modal] {
+  color: #173A25 !important;
+  background: #F8FAF7 !important;
   color-scheme: light;
 }
-.seller-product-form input::placeholder,
-.seller-product-form textarea::placeholder {
-  color: #64748b !important;
-  -webkit-text-fill-color: #64748b !important;
-  opacity: 1 !important;
+[data-kk-auth-modal] [data-kk-auth-content] {
+  color: #173A25 !important;
+  background: #F8FAF7 !important;
 }
-.seller-product-form select option {
-  color: #0f172a !important;
-  background-color: #ffffff !important;
+[data-kk-auth-modal] label,
+[data-kk-auth-modal] p,
+[data-kk-auth-modal] h2,
+[data-kk-auth-modal] h3,
+[data-kk-auth-modal] .text-slate-500,
+[data-kk-auth-modal] .text-slate-600,
+[data-kk-auth-modal] .text-slate-700 {
+  color: #244A34 !important;
+  -webkit-text-fill-color: #244A34 !important;
 }
-
-
-/* ==========================================================
-   KASUWAR KANAWA — DEEP FOREST GREEN DESIGN SYSTEM
-   Global tokens and shared surfaces for storefront, auth,
-   buyer, seller, logistics and admin workspaces.
-   ========================================================== */
-:root {
-  color-scheme: dark;
-  --kk-canvas: #06381C;
-  --kk-surface: #0A4A26;
-  --kk-surface-raised: #0E5A30;
-  --kk-surface-input: #042914;
-  --kk-border: rgba(255,255,255,.14);
-  --kk-text: #FFFFFF;
-  --kk-text-soft: #F4F7F5;
-  --kk-text-muted: #B8D1C2;
-  --kk-cream: #FCF8E8;
-  --kk-gold: #EAB308;
-  --kk-focus: #34D399;
-}
-html, body, #root {
-  min-height: 100%;
-  background: var(--kk-canvas) !important;
-  color: var(--kk-text-soft);
-}
-body {
-  min-height: 100vh;
-  background-image: none !important;
-  color: var(--kk-text-soft) !important;
-}
-#root { min-height: 100vh; }
-#root::before { pointer-events: none; }
-
-/* Main canvas: keep page wrappers transparent so the same forest canvas
-   continues behind every route, dashboard and authentication screen. */
-#root main, #root main > div, #root main > section,
-#root [data-dashboard], #root [data-page],
-#root .min-h-screen, #root .min-h-\[100vh\] {
-  background-color: transparent;
-  color: var(--kk-text-soft);
-}
-
-/* Shared elevated surfaces: cards, table panels, drawers, sidebars,
-   popovers, dropdowns and modal content that previously used pale fills. */
-#root [class*="bg-white"],
-#root [class*="bg-gray-50"],
-#root [class*="bg-gray-100"],
-#root [class*="bg-slate-50"],
-#root [class*="bg-slate-100"],
-#root [class*="bg-pink-50"],
-#root [class*="bg-emerald-50"],
-#root [class*="bg-green-50"] {
-  background-color: var(--kk-surface) !important;
-  background-image: none;
-  border-color: var(--kk-border) !important;
-  color: var(--kk-text-soft) !important;
-}
-
-/* Slightly raised panels and interactive hover surfaces. */
-#root [class*="bg-white/"],
-#root [class*="bg-gray-50/"],
-#root [class*="bg-slate-50/"] {
-  background-color: rgba(14,90,48,.88) !important;
-}
-#root [class*="hover:bg-white"]:hover,
-#root [class*="hover:bg-gray-50"]:hover,
-#root [class*="hover:bg-slate-50"]:hover {
-  background-color: var(--kk-surface-raised) !important;
-}
-
-/* Ensure headings, labels, table content and helper text stay readable
-   on converted dark surfaces. Preserve semantic status colors below. */
-#root [class*="bg-white"] :is(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,td,th,a,div),
-#root [class*="bg-gray-50"] :is(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,td,th,a,div),
-#root [class*="bg-gray-100"] :is(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,td,th,a,div),
-#root [class*="bg-slate-50"] :is(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,td,th,a,div),
-#root [class*="bg-slate-100"] :is(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,td,th,a,div),
-#root [class*="bg-pink-50"] :is(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,td,th,a,div),
-#root [class*="bg-emerald-50"] :is(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,td,th,a,div),
-#root [class*="bg-green-50"] :is(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,td,th,a,div) {
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: currentColor;
-}
-
-/* Inputs remain clean, high-contrast controls on the forest canvas. */
-#root input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-#root select, #root textarea {
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: var(--kk-text-soft) !important;
-  background: var(--kk-surface-input) !important;
-  border: 1px solid var(--kk-border) !important;
-  caret-color: var(--kk-text-soft);
-  color-scheme: dark;
-}
-#root input::placeholder, #root textarea::placeholder {
-  color: var(--kk-text-muted) !important;
-  -webkit-text-fill-color: var(--kk-text-muted) !important;
-  opacity: 1;
-}
-#root select option {
-  color: var(--kk-text-soft);
-  background: var(--kk-surface-input);
-}
-#root input:focus, #root select:focus, #root textarea:focus {
-  outline: none;
-  border-color: var(--kk-gold) !important;
-  box-shadow: 0 0 0 3px rgba(234,179,8,.2) !important;
-}
-
-/* Seller product form is an intentional light-input exception for usability. */
-#root .seller-product-form input:not([type="file"]),
-#root .seller-product-form select,
-#root .seller-product-form textarea {
-  color: #0f172a !important;
-  -webkit-text-fill-color: #0f172a !important;
-  background: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  caret-color: #0f172a;
-  color-scheme: light;
-}
-#root .seller-product-form input::placeholder,
-#root .seller-product-form textarea::placeholder {
-  color: #64748b !important;
-  -webkit-text-fill-color: #64748b !important;
-}
-
-/* Luxury ivory primary actions with deep-green text. */
-#root button[class*="bg-white"],
-#root a[class*="bg-white"],
-#root button[class*="bg-amber-"],
-#root a[class*="bg-amber-"] {
-  background: var(--kk-cream) !important;
-  color: var(--kk-canvas) !important;
-  border-color: rgba(234,179,8,.38) !important;
-}
-#root button[class*="bg-white"] *,
-#root a[class*="bg-white"] *,
-#root button[class*="bg-amber-"] *,
-#root a[class*="bg-amber-"] * {
-  color: var(--kk-canvas) !important;
-  -webkit-text-fill-color: var(--kk-canvas) !important;
-}
-#root button:focus-visible, #root a:focus-visible {
-  outline: 3px solid var(--kk-gold);
-  outline-offset: 2px;
-}
-
-/* Dashboard chrome and modal/drawer layers. */
-#root aside, #root [role="dialog"], #root [role="menu"],
-#root [role="listbox"], #root [data-radix-popper-content-wrapper] {
-  border-color: var(--kk-border);
-}
-#root header, #root nav, #root aside,
-#root [role="dialog"] > div, #root [role="menu"] {
-  border-color: var(--kk-border) !important;
-}
-#root table { color: var(--kk-text-soft); border-color: var(--kk-border); }
-#root thead, #root th { background: var(--kk-surface-raised) !important; color: var(--kk-text-soft) !important; }
-#root td, #root th, #root tr, #root hr { border-color: var(--kk-border) !important; }
-#root label, #root small, #root [class*="text-slate-500"],
-#root [class*="text-gray-500"], #root [class*="text-slate-600"],
-#root [class*="text-gray-600"] {
-  color: var(--kk-text-muted) !important;
-}
-#root :is(h1,h2,h3,h4,h5,h6) { color: var(--kk-text) !important; }
-#root [class*="text-slate-900"], #root [class*="text-slate-800"],
-#root [class*="text-gray-900"], #root [class*="text-gray-800"],
-#root [class*="text-[#0B172E]"] {
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: var(--kk-text-soft) !important;
-}
-
-/* Preserve imagery and product thumbnails; do not tint media or their frames. */
-#root img, #root video, #root canvas { background-color: transparent; }
-#root .seller-product-form img { background-color: transparent; }
-
-/* Mobile bottom navigation follows the same dark forest system. */
-@media (max-width: 767px) {
-  #root nav[aria-label="Mobile quick navigation"] {
-    background: rgba(6,56,28,.97) !important;
-    border-top: 1px solid var(--kk-border) !important;
-    color: var(--kk-text-soft) !important;
-    backdrop-filter: blur(16px);
-  }
-  #root nav[aria-label="Mobile quick navigation"] button,
-  #root nav[aria-label="Mobile quick navigation"] a {
-    color: var(--kk-text-muted) !important;
-  }
-}
-
-/* Explicit utility precedence for light-class inputs used by shared forms. */
-#root input[class*="bg-white"],
-#root input[class*="bg-gray-"],
-#root input[class*="bg-slate-"],
-#root select[class*="bg-white"],
-#root select[class*="bg-gray-"],
-#root select[class*="bg-slate-"],
-#root textarea[class*="bg-white"],
-#root textarea[class*="bg-gray-"],
-#root textarea[class*="bg-slate-"] {
-  background: var(--kk-surface-input) !important;
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: var(--kk-text-soft) !important;
-}
-#root .seller-product-form input:not([type="file"]),
-#root .seller-product-form select,
-#root .seller-product-form textarea {
-  background: #fff !important;
-  color: #0f172a !important;
-  -webkit-text-fill-color: #0f172a !important;
-}
-
-
-/* ==========================================================
-   KASUWAR KANAWA — dashboard nested-surface contrast audit
-   Applies to dashboard tabs, nested views, portals, drawers,
-   dialogs, popovers, dropdowns, tables and action panels.
-   ========================================================== */
-:root {
-  --kk-canvas: #06381C;
-  --kk-surface: #0A4A26;
-  --kk-surface-raised: #0E5A30;
-  --kk-surface-input: #042914;
-  --kk-border: rgba(255,255,255,.15);
-  --kk-text: #FFFFFF;
-  --kk-text-soft: #F4F7F5;
-  --kk-text-muted: #B8D1C2;
-}
-
-/* Convert residual light utility surfaces, including portal-rendered
-   content that may be mounted outside #root. */
-body :is(
-  [class~="bg-white"], [class~="bg-gray-50"], [class~="bg-gray-100"],
-  [class~="bg-gray-200"], [class~="bg-slate-50"], [class~="bg-slate-100"],
-  [class~="bg-slate-200"], [class~="bg-zinc-50"], [class~="bg-zinc-100"],
-  [class~="bg-neutral-50"], [class~="bg-neutral-100"],
-  [class~="bg-stone-50"], [class~="bg-stone-100"],
-  [class~="bg-pink-50"], [class~="bg-emerald-50"], [class~="bg-green-50"],
-  [class~="bg-amber-50"], [class~="bg-blue-50"], [class~="bg-red-50"],
-  [class~="bg-violet-50"], [class~="bg-indigo-50"],
-  [class*="bg-white/"], [class*="bg-gray-50/"], [class*="bg-gray-100/"],
-  [class*="bg-slate-50/"], [class*="bg-slate-100/"], [class*="bg-zinc-50/"]
-) {
-  background-color: var(--kk-surface) !important;
-  background-image: none !important;
-  border-color: var(--kk-border) !important;
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: currentColor;
-}
-
-/* Slightly raised nested cards and tab panels. */
-body :is(
-  [class~="bg-gray-100"], [class~="bg-slate-100"],
-  [class~="bg-gray-200"], [class~="bg-slate-200"]
-) {
-  background-color: var(--kk-surface-raised) !important;
-}
-
-/* Inline white backgrounds left in legacy components are also darkened. */
-body [style*="background-color: rgb(255, 255, 255)" i],
-body [style*="background: rgb(255, 255, 255)" i],
-body [style*="background-color: #fff" i],
-body [style*="background: #fff" i],
-body [style*="background-color: #ffffff" i],
-body [style*="background: #ffffff" i] {
-  background: var(--kk-surface) !important;
-  color: var(--kk-text-soft) !important;
-  border-color: var(--kk-border) !important;
-}
-
-/* Readable default text on dark dashboard surfaces. */
-body :is(
-  [class~="text-black"], [class~="text-gray-900"], [class~="text-gray-800"],
-  [class~="text-gray-700"], [class~="text-slate-950"], [class~="text-slate-900"],
-  [class~="text-slate-800"], [class~="text-slate-700"],
-  [class~="text-zinc-900"], [class~="text-zinc-800"], [class~="text-neutral-900"]
-) {
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-body :is(
-  [class~="text-gray-600"], [class~="text-gray-500"],
-  [class~="text-slate-600"], [class~="text-slate-500"],
-  [class~="text-zinc-600"], [class~="text-zinc-500"],
-  [class~="text-neutral-600"], [class~="text-neutral-500"]
-) {
-  color: var(--kk-text-muted) !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-
-/* Inputs in every dashboard/form use the same dark, legible treatment.
-   This intentionally removes the former white Seller product-form exception. */
-body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-body select, body textarea {
-  background-color: var(--kk-surface-input) !important;
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: var(--kk-text-soft) !important;
-  border-color: var(--kk-border) !important;
-  caret-color: var(--kk-text-soft);
-  color-scheme: dark;
-}
-body input::placeholder, body textarea::placeholder {
-  color: var(--kk-text-muted) !important;
-  -webkit-text-fill-color: var(--kk-text-muted) !important;
-  opacity: 1;
-}
-body select option {
-  color: var(--kk-text-soft) !important;
-  background: var(--kk-surface-input) !important;
-}
-
-/* White/light action buttons remain intentionally ivory with explicit
-   dark-green text; ordinary cards and panels remain forest green. */
-body button[class*="bg-white"], body a[class*="bg-white"],
-body button[class*="bg-gray-50"], body a[class*="bg-gray-50"],
-body button[class*="bg-gray-100"], body a[class*="bg-gray-100"],
-body button[class*="bg-slate-50"], body a[class*="bg-slate-50"],
-body button[class*="bg-slate-100"], body a[class*="bg-slate-100"] {
-  background: var(--kk-cream) !important;
-  color: var(--kk-canvas) !important;
-  -webkit-text-fill-color: var(--kk-canvas) !important;
-  border-color: rgba(234,179,8,.38) !important;
-}
-body button[class*="bg-white"] *, body a[class*="bg-white"] *,
-body button[class*="bg-gray-50"] *, body a[class*="bg-gray-50"] *,
-body button[class*="bg-gray-100"] *, body a[class*="bg-gray-100"] *,
-body button[class*="bg-slate-50"] *, body a[class*="bg-slate-50"] *,
-body button[class*="bg-slate-100"] *, body a[class*="bg-slate-100"] * {
-  color: var(--kk-canvas) !important;
-  -webkit-text-fill-color: var(--kk-canvas) !important;
-}
-
-/* Seller product form no longer forces white fields. */
-body .seller-product-form input:not([type="file"]),
-body .seller-product-form select,
-body .seller-product-form textarea {
-  background: var(--kk-surface-input) !important;
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: var(--kk-text-soft) !important;
-  border-color: var(--kk-border) !important;
-  color-scheme: dark;
-}
-body .seller-product-form input::placeholder,
-body .seller-product-form textarea::placeholder {
-  color: var(--kk-text-muted) !important;
-  -webkit-text-fill-color: var(--kk-text-muted) !important;
-}
-
-/* Keep nested modal, drawer, popup and dropdown layers on-theme,
-   including components rendered through a portal. */
-body [role="dialog"], body [role="menu"], body [role="listbox"],
-body [data-radix-popper-content-wrapper],
-body [data-state="open"][data-side],
-body .fixed.inset-0 > div,
-body .fixed.inset-0 > section {
-  border-color: var(--kk-border);
-}
-body table { color: var(--kk-text-soft); }
-body thead, body th {
-  background: var(--kk-surface-raised) !important;
-  color: var(--kk-text-soft) !important;
-}
-body td, body th, body tr, body hr {
-  border-color: var(--kk-border) !important;
-}
-
-
-/* ==========================================================
-   Final small-area contrast fixes — legacy dashboard surfaces
-   ========================================================== */
-body :is(
-  [class~="bg-pink-100"], [class~="bg-purple-50"], [class~="bg-fuchsia-50"],
-  [class~="bg-sky-50"], [class~="bg-amber-100"], [class~="bg-blue-100"],
-  [class~="bg-emerald-100"], [class~="bg-green-100"], [class~="bg-red-100"],
-  [class~="bg-amber-50/20"], [class~="bg-amber-50/60"],
-  [class~="bg-red-50/60"], [class~="bg-pink-50/50"], [class~="bg-pink-50/60"],
-  [class*="f5f8f4"]
-) {
-  background: var(--kk-surface) !important;
-  background-image: none !important;
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: currentColor !important;
-  border-color: var(--kk-border) !important;
-}
-
-/* Darken old amber/blue/red/green/pink status callouts and their
-   nested labels; do not leave dark status text on a forest surface. */
-body :is(
-  [class~="text-amber-950"], [class~="text-amber-900"], [class~="text-amber-800"],
-  [class~="text-blue-950"], [class~="text-blue-900"], [class~="text-blue-800"],
-  [class~="text-red-950"], [class~="text-red-900"], [class~="text-red-800"],
-  [class~="text-red-700"], [class~="text-green-950"], [class~="text-green-900"],
-  [class~="text-green-800"], [class~="text-emerald-950"], [class~="text-emerald-900"],
-  [class~="text-emerald-800"], [class~="text-pink-950"], [class~="text-pink-900"],
-  [class~="text-pink-800"], [class~="text-purple-950"], [class~="text-purple-900"],
-  [class~="text-indigo-950"], [class~="text-indigo-900"], [class~="text-sky-900"]
-) {
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-
-/* Convert old light action buttons to ivory only when the class is
-   exactly a light fill; translucent white header controls stay dark. */
-body :is(
-  button[class~="bg-white"], a[class~="bg-white"],
-  button[class~="bg-gray-50"], a[class~="bg-gray-50"],
-  button[class~="bg-gray-100"], a[class~="bg-gray-100"],
-  button[class~="bg-slate-50"], a[class~="bg-slate-50"],
-  button[class~="bg-slate-100"], a[class~="bg-slate-100"]
-) {
-  background: var(--kk-cream) !important;
-  color: var(--kk-canvas) !important;
-  -webkit-text-fill-color: var(--kk-canvas) !important;
-  border-color: rgba(234,179,8,.38) !important;
-}
-body :is(
-  button[class~="bg-white"], a[class~="bg-white"],
-  button[class~="bg-gray-50"], a[class~="bg-gray-50"],
-  button[class~="bg-gray-100"], a[class~="bg-gray-100"],
-  button[class~="bg-slate-50"], a[class~="bg-slate-50"],
-  button[class~="bg-slate-100"], a[class~="bg-slate-100"]
-) * {
-  color: var(--kk-canvas) !important;
-  -webkit-text-fill-color: var(--kk-canvas) !important;
-}
-body :is(
-  button[class~="bg-white/10"], button[class~="bg-white/15"],
-  a[class~="bg-white/10"], a[class~="bg-white/15"]
-) {
-  background: rgba(14,90,48,.72) !important;
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: var(--kk-text-soft) !important;
-  border-color: var(--kk-border) !important;
-}
-
-
-/* ==========================================================
-   Final interaction palette: dashboard back, tabs, alerts,
-   status chips, and storefront purchase actions.
-   ========================================================== */
-:root {
-  --kk-gold: #EAB308;
-  --kk-success: #34D399;
-  --kk-warning: #FBBF24;
-  --kk-danger: #FB7185;
-  --kk-info: #7DD3FC;
-}
-
-/* Back/return controls: dark forest surface, never a white tile. */
-body button:has(> svg.lucide-arrow-left),
-body button[aria-label*="back" i],
-body button[title*="back" i] {
-  background: linear-gradient(135deg,#0E5A30,#06381C) !important;
-  color: #F4F7F5 !important;
-  -webkit-text-fill-color: #F4F7F5 !important;
-  border: 1px solid rgba(234,179,8,.55) !important;
-  box-shadow: 0 4px 14px rgba(0,0,0,.18);
-}
-body button:has(> svg.lucide-arrow-left) *,
-body button[aria-label*="back" i] *,
-body button[title*="back" i] * {
-  color: #F4F7F5 !important;
-  -webkit-text-fill-color: #F4F7F5 !important;
-}
-
-/* Tabs: clear selected/unselected contrast across all dashboards. */
-body [role="tablist"] { background: rgba(4,41,20,.72) !important; border-color: var(--kk-border) !important; }
-body [role="tab"][aria-selected="true"],
-body button[aria-selected="true"],
-body [data-state="active"][role="tab"] {
-  background: linear-gradient(135deg,#EAB308,#FACC15) !important;
-  color: #17351F !important;
-  -webkit-text-fill-color: #17351F !important;
-  border-color: #FDE68A !important;
-  font-weight: 900 !important;
-}
-body [role="tab"][aria-selected="true"] *,
-body button[aria-selected="true"] *,
-body [data-state="active"][role="tab"] * {
-  color: #17351F !important;
-  -webkit-text-fill-color: #17351F !important;
-}
-body [role="tab"][aria-selected="false"],
-body button[aria-selected="false"],
-body [data-state="inactive"][role="tab"] {
-  background: #0A4A26 !important;
-  color: #DCEBE2 !important;
-  -webkit-text-fill-color: #DCEBE2 !important;
-  border-color: var(--kk-border) !important;
-}
-
-/* Alert panels retain meaning through colored borders and readable text. */
-body [role="alert"], body [aria-live="assertive"] {
-  color: #F4F7F5 !important;
-  -webkit-text-fill-color: #F4F7F5 !important;
-}
-body [role="alert"] :is(p,span,strong,b,small),
-body [aria-live="assertive"] :is(p,span,strong,b,small) {
-  color: inherit !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-
-/* Status chips use luminous text on translucent semantic surfaces. */
-body :is(
- [class*="bg-amber-"],[class*="bg-yellow-"],[class*="bg-red-"],
- [class*="bg-rose-"],[class*="bg-emerald-"],[class*="bg-green-"],
- [class*="bg-blue-"],[class*="bg-sky-"],[class*="bg-purple-"],
- [class*="bg-violet-"],[class*="bg-pink-"],[class*="bg-indigo-"]
-):is(span,small,strong,div) {
-  border-color: rgba(255,255,255,.18);
-}
-body :is(
- [class~="text-slate-700"],[class~="text-slate-800"],[class~="text-slate-900"],
- [class~="text-gray-700"],[class~="text-gray-800"],[class~="text-gray-900"],
- [class~="text-zinc-700"],[class~="text-neutral-700"],
- [class~="text-[#0B172E]"],[class~="text-[#0b172e]"],
- [class~="text-[#183c2c]"],[class~="text-[#073d2c]"],
- [class~="text-[#0b5136]"],[class~="text-[#0b5639]"]
-) {
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: var(--kk-text-soft) !important;
-}
-
-/* Keep storefront add-to-cart and buy-now buttons visually distinct. */
-body button[class*="border-emerald-200"][class*="bg-emerald-50"] {
-  background: linear-gradient(135deg,#EAB308,#FACC15) !important;
-  color: #17351F !important;
-  -webkit-text-fill-color: #17351F !important;
-  border-color: #FDE68A !important;
-}
-body button[class*="border-emerald-200"][class*="bg-emerald-50"] * {
-  color: #17351F !important;
-  -webkit-text-fill-color: #17351F !important;
-}
-body button[class*="bg-[#0b5639]"],
-body button[class*="bg-[#0B5639]"] {
-  background: linear-gradient(135deg,#0E6A3A,#06381C) !important;
+[data-kk-auth-modal] input:not([type="file"]),
+[data-kk-auth-modal] select,
+[data-kk-auth-modal] textarea {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
-  border: 1px solid rgba(234,179,8,.45) !important;
-}
-
-
-/* Dashboard finishing pass: legacy tab bars, status text and nested panels. */
-body .fixed.inset-0 nav button,
-body .fixed.inset-0 aside button {
-  border-color: var(--kk-border);
-}
-body .fixed.inset-0 nav button[class*="bg-white"],
-body .fixed.inset-0 nav button[class*="bg-emerald-50"],
-body .fixed.inset-0 nav button[class*="bg-pink-50"],
-body .fixed.inset-0 aside button[class*="bg-white"],
-body .fixed.inset-0 aside button[class*="bg-emerald-50"] {
-  background: #0A4A26 !important;
-  color: #E5F2E9 !important;
-  -webkit-text-fill-color: #E5F2E9 !important;
-}
-body .fixed.inset-0 nav button[class*="bg-emerald-800"],
-body .fixed.inset-0 nav button[class*="bg-[#13622B]"],
-body .fixed.inset-0 aside button[class*="bg-[#13622B]"] {
-  background: linear-gradient(135deg,#EAB308,#FACC15) !important;
-  color: #17351F !important;
-  -webkit-text-fill-color: #17351F !important;
-  border-color: #FDE68A !important;
-}
-body .fixed.inset-0 nav button *,
-body .fixed.inset-0 aside button * { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
-
-/* Catch remaining legacy dark typography, including arbitrary hex classes. */
-body [class*="text-slate-950"], body [class*="text-slate-900"],
-body [class*="text-slate-800"], body [class*="text-slate-700"],
-body [class*="text-gray-950"], body [class*="text-gray-900"],
-body [class*="text-gray-800"], body [class*="text-gray-700"],
-body [class*="text-zinc-900"], body [class*="text-zinc-800"],
-body [class*="text-[#0B172E]"], body [class*="text-[#0b172e]"],
-body [class*="text-[#073d2c]"], body [class*="text-[#0B172E]"],
-body [class*="text-[#183c2c]"] {
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-body [class*="text-slate-600"], body [class*="text-slate-500"],
-body [class*="text-gray-600"], body [class*="text-gray-500"],
-body [class*="text-zinc-600"], body [class*="text-zinc-500"] {
-  color: var(--kk-text-muted) !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-
-/* Legacy dashboard panels and payout/COD status callouts. */
-body .fixed.inset-0 [class*="bg-white"],
-body .fixed.inset-0 [class*="bg-pink-50"],
-body .fixed.inset-0 [class*="bg-amber-50"],
-body .fixed.inset-0 [class*="bg-blue-50"],
-body .fixed.inset-0 [class*="bg-sky-50"],
-body .fixed.inset-0 [class*="bg-red-50"],
-body .fixed.inset-0 [class*="bg-green-50"],
-body .fixed.inset-0 [class*="bg-emerald-50"] {
-  background-color: #0A4A26 !important;
-  color: var(--kk-text-soft) !important;
-  border-color: var(--kk-border) !important;
-}
-body .fixed.inset-0 [class*="bg-white"] :is(p,span,strong,b,label,h1,h2,h3,h4,small,div),
-body .fixed.inset-0 [class*="-50"] :is(p,span,strong,b,label,h1,h2,h3,h4,small) {
-  color: inherit !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-
-/* Semantic status labels: distinct colored chips on dark surfaces. */
-body .fixed.inset-0 span[class*="bg-emerald-"],
-body .fixed.inset-0 span[class*="bg-green-"] { background: rgba(16,185,129,.20) !important; color:#6EE7B7 !important; }
-body .fixed.inset-0 span[class*="bg-amber-"],
-body .fixed.inset-0 span[class*="bg-yellow-"] { background: rgba(234,179,8,.20) !important; color:#FDE68A !important; }
-body .fixed.inset-0 span[class*="bg-red-"],
-body .fixed.inset-0 span[class*="bg-rose-"] { background: rgba(244,63,94,.20) !important; color:#FDA4AF !important; }
-body .fixed.inset-0 span[class*="bg-blue-"],
-body .fixed.inset-0 span[class*="bg-sky-"] { background: rgba(56,189,248,.18) !important; color:#7DD3FC !important; }
-
-
-/* Shopping cart drawer — complete forest/gold palette (not a white panel). */
-.kk-cart-drawer {
-  background: linear-gradient(160deg,#06381C 0%,#074525 48%,#0A4A26 100%) !important;
-  color: #F4F7F5 !important;
-  border-color: rgba(234,179,8,.45) !important;
-}
-.kk-cart-drawer > div:first-child {
-  background: linear-gradient(110deg,#042914,#0E5A30) !important;
-  border-color: rgba(234,179,8,.35) !important;
-}
-.kk-cart-drawer > div:first-child button {
-  background: linear-gradient(135deg,#EAB308,#FACC15) !important;
-  color: #17351F !important;
-  border: 1px solid #FDE68A !important;
-  border-radius: 12px !important;
-}
-.kk-cart-drawer > div:first-child button svg { color:#17351F !important; }
-.kk-cart-drawer > div:nth-child(2) {
-  background: linear-gradient(100deg,#0E5A30,#0A4A26) !important;
-  color:#F4F7F5 !important;
-  border-color:rgba(234,179,8,.28) !important;
-}
-.kk-cart-drawer > div:nth-child(2) p,
-.kk-cart-drawer > div:nth-child(2) strong { color:#F4F7F5 !important; }
-.kk-cart-drawer > div:nth-child(2) span { color:#FDE68A !important; }
-.kk-cart-drawer > div:nth-child(2) > div { background:#042914 !important; }
-.kk-cart-drawer > div:nth-child(2) > div > div {
-  background:linear-gradient(90deg,#EAB308,#FACC15) !important;
-}
-.kk-cart-drawer > div:nth-child(3) {
-  background:transparent !important;
-  color:#F4F7F5 !important;
-}
-.kk-cart-drawer > div:nth-child(3) > div {
-  background:#0A4A26 !important;
-  border:1px solid rgba(255,255,255,.16) !important;
-  color:#F4F7F5 !important;
-}
-.kk-cart-drawer > div:nth-child(3) h4,
-.kk-cart-drawer > div:nth-child(3) p,
-.kk-cart-drawer > div:nth-child(3) span,
-.kk-cart-drawer > div:nth-child(3) strong { color:#F4F7F5 !important; }
-.kk-cart-drawer > div:nth-child(3) button:not(:has(img)) {
-  background:#0E5A30 !important;
-  color:#F4F7F5 !important;
-  border-color:rgba(255,255,255,.18) !important;
-}
-.kk-cart-drawer > div:nth-child(3) button svg { color:inherit !important; }
-.kk-cart-drawer > div:nth-child(3) img { background:#FFFFFF !important; }
-.kk-cart-drawer > div:nth-child(3) [class*="bg-white"] {
-  background:#0E5A30 !important;
-  color:#F4F7F5 !important;
-  border-color:rgba(255,255,255,.18) !important;
-}
-.kk-cart-drawer > div:nth-child(3) [class*="text-slate-400"],
-.kk-cart-drawer > div:nth-child(3) [class*="text-slate-500"] { color:#B8D1C2 !important; }
-.kk-cart-drawer > div:nth-child(4) {
-  background:linear-gradient(160deg,#0A4A26,#06381C) !important;
-  color:#F4F7F5 !important;
-  border-color:rgba(234,179,8,.35) !important;
-}
-.kk-cart-drawer > div:nth-child(4) span,
-.kk-cart-drawer > div:nth-child(4) p { color:#DCEBE2 !important; }
-.kk-cart-drawer > div:nth-child(4) span.font-black,
-.kk-cart-drawer > div:nth-child(4) .text-xl { color:#FDE68A !important; }
-.kk-cart-drawer > div:nth-child(4) button {
-  background:linear-gradient(100deg,#EAB308,#FACC15) !important;
-  color:#17351F !important;
-  border:1px solid #FDE68A !important;
-  box-shadow:0 8px 22px rgba(0,0,0,.22) !important;
-}
-.kk-cart-drawer > div:nth-child(4) button * {
-  color:#17351F !important;
-  -webkit-text-fill-color:#17351F !important;
-}
-.kk-cart-drawer > div:nth-child(4) > div:last-child { color:#B8D1C2 !important; }
-
-/* ==========================================================
-   KASUWAR KANAWA — BOTANICAL BREEZE / GLOBAL UI FINISH
-   Global storefront, auth, cart, checkout and all dashboard views.
-   ========================================================== */
-:root {
-  --kk-canvas: #06381C;
-  --kk-surface: #0A4A26;
-  --kk-surface-raised: #0E5A30;
-  --kk-surface-input: #042914;
-  --kk-border: rgba(255,255,255,.14);
-  --kk-text: #FFFFFF;
-  --kk-text-soft: #F4F7F5;
-  --kk-text-muted: #B8D1C2;
-  --kk-gold: #EAB308;
-  --kk-success: #10B981;
-  --kk-warning: #F59E0B;
-  --kk-danger: #EF4444;
-  --kk-info: #38BDF8;
-  --kk-floral-opacity: .19;
-}
-
-/* Layered CSS botanical pattern: no external asset required. */
-html, body {
-  min-height: 100%;
-  background: var(--kk-canvas) !important;
-}
-body {
-  position: relative;
-  isolation: isolate;
-  min-height: 100vh;
-  color: var(--kk-text-soft) !important;
-  background-color: var(--kk-canvas) !important;
-  background-image:
-    radial-gradient(ellipse at 14% 8%, rgba(16,185,129,.13), transparent 42%),
-    radial-gradient(ellipse at 88% 78%, rgba(234,179,8,.055), transparent 38%) !important;
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: -5%;
-  z-index: -1;
-  pointer-events: none;
-  opacity: var(--kk-floral-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%23a9d8b7' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M34 284c46-38 62-82 67-140m-1 44c-28-2-45-19-47-43 26-1 43 13 47 43Zm5-33c-1-28 13-47 38-54 5 26-9 45-38 54Zm145 133c-8-43 2-83 31-120m-16 62c-25-8-37-27-33-51 25 5 38 22 33 51Zm19-31c6-26 25-40 50-39-2 26-20 41-50 39ZM245 62c-25 21-35 47-31 79m-2-34c-21-4-33-18-32-38 21 2 33 15 32 38Zm6-20c4-21 19-33 39-32-2 21-16 33-39 32Z'/%3E%3Cpath d='M150 18c-19 16-27 37-24 61m-1-27c-17-3-26-14-25-30 16 2 26 12 25 30Zm5-15c3-16 15-25 30-24-2 16-12 25-30 24ZM68 78c-15 13-21 30-19 49m-1-22c-13-2-20-11-19-23 13 1 20 9 19 23Zm4-11c2-13 12-20 24-19-1 13-10 20-24 19Z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 360px 360px;
-  background-repeat: repeat;
-  transform-origin: center;
-  animation: kk-botanical-breeze 42s ease-in-out infinite alternate;
-}
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(180deg,rgba(3,30,15,.20),rgba(3,30,15,.38));
-}
-@keyframes kk-botanical-breeze {
-  0% { transform: translate3d(-.5%,0,0) rotate(-.35deg) scale(1); }
-  50% { transform: translate3d(.6%,-.35%,0) rotate(.25deg) scale(1.015); }
-  100% { transform: translate3d(-.25%,.4%,0) rotate(-.15deg) scale(1.005); }
-}
-#root {
-  position: relative;
-  z-index: 0;
-  min-height: 100vh;
-  background: transparent !important;
-  color: var(--kk-text-soft);
-}
-#root main, #root main > div, #root main > section,
-#root [data-dashboard], #root [data-page], #root .min-h-screen {
-  background-color: transparent !important;
-  color: var(--kk-text-soft);
-}
-
-/* Legacy light panels in every nested route, portal, drawer, tab and modal. */
-body :is(
-  [class~="bg-white"],[class~="bg-gray-50"],[class~="bg-gray-100"],
-  [class~="bg-gray-200"],[class~="bg-slate-50"],[class~="bg-slate-100"],
-  [class~="bg-slate-200"],[class~="bg-zinc-50"],[class~="bg-zinc-100"],
-  [class~="bg-neutral-50"],[class~="bg-neutral-100"],
-  [class~="bg-stone-50"],[class~="bg-stone-100"],
-  [class~="bg-pink-50"],[class~="bg-emerald-50"],[class~="bg-green-50"],
-  [class~="bg-amber-50"],[class~="bg-blue-50"],[class~="bg-red-50"],
-  [class~="bg-sky-50"],[class~="bg-violet-50"],[class~="bg-indigo-50"],
-  [class~="bg-fuchsia-50"],[class~="bg-purple-50"],
-  [class*="bg-white/"],[class*="bg-gray-50/"],[class*="bg-slate-50/"]
-) {
-  background: var(--kk-surface) !important;
-  background-image: none !important;
-  color: var(--kk-text-soft) !important;
-  border-color: var(--kk-border) !important;
-}
-body :is(
-  [class~="bg-gray-100"],[class~="bg-gray-200"],
-  [class~="bg-slate-100"],[class~="bg-slate-200"],
-  [class~="bg-zinc-100"],[class~="bg-neutral-100"]
-) { background-color: var(--kk-surface-raised) !important; }
-
-/* Nested card / tab / drawer / modal content surfaces. */
-body :is(
-  [role="dialog"],[role="menu"],[role="listbox"],
-  [data-radix-popper-content-wrapper],[data-state="open"][data-side],
-  .kk-surface,.kk-panel,.kk-card,.kk-tab-panel
-) {
-  border-color: var(--kk-border);
-}
-body .kk-surface, body .kk-panel, body .kk-card, body .kk-tab-panel {
-  background: linear-gradient(145deg,var(--kk-surface),#084222) !important;
-  color: var(--kk-text-soft) !important;
-  border: 1px solid var(--kk-border) !important;
-  border-radius: 16px;
-  box-shadow: 0 12px 32px rgba(0,0,0,.16);
-}
-body :is(h1,h2,h3,h4,h5,h6,strong,b,th) { color: var(--kk-text) !important; }
-body :is(label,small,.kk-muted) { color: var(--kk-text-muted) !important; }
-body :is(p,span,td,li) { color: inherit; }
-
-/* Remove dark typography left behind by light-theme utility classes. */
-body :is(
-  [class~="text-black"],[class~="text-gray-950"],[class~="text-gray-900"],
-  [class~="text-gray-800"],[class~="text-gray-700"],[class~="text-slate-950"],
-  [class~="text-slate-900"],[class~="text-slate-800"],[class~="text-slate-700"],
-  [class~="text-zinc-900"],[class~="text-zinc-800"],[class~="text-neutral-900"]
-) {
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-body :is(
-  [class~="text-gray-600"],[class~="text-gray-500"],
-  [class~="text-slate-600"],[class~="text-slate-500"],
-  [class~="text-zinc-600"],[class~="text-zinc-500"],
-  [class~="text-neutral-600"],[class~="text-neutral-500"]
-) {
-  color: var(--kk-text-muted) !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-
-/* Uniform dark controls for login, signup, checkout and all dashboard forms. */
-body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-body select, body textarea {
-  background: var(--kk-surface-input) !important;
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: var(--kk-text-soft) !important;
-  border: 1px solid var(--kk-border) !important;
-  caret-color: var(--kk-text-soft);
+  background: #042914 !important;
+  border: 1px solid #6D927A !important;
   color-scheme: dark;
 }
-body input::placeholder, body textarea::placeholder {
-  color: var(--kk-text-muted) !important;
-  -webkit-text-fill-color: var(--kk-text-muted) !important;
-  opacity: 1;
+[data-kk-auth-modal] input::placeholder,
+[data-kk-auth-modal] textarea::placeholder {
+  color: #B8D1C2 !important;
+  -webkit-text-fill-color: #B8D1C2 !important;
 }
-body select option { background: var(--kk-surface-input); color: var(--kk-text-soft); }
-body input:focus, body select:focus, body textarea:focus {
-  outline: 0;
-  border-color: var(--kk-gold) !important;
-  box-shadow: 0 0 0 3px rgba(234,179,8,.18) !important;
+[data-kk-auth-modal] button[data-kk-account-selected="true"] {
+  color: #FFFFFF !important;
+  background: #064426 !important;
+  border-color: #D6A52B !important;
+  box-shadow: 0 0 0 2px rgba(214,165,43,.2);
 }
-
-/* Data tables stay dark, dense and readable. */
-body table { color: var(--kk-text-soft); border-color: var(--kk-border); }
-body thead, body th { background: var(--kk-surface-raised) !important; color: var(--kk-text) !important; }
-body td, body th, body tr, body hr { border-color: var(--kk-border) !important; }
-body tbody tr:nth-child(even) { background: rgba(14,90,48,.30); }
-body tbody tr:hover { background: rgba(16,185,129,.09); }
-
-/* Semantic statuses: explicit palette, including Withdraw and order subviews. */
-.kk-status-success,[data-status="success"],[data-status="paid"],[data-status="completed"],
-[data-status="delivered"],[data-status="approved"] { color: var(--kk-success) !important; }
-.kk-status-warning,[data-status="warning"],[data-status="pending"],[data-status="awaiting"],
-[data-status="low-stock"] { color: var(--kk-warning) !important; }
-.kk-status-danger,[data-status="danger"],[data-status="failed"],[data-status="cancelled"],
-[data-status="rejected"] { color: var(--kk-danger) !important; }
-.kk-status-info,[data-status="info"],[data-status="in-transit"],[data-status="processing"],
-[data-status="notice"] { color: var(--kk-info) !important; }
-.kk-status-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: .35rem;
-  padding: .25rem .65rem;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  font-size: .75rem;
-  font-weight: 750;
-  line-height: 1.25rem;
-  background: color-mix(in srgb,currentColor 13%,transparent);
-}
-
-/* Semantic text utility classes are restored after legacy global overrides. */
-body [class*="text-emerald-"],body [class*="text-green-"] { color: var(--kk-success) !important; }
-body [class*="text-amber-"],body [class*="text-yellow-"] { color: var(--kk-warning) !important; }
-body [class*="text-red-"],body [class*="text-rose-"] { color: var(--kk-danger) !important; }
-body [class*="text-sky-"],body [class*="text-blue-"] { color: var(--kk-info) !important; }
-
-/* Calm motion-enhanced action buttons. Add kk-action to key CTAs.
-   Optional GIFs can be set with --kk-button-gif: url('/assets/your.gif'). */
-.kk-action {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-  min-height: 44px;
-  padding: .72rem 1.15rem;
-  border: 1px solid rgba(234,179,8,.48);
-  border-radius: 13px;
-  background: linear-gradient(110deg,#F4D35E,#EAB308 48%,#F8E08B);
-  background-image: var(--kk-button-gif,linear-gradient(110deg,#F4D35E,#EAB308 48%,#F8E08B));
-  background-size: cover;
-  background-position: center;
-  color: #06381C !important;
-  -webkit-text-fill-color: #06381C !important;
-  font-weight: 850;
-  text-shadow: 0 1px 0 rgba(255,255,255,.28);
-  box-shadow: 0 7px 20px rgba(0,0,0,.18);
-  transition: transform .2s ease,filter .2s ease,box-shadow .2s ease;
-}
-.kk-action::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(110deg,rgba(255,255,255,.08),rgba(255,255,255,.42),rgba(255,255,255,.08));
-  transform: translateX(-120%);
-  animation: kk-action-shimmer 4.8s ease-in-out infinite;
-}
-.kk-action > * { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
-.kk-action:hover { transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 10px 24px rgba(0,0,0,.24); }
-.kk-action:active { transform: translateY(0); }
-.kk-action-secondary {
-  background: linear-gradient(135deg,#0E5A30,#06381C) !important;
+[data-kk-auth-modal] button[data-kk-account-selected="true"] * {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
-  border-color: var(--kk-border);
 }
-.kk-action-secondary > * { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
-@keyframes kk-action-shimmer {
-  0%,58% { transform: translateX(-120%); }
-  82%,100% { transform: translateX(120%); }
+[data-kk-auth-modal] button[data-kk-account-selected="false"] {
+  color: #173A25 !important;
+  background: #FFFDF4 !important;
+  border-color: #D9D4B8 !important;
 }
-
-/* Cart / checkout / high-value actions already present in the application. */
-body .kk-cart-drawer { background: linear-gradient(160deg,#06381C,#0A4A26) !important; color: var(--kk-text-soft) !important; }
-body .kk-cart-drawer > div:last-child button,
-body button.kk-checkout-action,
-body button.kk-add-to-cart,
-body button.kk-withdraw-action,
-body button.kk-popular-picks-action,
-body button.kk-track-order-action { 
-  background: linear-gradient(110deg,#F4D35E,#EAB308 48%,#F8E08B) !important;
-  color: #06381C !important;
-  -webkit-text-fill-color: #06381C !important;
+[data-kk-auth-modal] button[data-kk-account-selected="false"] * {
+  color: #244A34 !important;
+  -webkit-text-fill-color: #244A34 !important;
 }
-body .kk-cart-drawer > div:last-child button *,
-body button.kk-checkout-action *,body button.kk-add-to-cart *,
-body button.kk-withdraw-action *,body button.kk-popular-picks-action *,
-body button.kk-track-order-action * {
-  color: #06381C !important;
-  -webkit-text-fill-color: #06381C !important;
+[data-kk-auth-modal] button[data-kk-auth-tab="active"] {
+  color: #064426 !important;
+  background: #FFFDF4 !important;
+  border-bottom: 2px solid #D6A52B !important;
+}
+[data-kk-auth-modal] button[data-kk-auth-tab="inactive"] {
+  color: #496454 !important;
+  background: #EFF4EF !important;
+}
+[data-kk-auth-modal] button[data-kk-auth-tab] * {
+  -webkit-text-fill-color: currentColor !important;
 }
 
-/* Dashboard tab states, including Seller > Withdraw and modal tab navigation. */
-body [role="tablist"] { background: rgba(4,41,20,.72) !important; border: 1px solid var(--kk-border); border-radius: 12px; }
-body [role="tab"][aria-selected="true"],
-body button[aria-selected="true"],body [data-state="active"][role="tab"] {
-  background: linear-gradient(110deg,#F4D35E,#EAB308) !important;
-  color: #06381C !important;
-  -webkit-text-fill-color: #06381C !important;
-  border-color: rgba(234,179,8,.65) !important;
-}
-body [role="tab"][aria-selected="true"] *,body button[aria-selected="true"] * {
-  color: #06381C !important;
-  -webkit-text-fill-color: #06381C !important;
-}
-body [role="tab"][aria-selected="false"],body button[aria-selected="false"] {
-  background: #0A4A26 !important;
-  color: #DCEBE2 !important;
-  -webkit-text-fill-color: #DCEBE2 !important;
-}
-
-/* Existing legacy alert banners receive semantic borders and accessible copy. */
-body [role="alert"],body [aria-live="assertive"] {
-  border-color: var(--kk-border);
-  color: var(--kk-text-soft) !important;
-}
-body [role="alert"] *,body [aria-live="assertive"] * { color: inherit; }
-.kk-alert-success { border-left: 4px solid var(--kk-success) !important; background: rgba(16,185,129,.12) !important; }
-.kk-alert-warning { border-left: 4px solid var(--kk-warning) !important; background: rgba(245,158,11,.12) !important; }
-.kk-alert-danger { border-left: 4px solid var(--kk-danger) !important; background: rgba(239,68,68,.12) !important; }
-.kk-alert-info { border-left: 4px solid var(--kk-info) !important; background: rgba(56,189,248,.12) !important; }
-
-/* Accessible motion settings and compact table interaction. */
-@media (prefers-reduced-motion: reduce) {
-  body::before,.kk-action::before { animation: none !important; }
-  .kk-action { transition: none !important; }
-}
-@media (max-width: 767px) {
-  body::before { background-size: 280px 280px; }
-  body .kk-action { min-height: 42px; }
-}
-
-
-/* Keep botanical layers above the body canvas and beneath the app UI. */
-body::before, body::after { z-index: 0; }
-#root { position: relative; z-index: 1; }
-
-
-/* Kasuwar Kanawa — animated mobile bottom navigation dock */
-.nav-dock {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 40;
-  width: 100%;
-  min-height: 86px;
-  padding-bottom: max(14px, env(safe-area-inset-bottom));
-}
-
-.nav-item {
+/* Broadcast ticker uses two identical tracks so the message never disappears
+   into a clipped gap on narrow Android screens. */
+.kasuwar-broadcast-window {
   min-width: 0;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.nav-item:focus-visible {
-  outline: 2px solid #FFFFFF;
-  outline-offset: 4px;
-  border-radius: 12px;
-}
-
-.nav-home .nav-gif-box {
-  background: linear-gradient(135deg, #059669, #34D399);
-  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
-}
-.nav-home.active,
-.nav-home:hover { color: #6EE7B7; }
-
-.nav-cart {
-  margin-top: -22px;
-  color: #FDE68A;
-  font-size: 13px;
-}
-.nav-cart .nav-gif-box {
-  width: 66px;
-  height: 66px;
-  border-radius: 22px;
-  background: linear-gradient(135deg, #D97706, #FBBF24);
-  border: 2.5px solid #FEF3C7;
-  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.55);
-  animation: cartFloatPulse 2.4s ease-in-out infinite;
-}
-.nav-cart .nav-gif-box svg,
-.nav-cart .nav-gif-box i {
-  width: 29px;
-  height: 29px;
-  color: #06381C;
-  stroke: #06381C;
-  filter: none;
-}
-.nav-cart .nav-gif-box::after {
-  background: rgba(254, 243, 199, 0.15);
-}
-
-.nav-chat .nav-gif-box {
-  background: linear-gradient(135deg, #0891B2, #22D3EE);
-  box-shadow: 0 6px 18px rgba(6, 182, 212, 0.35);
-}
-.nav-chat.active,
-.nav-chat:hover { color: #67E8F9; }
-
-.nav-account .nav-gif-box {
-  background: linear-gradient(135deg, #7C3AED, #C084FC);
-  box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35);
-}
-.nav-account.active,
-.nav-account:hover { color: #D8B4FE; }
-
-.nav-item:hover .nav-gif-box,
-.nav-item.active .nav-gif-box {
-  transform: translateY(-4px) scale(1.06);
-}
-.nav-item.active .nav-gif-box { border-color: #FFFFFF; }
-
-@keyframes cartFloatPulse {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-    box-shadow: 0 10px 24px rgba(245, 158, 11, 0.5);
-  }
-  50% {
-    transform: translateY(-6px) scale(1.07);
-    box-shadow: 0 16px 32px rgba(251, 191, 36, 0.75);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-cart .nav-gif-box { animation: none; }
-  .nav-item,
-  .nav-gif-box { transition: none; }
-}
-
-
-/* Shared dock, GIF frame, and icon foundation */
-.nav-dock {
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-end;
-  background: rgba(5, 44, 22, 0.96);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 12px 10px 14px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.nav-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  color: #CFE3D7;
-  font-size: 12px;
-  font-weight: 700;
-  transition: transform 0.25s ease, color 0.25s ease;
-}
-
-.nav-gif-box {
-  position: relative;
-  width: 50px;
-  height: 50px;
-  border-radius: 16px;
+  flex: 1 1 auto;
   overflow: hidden;
-  display: grid;
-  place-items: center;
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-
-.nav-gif-box img.gif-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.72;
-  z-index: 1;
+.kasuwar-broadcast-track {
+  display: flex;
+  width: max-content;
+  min-width: max-content;
+  align-items: center;
+  animation: kasuwarBroadcastLoop 28s linear infinite;
+  will-change: transform;
 }
-
-.nav-gif-box::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(6, 56, 28, 0.22);
-  z-index: 2;
-  pointer-events: none;
+.kasuwar-broadcast-group {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 1rem;
+  white-space: nowrap;
 }
-
-.nav-gif-box svg,
-.nav-gif-box i {
-  position: relative;
-  z-index: 3;
-  width: 23px;
-  height: 23px;
-  color: #FFFFFF;
-  stroke: #FFFFFF;
-  stroke-width: 2.3;
-  fill: none;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.65));
+.kasuwar-broadcast-track:hover { animation-play-state: paused; }
+@keyframes kasuwarBroadcastLoop {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(-50%,0,0); }
 }
-
-
-/* Respect Android/iPhone gesture area at the bottom edge. */
-.nav-dock { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
-
-
-/* ==========================================================
-   KASUWAR KANAWA — SITE-WIDE CONTRAST NORMALIZATION
-   Final, single source of truth for text and surface contrast.
-   Keeps the existing deep-forest visual theme.
-   ========================================================== */
-:root {
-  --kk-canvas: #06381C;
-  --kk-surface: #0A4A26;
-  --kk-surface-raised: #0E5A30;
-  --kk-surface-input: #042914;
-  --kk-border: rgba(220, 242, 226, .22);
-  --kk-text: #FFFFFF;
-  --kk-text-soft: #F4F7F5;
-  --kk-text-muted: #D0E2D6;
-}
-
-/* Consistent dark surfaces across storefront, dashboards, dialogs and drawers. */
-html, body, #root {
-  background-color: var(--kk-canvas) !important;
-  color: var(--kk-text-soft) !important;
-}
-#root main, #root main > div, #root main > section,
-#root [data-dashboard], #root [data-page] {
-  color: var(--kk-text-soft) !important;
-}
-body :is(
-  [class~="bg-white"], [class~="bg-gray-50"], [class~="bg-gray-100"],
-  [class~="bg-gray-200"], [class~="bg-slate-50"], [class~="bg-slate-100"],
-  [class~="bg-slate-200"], [class~="bg-zinc-50"], [class~="bg-zinc-100"],
-  [class~="bg-neutral-50"], [class~="bg-neutral-100"],
-  [class~="bg-stone-50"], [class~="bg-stone-100"],
-  [class~="bg-pink-50"], [class~="bg-emerald-50"], [class~="bg-green-50"],
-  [class~="bg-amber-50"], [class~="bg-blue-50"], [class~="bg-red-50"],
-  [class~="bg-sky-50"], [class~="bg-violet-50"], [class~="bg-indigo-50"],
-  [class~="bg-fuchsia-50"], [class~="bg-purple-50"],
-  [class*="bg-white/"], [class*="bg-gray-50/"], [class*="bg-slate-50/"]
-) {
-  background-color: var(--kk-surface) !important;
-  background-image: none !important;
-  color: var(--kk-text-soft) !important;
-  border-color: var(--kk-border) !important;
-}
-
-/* Do not let legacy dark text utilities become nearly invisible on green panels. */
-body :is(
-  [class~="text-black"], [class~="text-gray-950"], [class~="text-gray-900"],
-  [class~="text-gray-800"], [class~="text-gray-700"], [class~="text-gray-600"],
-  [class~="text-gray-500"], [class~="text-slate-950"], [class~="text-slate-900"],
-  [class~="text-slate-800"], [class~="text-slate-700"], [class~="text-slate-600"],
-  [class~="text-slate-500"], [class~="text-zinc-900"], [class~="text-zinc-800"],
-  [class~="text-zinc-700"], [class~="text-neutral-900"]
-) {
-  color: var(--kk-text-soft) !important;
-  -webkit-text-fill-color: var(--kk-text-soft) !important;
-}
-body :is(p, small, label, .kk-muted) { color: var(--kk-text-muted); }
-body :is(h1,h2,h3,h4,h5,h6,strong,b,th) { color: #FFFFFF !important; }
-
-/* Form fields are consistently dark with bright, readable entered text. */
-body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-body select, body textarea {
-  background: var(--kk-surface-input) !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  border: 1px solid var(--kk-border) !important;
-  caret-color: #FFFFFF;
-  color-scheme: dark;
-}
-body input::placeholder, body textarea::placeholder {
-  color: #C5D9CC !important;
-  -webkit-text-fill-color: #C5D9CC !important;
-  opacity: 1 !important;
-}
-body select option { background: var(--kk-surface-input) !important; color: #FFFFFF !important; }
-
-/* Preserve clear semantic colors on dark surfaces. */
-body :is([class*="text-emerald-"],[class*="text-green-"]) { color: #6EE7A5 !important; -webkit-text-fill-color: #6EE7A5 !important; }
-body :is([class*="text-amber-"],[class*="text-yellow-"]) { color: #FDE68A !important; -webkit-text-fill-color: #FDE68A !important; }
-body :is([class*="text-red-"],[class*="text-rose-"]) { color: #FDA4AF !important; -webkit-text-fill-color: #FDA4AF !important; }
-body :is([class*="text-sky-"],[class*="text-blue-"]) { color: #7DD3FC !important; -webkit-text-fill-color: #7DD3FC !important; }
-body :is([class*="text-pink-"],[class*="text-purple-"],[class*="text-violet-"]) { color: #E9D5FF !important; -webkit-text-fill-color: #E9D5FF !important; }
-
-/* Gold action buttons need dark lettering; green/transparent actions use white. */
-body :is(.kk-action,[class*="bg-yellow-"],[class*="bg-amber-"],[class*="bg-[#EAB308]"]) {
-  color: #17351F !important;
-  -webkit-text-fill-color: #17351F !important;
-}
-body :is(.kk-action,[class*="bg-yellow-"],[class*="bg-amber-"],[class*="bg-[#EAB308]"]) * {
-  color: #17351F !important;
-  -webkit-text-fill-color: #17351F !important;
-}
-body button:not(.kk-action), body a[role="button"] { text-shadow: none; }
-body table, body td { color: var(--kk-text-soft); }
-body th { color: #FFFFFF !important; background: var(--kk-surface-raised) !important; }
-body :is([role="dialog"],[role="menu"],[role="listbox"]) { color: var(--kk-text-soft); }
-body :focus-visible { outline-color: #FDE68A !important; }
-
-
-/* Edit / pencil action icons: keep every edit affordance clearly visible. */
-body button[title*="Edit"] svg.lucide-edit-2,
-body button[aria-label*="Edit"] svg.lucide-edit-2,
-body button[title*="Edit"] svg.lucide-pencil,
-body button[aria-label*="Edit"] svg.lucide-pencil {
-  color: #FDE68A !important;
-  stroke: #FDE68A !important;
-  opacity: 1 !important;
-  filter: drop-shadow(0 0 1px rgba(0,0,0,.55));
-}
-/* Seller product edit uses a gold button, so its pencil must be dark for contrast. */
-body button[aria-label^="Edit "][title^="Edit "] svg.lucide-edit-2,
-body button[aria-label^="Edit "][title^="Edit "] svg.lucide-pencil {
-  color: #06381C !important;
-  stroke: #06381C !important;
-}
-
-
-/* Targeted readability repairs for light cards and authentication forms.
-   Keep authored gradient cards light; never apply dark-canvas text globally. */
-body [data-kk-announcement-card] h4,
-body [data-kk-announcement-card] p {
-  color: #14251b !important;
-  -webkit-text-fill-color: #14251b !important;
-}
-body [data-kk-announcement-card] button:first-child {
-  color: #075b2c !important;
-  -webkit-text-fill-color: #075b2c !important;
-}
-body [data-kk-announcement-card] button:nth-child(2) {
-  background: #f3d77d !important;
-  color: #17351f !important;
-  -webkit-text-fill-color: #17351f !important;
-}
-body [data-kk-announcement-card] button:last-child {
-  background: #fee2e2 !important;
-  color: #b91c1c !important;
-  -webkit-text-fill-color: #b91c1c !important;
-}
-body [data-kk-auth-content] {
-  color: #14251b !important;
-}
-body [data-kk-auth-content] label,
-body [data-kk-auth-content] p,
-body [data-kk-auth-content] h2,
-body [data-kk-auth-content] .text-slate-500,
-body [data-kk-auth-content] .text-slate-600,
-body [data-kk-auth-content] .text-slate-700,
-body [data-kk-auth-content] .text-slate-900 {
-  color: #243b2d !important;
-  -webkit-text-fill-color: #243b2d !important;
-}
-body [data-kk-auth-content] input,
-body [data-kk-auth-content] select,
-body [data-kk-auth-content] textarea {
-  background: #07351f !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-}
-body [data-kk-auth-content] input::placeholder,
-body [data-kk-auth-content] textarea::placeholder {
-  color: #c5d9cc !important;
-  -webkit-text-fill-color: #c5d9cc !important;
-}
-body [data-kk-auth-content] button[type="submit"] {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+@media (prefers-reduced-motion: reduce) {
+  .kasuwar-broadcast-track { animation: none; }
+  .kasuwar-broadcast-window { overflow-x: auto; }
+  .kasuwar-broadcast-group { white-space: normal; }
 }
