@@ -346,11 +346,31 @@ export default function App() {
     () => liveProducts.filter((p) => p.isPopular),
     [liveProducts]
   );
+  // Normalize the API catalogue before rendering so repeated records do not create duplicate cards.
+  // Keep separate seller listings when the seller identity is available.
+  const allProducts = useMemo(() => {
+    const seen = new Set<string>();
+    return [...liveProducts]
+      .sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || ''))
+      .filter((product) => {
+        const seller = String((product as any).sellerId || (product as any).seller?.id || (product as any).sellerName || 'unknown-seller').trim().toLowerCase();
+        const identity = [
+          String(product.name || '').trim().toLowerCase().replace(/\s+/g, ' '),
+          String(product.categoryId || product.category || '').trim().toLowerCase(),
+          String(product.price ?? ''),
+          seller,
+        ].join('::');
+        if (seen.has(identity)) return false;
+        seen.add(identity);
+        return true;
+      });
+  }, [liveProducts]);
   const newProducts = useMemo(
-    () => liveProducts.filter((p) => p.isNew).sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || '')).slice(0, 12),
-    [liveProducts]
+    () => allProducts.filter((p) => p.isNew).slice(0, 12),
+    [allProducts]
   );
-  const allProducts = useMemo(() => [...liveProducts].sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || '')), [liveProducts]);
+  // Exclude every product marked as new from All Products, not just the first 12 shown above.
+  const catalogueWithoutLatest = useMemo(() => allProducts.filter((p) => !p.isNew), [allProducts]);
   const specialOfferProducts = useMemo(
     () => liveProducts.filter((p) => (p.isSpecialOffer || (p.discountPercentage && p.discountPercentage >= 15)) && !p.isFlashSale),
     [liveProducts]
@@ -607,39 +627,33 @@ export default function App() {
             {!categoryFilteredProducts && (
               <>
 
-            {/* Full approved catalogue is the first product collection on the homepage. */}
-            <section id="all-products-section" className="scroll-mt-24 mx-auto my-8 w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
-              <div className="mb-5 rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm sm:p-5">
-                <div className="flex items-center gap-2">
-                  <span className="h-6 w-1.5 rounded-full bg-emerald-700" />
-                  <h2 className="text-xl font-black tracking-tight text-emerald-950 sm:text-2xl">All Products</h2>
-                </div>
-                <p className="ml-3 mt-1 text-xs font-medium text-slate-500 sm:text-sm">Browse all approved products from trusted sellers on Kasuwar Kanawa ({allProducts.length})</p>
-              </div>
-              {allProducts.length === 0 ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">No approved products are available yet.</div>
-              ) : (
-                <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-                  {allProducts.map((product) => (
-                    <ProductCard
-                      key={product.id}
-                      product={product}
-                      onAddToCart={handleAddToCart}
-                      onBuyNow={handleBuyNow}
-                      onViewDetails={(p) => setSelectedProductForDetail(p)}
-                    />
-                  ))}
-                </div>
-              )}
-            </section>
-
-            {/* Latest admin-marked products appear after the full catalogue when available. */}
+            {/* Latest Products is shown first; product IDs are excluded from the full catalogue below. */}
             <NewProductsSection
               products={newProducts}
               onAddToCart={handleAddToCart}
               onBuyNow={handleBuyNow}
               onViewDetails={(p) => setSelectedProductForDetail(p)}
             />
+
+            {/* All products without duplicates from the Latest Products section. */}
+            <section id="all-products-section" className="scroll-mt-24 mx-auto my-8 w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
+              <div className="mb-5 rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm sm:p-5">
+                <div className="flex items-center gap-2">
+                  <span className="h-6 w-1.5 rounded-full bg-emerald-700" />
+                  <h2 className="text-xl font-black tracking-tight text-emerald-950 sm:text-2xl">All Products</h2>
+                </div>
+                <p className="ml-3 mt-1 text-xs font-medium text-slate-500 sm:text-sm">Browse all approved products from trusted sellers on Kasuwar Kanawa ({catalogueWithoutLatest.length})</p>
+              </div>
+              {catalogueWithoutLatest.length === 0 ? (
+                <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">No additional products beyond Latest Products yet.</div>
+              ) : (
+                <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+                  {catalogueWithoutLatest.map((product) => (
+                    <ProductCard key={product.id} product={product} onAddToCart={handleAddToCart} onBuyNow={handleBuyNow} onViewDetails={(p) => setSelectedProductForDetail(p)} />
+                  ))}
+                </div>
+              )}
+            </section>
 
             <FlashSalesSection
               products={flashSaleProducts}
