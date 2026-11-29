@@ -346,13 +346,32 @@ export default function App() {
     () => liveProducts.filter((p) => p.isPopular),
     [liveProducts]
   );
+  // Normalize the API catalogue before rendering so repeated records do not create duplicate cards.
+  // Keep separate seller listings when the seller identity is available.
+  const allProducts = useMemo(() => {
+    const seen = new Set<string>();
+    return [...liveProducts]
+      .sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || ''))
+      .filter((product) => {
+        const seller = String((product as any).sellerId || (product as any).seller?.id || (product as any).sellerName || 'unknown-seller').trim().toLowerCase();
+        const identity = [
+          String(product.id || '').trim().toLowerCase(),
+          String(product.name || '').trim().toLowerCase().replace(/\s+/g, ' '),
+          String(product.categoryId || product.category || '').trim().toLowerCase(),
+          String(product.price ?? ''),
+          seller,
+        ].join('::');
+        if (seen.has(identity)) return false;
+        seen.add(identity);
+        return true;
+      });
+  }, [liveProducts]);
   const newProducts = useMemo(
-    () => liveProducts.filter((p) => p.isNew).sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || '')).slice(0, 12),
-    [liveProducts]
+    () => allProducts.filter((p) => p.isNew).slice(0, 12),
+    [allProducts]
   );
-  const allProducts = useMemo(() => [...liveProducts].sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || '')), [liveProducts]);
-  // Keep Latest Products at the top and remove them from the All Products grid to avoid duplicate cards.
-  const catalogueWithoutLatest = useMemo(() => allProducts.filter((p) => !newProducts.some((latest) => latest.id === p.id)), [allProducts, newProducts]);
+  // Exclude every product marked as new from All Products, not just the first 12 shown above.
+  const catalogueWithoutLatest = useMemo(() => allProducts.filter((p) => !p.isNew), [allProducts]);
   const specialOfferProducts = useMemo(
     () => liveProducts.filter((p) => (p.isSpecialOffer || (p.discountPercentage && p.discountPercentage >= 15)) && !p.isFlashSale),
     [liveProducts]
