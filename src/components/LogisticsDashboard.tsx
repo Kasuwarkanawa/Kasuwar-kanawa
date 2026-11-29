@@ -142,7 +142,7 @@ export const LogisticsDashboard: React.FC<Props> = ({ user, onClose, onLogout, o
 
   return (
     <div className="fixed inset-0 z-[100] flex items-start justify-center bg-[#031b14]/85 p-0 backdrop-blur-md sm:p-4">
-      <div className="h-[100dvh] w-full max-w-[1440px] overflow-y-auto bg-[#f5f8f4] shadow-2xl sm:h-[94vh] sm:rounded-[28px]">
+      <div className="h-[100dvh] w-full max-w-[1440px] overflow-y-auto bg-[#0A4A26] text-white shadow-2xl sm:h-[94vh] sm:rounded-[28px]">
         {company.logo && <ImagePreview src={company.logo} alt={company.companyName} isOpen={companyImagePreviewOpen} onClose={() => setCompanyImagePreviewOpen(false)} />}
         <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-[#063b2a] via-[#07583b] to-[#0b6846] p-4 text-white shadow-lg sm:p-7">
           <div className="flex items-center gap-3 min-w-0">
@@ -156,11 +156,11 @@ export const LogisticsDashboard: React.FC<Props> = ({ user, onClose, onLogout, o
           </div>
         </header>
 
-        <main className="space-y-5 bg-[radial-gradient(circle_at_top_right,_rgba(226,194,116,.12),_transparent_32%),#f5f8f4] p-4 sm:p-7">
+        <main className="space-y-5 bg-[radial-gradient(circle_at_top_right,_rgba(226,194,116,.12),_transparent_32%),#06381C] p-4 sm:p-7">
           {notice && <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{notice}<button onClick={() => setNotice('')} className="float-right font-bold">×</button></div>}
           {error && <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800 flex gap-2"><AlertCircle size={18} className="shrink-0"/><span>{error}</span><button onClick={() => setError('')} className="ml-auto font-bold">×</button></div>}
-          <nav className="grid grid-cols-2 gap-2 rounded-[22px] border border-emerald-100 bg-white p-3 shadow-sm sm:grid-cols-3 sm:gap-3 sm:p-4 lg:grid-cols-4">
-            {(['overview', 'orders', 'agents', 'shipments', 'centres', 'areas', 'cod'] as const).map(item => <button key={item} onClick={() => setTab(item)} className={`rounded-xl p-3 font-bold capitalize border ${tab === item ? 'bg-emerald-800 text-white border-emerald-800' : 'bg-white text-slate-700 border-slate-200'}`}>{item === 'agents' ? 'Delivery Agents' : item === 'shipments' ? 'Tracking & Shipments' : item === 'orders' ? 'Available Orders' : item === 'centres' ? 'Pickup Centres' : item === 'areas' ? 'Service Areas & Fees' : item === 'cod' ? 'COD Remittance' : 'Overview'}</button>)}
+          <nav className="grid grid-cols-2 gap-2 rounded-[22px] border border-emerald-700 bg-[#0A4A26] p-3 shadow-sm sm:grid-cols-3 sm:gap-3 sm:p-4 lg:grid-cols-4">
+            {(['overview', 'orders', 'agents', 'shipments', 'centres', 'areas', 'cod'] as const).map(item => <button key={item} onClick={() => setTab(item)} className={`rounded-xl p-3 font-bold capitalize border ${tab === item ? 'bg-emerald-800 text-white border-emerald-800' : 'bg-[#06381C] text-emerald-100 border-emerald-700'}`}>{item === 'agents' ? 'Delivery Agents' : item === 'shipments' ? 'Tracking & Shipments' : item === 'orders' ? 'Available Orders' : item === 'centres' ? 'Pickup Centres' : item === 'areas' ? 'Service Areas & Fees' : item === 'cod' ? 'COD Remittance' : 'Overview'}</button>)}
           </nav>
 
           {tab === 'overview' && <>
