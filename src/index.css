@@ -360,7 +360,7 @@ header {
   border-color: rgba(255,255,255,.16) !important;
   box-shadow: none !important;
 }
-header .text-\\[\\#0B172E\\],
+header [class~="text-[#0B172E]"],
 header [class*="text-slate-"],
 header [class*="text-gray-"] {
   color: #f4fff6 !important;
@@ -396,7 +396,7 @@ body::before {
 }
 /* Main content headings and dark navy labels become high-contrast ivory. */
 main :is(h1,h2,h3,h4,h5,h6),
-main .text-\\[\\#0B172E\\], main [class*="text-slate-900"],
+main [class~="text-[#0B172E]"], main [class*="text-slate-900"],
 main [class*="text-slate-800"], main [class*="text-gray-900"],
 main [class*="text-gray-800"] {
   color: var(--kk-text-primary) !important;
