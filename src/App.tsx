@@ -355,7 +355,6 @@ export default function App() {
       .filter((product) => {
         const seller = String((product as any).sellerId || (product as any).seller?.id || (product as any).sellerName || 'unknown-seller').trim().toLowerCase();
         const identity = [
-          String(product.id || '').trim().toLowerCase(),
           String(product.name || '').trim().toLowerCase().replace(/\s+/g, ' '),
           String(product.categoryId || product.category || '').trim().toLowerCase(),
           String(product.price ?? ''),
