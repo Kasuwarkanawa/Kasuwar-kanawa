@@ -56,7 +56,7 @@ export const CategoriesSection: React.FC<Props> = ({ selectedCategory, onSelectC
 
       <nav
         aria-label="Product categories"
-        className="sticky top-0 z-40 -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto bg-[#063b2a] px-4 py-3 pb-4 shadow-lg sm:mx-0 sm:px-0 sm:py-3"
+        className="sticky top-0 z-40 -mx-4 grid auto-cols-[calc((100%-24px)/4)] grid-flow-col snap-x snap-mandatory gap-2 overflow-x-auto bg-[#063b2a] px-4 py-3 pb-4 shadow-lg sm:mx-0 sm:auto-cols-[minmax(112px,1fr)] sm:gap-3 sm:px-0"
       >
         {all.map((cat, index) => {
           const Icon = ICONS[cat.iconName] || ShoppingBasket;
@@ -74,15 +74,15 @@ export const CategoriesSection: React.FC<Props> = ({ selectedCategory, onSelectC
               onClick={() => onSelectCategory(selected ? 'all' : cat.id)}
               aria-pressed={selected}
               className={
-                'group flex w-[178px] shrink-0 snap-start items-center gap-3 rounded-2xl border p-2.5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:w-[205px] sm:p-3 ' +
+                'group flex min-w-0 snap-start flex-col items-center justify-start rounded-xl border p-1.5 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:rounded-2xl sm:p-2.5 ' +
                 (selected
                   ? 'border-[#F2D27A] bg-[#F2D27A] text-[#0B172E] ring-2 ring-[#F2D27A]/30'
                   : 'border-white/20 bg-white/10 text-white hover:border-white/40 hover:bg-white/15')
               }
             >
-              <span className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-inner sm:h-16 sm:w-16">
+              <span className="relative flex aspect-square w-full max-w-[76px] items-center justify-center overflow-hidden rounded-xl bg-white shadow-inner sm:max-w-[112px] sm:rounded-2xl">
                 <span className={'absolute inset-0 flex items-center justify-center ' + PASTELS[index % PASTELS.length]}>
-                  <Icon className="h-6 w-6" />
+                  <Icon className="h-5 w-5 sm:h-7 sm:w-7" />
                 </span>
                 {cat.image && (
                   <img
@@ -95,12 +95,12 @@ export const CategoriesSection: React.FC<Props> = ({ selectedCategory, onSelectC
                   />
                 )}
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="block line-clamp-2 text-xs font-black leading-snug sm:text-sm">{cat.name}</span>
-                <span className={'mt-1 block text-[10px] font-semibold ' + (selected ? 'text-slate-700' : 'text-white/75')}>
+              <span className="mt-1.5 min-w-0 w-full">
+                <span className="block line-clamp-2 line-clamp-2 text-[10px] font-black leading-tight sm:text-sm">{cat.name}</span>
+                <span className={'mt-1 block text-[9px] font-semibold sm:text-[10px] ' + (selected ? 'text-slate-700' : 'text-white/75')}>
                   {count} {count === 1 ? 'product' : 'products'}
                 </span>
-                <span className={'mt-1 block text-[9px] font-bold ' + (selected ? 'text-slate-700' : 'text-[#F2D27A]')}>
+                <span className={'mt-1 hidden text-[9px] font-bold sm:block ' + (selected ? 'text-slate-700' : 'text-[#F2D27A]')}>
                   Tap to browse
                 </span>
               </span>
