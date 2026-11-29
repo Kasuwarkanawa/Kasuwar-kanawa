@@ -593,7 +593,7 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-[#062d21]">
-      <div className="relative mx-auto flex h-[100dvh] w-full max-w-[1500px] flex-col overflow-hidden bg-[#f5f8f4] shadow-2xl sm:my-3 sm:h-[calc(100dvh-24px)] sm:rounded-[28px]">
+      <div className="relative mx-auto flex h-[100dvh] w-full max-w-[1500px] flex-col overflow-hidden bg-[#0A4A26] text-white shadow-2xl sm:my-3 sm:h-[calc(100dvh-24px)] sm:rounded-[28px]">
         {showSellerWelcome && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
             <div className="w-full max-w-xl max-h-[90dvh] overflow-y-auto rounded-3xl border border-pink-200 bg-white p-5 shadow-2xl sm:p-7">
@@ -733,7 +733,7 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
         })()}
 
         {/* Profile Card / Quick Info Bar */}
-        {activeTab !== 'menu' && <div className="bg-white px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs">
+        {activeTab !== 'menu' && <div className="bg-[#06381C] text-white px-5 py-3 border-b border-emerald-700 flex flex-wrap items-center justify-between gap-4 text-xs">
           <div className="flex flex-wrap items-center gap-4 text-slate-600">
             <span className="flex items-center gap-1.5 font-medium">
               <UserIcon className="w-3.5 h-3.5 text-[#E6007E]" />
@@ -876,7 +876,7 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
         </div>}
 
         {/* Dashboard Main Content Body */}
-        <div className={`flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 bg-slate-50 ${activeTab === 'menu' ? 'hidden' : ''}`}>
+        <div className={`flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 bg-[#06381C] ${activeTab === 'menu' ? 'hidden' : ''}`}>
           
           {activeTab === 'cod' && <CODSettlementPanel role="seller" />}
           {activeTab === 'transfer' && <TransferPayoutPanel role="seller" />}
