@@ -160,7 +160,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       {/* Backdrop */}
       <div onClick={onClose} className="fixed inset-0 bg-[#031b14]/80 backdrop-blur-md transition-opacity" />
 
-      <div data-kk-auth-modal className="relative z-10 w-full max-w-xl overflow-hidden rounded-[26px] border border-emerald-100 bg-[#f8faf7] shadow-2xl animate-in zoom-in-95 duration-200">
+      <div data-kk-auth-modal className="relative z-10 w-full max-w-xl overflow-hidden rounded-[26px] border border-emerald-700 bg-[#0A4A26] shadow-2xl animate-in zoom-in-95 duration-200">
         {/* Header */}
         <div className="flex items-center justify-between bg-gradient-to-r from-[#063b2a] to-[#0b6846] p-4 text-white shadow-md sm:p-6">
           <div className="flex items-center gap-2.5">
@@ -190,7 +190,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
         {/* Tab switchers */}
         {(mode === 'login' || mode === 'register') && (
-          <div className="flex border-b border-slate-200 bg-slate-50 text-xs font-bold">
+          <div className="flex border-b border-emerald-700 bg-[#06381C] text-xs font-bold">
             <button
               type="button"
               onClick={() => {
