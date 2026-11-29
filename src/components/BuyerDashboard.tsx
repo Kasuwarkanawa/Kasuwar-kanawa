@@ -239,7 +239,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
       {/* Backdrop */}
       <div onClick={onClose} className="fixed inset-0 bg-[#031b14]/85 backdrop-blur-md transition-opacity" />
 
-      <div className="relative z-10 mx-auto flex h-[100dvh] w-full max-w-[1500px] flex-col overflow-hidden bg-[#f5f8f4] shadow-2xl animate-in fade-in duration-200 sm:my-3 sm:h-[calc(100dvh-24px)] sm:rounded-[28px]">
+      <div className="relative z-10 mx-auto flex h-[100dvh] w-full max-w-[1500px] flex-col overflow-hidden bg-[#0A4A26] text-white shadow-2xl animate-in fade-in duration-200 sm:my-3 sm:h-[calc(100dvh-24px)] sm:rounded-[28px]">
         {/* Top Header */}
         <div className="shrink-0 border-b border-white/10 bg-gradient-to-r from-[#063b2a] via-[#07583b] to-[#0b6846] px-4 py-4 text-white shadow-lg sm:px-7 sm:py-5">
           <div className="flex items-center gap-3">
@@ -276,18 +276,18 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-          <aside className="shrink-0 border-b border-emerald-100 bg-white p-3 lg:w-64 lg:border-b-0 lg:border-r lg:p-5">
-            <p className="hidden px-3 pb-3 text-[10px] font-black uppercase tracking-[.2em] text-emerald-700 lg:block">My workspace</p>
+          <aside className="shrink-0 border-b border-emerald-700 bg-[#06381C] p-3 lg:w-64 lg:border-b-0 lg:border-r lg:p-5">
+            <p className="hidden px-3 pb-3 text-[10px] font-black uppercase tracking-[.2em] text-[#e6bf63] lg:block">My workspace</p>
             <nav aria-label="Buyer dashboard sections" className="flex gap-2 overflow-x-auto lg:flex-col lg:gap-1">
-              <button type="button" onClick={() => setActiveTab('overview')} className={"flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-4 text-sm font-bold transition lg:w-full lg:text-left "+(activeTab==='overview'?"bg-[#13622B] text-white shadow-md":"text-slate-600 hover:bg-emerald-50 hover:text-[#13622B]")}><Package className="h-4 w-4"/>Overview</button>
+              <button type="button" onClick={() => setActiveTab('overview')} className={"flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-4 text-sm font-bold transition lg:w-full lg:text-left "+(activeTab==='overview'?"bg-[#13622B] text-white shadow-md":"text-emerald-100 hover:bg-white/10 hover:text-white")}><Package className="h-4 w-4"/>Overview</button>
               <button type="button" onClick={() => setActiveTab('orders')} className={"flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-4 text-sm font-bold transition lg:w-full lg:text-left "+(activeTab==='orders'?"bg-[#13622B] text-white shadow-md":"text-slate-600 hover:bg-emerald-50 hover:text-[#13622B]")}><Truck className="h-4 w-4"/>My Orders <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px]">{orders.length}</span></button>
               <button type="button" onClick={() => setActiveTab('profile')} className={"flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-4 text-sm font-bold transition lg:w-full lg:text-left "+(activeTab==='profile'?"bg-[#13622B] text-white shadow-md":"text-slate-600 hover:bg-emerald-50 hover:text-[#13622B]")}><UserIcon className="h-4 w-4"/>Profile & Address</button>
-              <a href="https://wa.me/2349060938835" target="_blank" rel="noreferrer" className="flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-4 text-sm font-bold text-slate-600 transition hover:bg-emerald-50 hover:text-[#13622B] lg:w-full"><MessageCircle className="h-4 w-4"/>Customer Support</a>
+              <a href="https://wa.me/2349060938835" target="_blank" rel="noreferrer" className="flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-4 text-sm font-bold text-emerald-100 transition hover:bg-white/10 hover:text-white lg:w-full"><MessageCircle className="h-4 w-4"/>Customer Support</a>
             </nav>
           </aside>
 
         {/* Content Body */}
-        <div className="min-h-0 flex-1 space-y-6 overflow-y-auto bg-[#f5f8f4] p-4 sm:p-7 lg:p-8">
+        <div className="min-h-0 flex-1 space-y-6 overflow-y-auto bg-[#06381C] p-4 sm:p-7 lg:p-8">
           {activeTab === 'overview' && (
             <div className="space-y-5">
               <section className="rounded-[26px] bg-gradient-to-br from-[#063b2a] via-[#07583b] to-[#0b6846] text-white p-6 sm:p-8 shadow-[0_18px_45px_rgba(5,65,42,.18)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">

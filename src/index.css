@@ -143,15 +143,16 @@ th { font-weight: 800; }
   }
 }
 
-/* Authentication modal: a deliberately light, readable form on the forest canvas. */
+/* Authentication surfaces follow the forest-green marketplace theme. */
 [data-kk-auth-modal] {
-  color: #173A25 !important;
-  background: #F8FAF7 !important;
-  color-scheme: light;
+  color: #F4FFF6 !important;
+  background: #0A4A26 !important;
+  border-color: rgba(234,179,8,.35) !important;
+  color-scheme: dark;
 }
 [data-kk-auth-modal] [data-kk-auth-content] {
-  color: #173A25 !important;
-  background: #F8FAF7 !important;
+  color: #F4FFF6 !important;
+  background: #0A4A26 !important;
 }
 [data-kk-auth-modal] label,
 [data-kk-auth-modal] p,
@@ -160,8 +161,8 @@ th { font-weight: 800; }
 [data-kk-auth-modal] .text-slate-500,
 [data-kk-auth-modal] .text-slate-600,
 [data-kk-auth-modal] .text-slate-700 {
-  color: #244A34 !important;
-  -webkit-text-fill-color: #244A34 !important;
+  color: #E5F3E8 !important;
+  -webkit-text-fill-color: #E5F3E8 !important;
 }
 [data-kk-auth-modal] input:not([type="file"]),
 [data-kk-auth-modal] select,
@@ -202,8 +203,8 @@ th { font-weight: 800; }
   border-bottom: 2px solid #D6A52B !important;
 }
 [data-kk-auth-modal] button[data-kk-auth-tab="inactive"] {
-  color: #496454 !important;
-  background: #EFF4EF !important;
+  color: #E5F3E8 !important;
+  background: #06381C !important;
 }
 [data-kk-auth-modal] button[data-kk-auth-tab] * {
   -webkit-text-fill-color: currentColor !important;

@@ -1230,8 +1230,8 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-60 bg-slate-950 overflow-hidden">
-      <div className="bg-slate-50 w-full h-[100dvh] overflow-hidden flex flex-col min-h-0 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-60 bg-[#053223] overflow-hidden">
+      <div className="bg-[#0A4A26] text-white w-full h-[100dvh] overflow-hidden flex flex-col min-h-0 animate-in fade-in duration-200">
         
         {/* ============================================================ */}
         {/* 1. SUPER ADMIN LOGIN GATE (If not authenticated as admin) */}
@@ -1239,7 +1239,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
         {!isSuperAdmin ? (
           <div className="flex flex-col flex-1">
             {/* Header */}
-            <div className="bg-[#0B172E] text-white p-5 flex items-center justify-between border-b border-[#1b2b4e]">
+            <div className="bg-gradient-to-r from-[#063b2a] to-[#0b6846] text-white p-5 flex items-center justify-between border-b border-[#1b2b4e]">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 bg-[#E6007E] rounded-xl text-white shadow-lg">
                   <ShieldCheck className="w-6 h-6" />
@@ -1259,7 +1259,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
             </div>
 
             {/* Login Box */}
-            <div className="flex-1 p-6 sm:p-10 flex items-center justify-center bg-slate-50">
+            <div className="flex-1 p-6 sm:p-10 flex items-center justify-center bg-[#06381C]">
               <div className="w-full max-w-md bg-white p-6 sm:p-8 rounded-2xl shadow-xl border border-slate-200">
                 <div className="text-center mb-6">
                   <div className="w-16 h-16 bg-[#0B172E] text-[#E6007E] rounded-2xl mx-auto flex items-center justify-center mb-3 shadow-md border-2 border-[#E6007E]">
@@ -1510,7 +1510,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
             )}
 
             {/* Main Content Body */}
-            <div className={`p-4 sm:p-6 overflow-y-auto overscroll-contain flex-1 min-h-0 space-y-5 bg-slate-50 [touch-action:pan-y] ${activeTab === 'menu' ? 'hidden' : ''}`}>
+            <div className={`p-4 sm:p-6 overflow-y-auto overscroll-contain flex-1 min-h-0 space-y-5 bg-[#06381C] [touch-action:pan-y] ${activeTab === 'menu' ? 'hidden' : ''}`}>
               
               {activeTab === 'subscriptions' && <SubscriptionCenter role="admin" />}
 
