@@ -341,6 +341,24 @@ async function dispatch(req: Request, origin: string | null) {
   }
 
   if (method === "GET" && path === "/products") {
+    // Keep scheduled/live campaign product flags synchronized on every storefront catalogue read.
+    const campaignNow=new Date().toISOString();
+    const {data:dueCampaigns,error:dueCampaignError}=await db.from("SpecialOfferCampaign").select("id,productIds").eq("status","scheduled").lte("startsAt",campaignNow).gt("endsAt",campaignNow);
+    if(dueCampaignError)throw dueCampaignError;
+    for(const campaign of dueCampaigns??[]) {
+      await db.from("SpecialOfferCampaign").update({status:"active",startedAt:campaignNow,updatedAt:campaignNow}).eq("id",campaign.id);
+      for(const productId of campaign.productIds??[])await db.from("Product").update({isSpecialOffer:true,updatedAt:campaignNow}).eq("id",productId);
+    }
+    const {data:expiredCampaigns,error:expiredCampaignError}=await db.from("SpecialOfferCampaign").select("id,productIds").eq("status","active").lte("endsAt",campaignNow);
+    if(expiredCampaignError)throw expiredCampaignError;
+    for(const campaign of expiredCampaigns??[]) {
+      await db.from("SpecialOfferCampaign").update({status:"ended",endedAt:campaignNow,updatedAt:campaignNow}).eq("id",campaign.id);
+      for(const productId of campaign.productIds??[]) {
+        const {data:other,error:otherError}=await db.from("SpecialOfferCampaign").select("id").neq("id",campaign.id).eq("status","active").contains("productIds",[productId]).gt("endsAt",campaignNow).limit(1);
+        if(otherError)throw otherError;
+        if(!other?.length)await db.from("Product").update({isSpecialOffer:false,updatedAt:campaignNow}).eq("id",productId);
+      }
+    }
     const take = Math.min(100,Math.max(1,Number(url.searchParams.get("take") ?? 50)));
     const skip = Math.max(0,Number(url.searchParams.get("skip") ?? 0));
     await runSubscriptionExpiry();
