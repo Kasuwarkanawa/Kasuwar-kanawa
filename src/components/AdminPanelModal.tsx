@@ -797,6 +797,11 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
     setIsAddingProduct(true);
   };
 
+  const handleOpenAddSpecialOffer = () => {
+    handleOpenAddProduct();
+    setProdIsSpecialOffer(true);
+  };
+
   const handleOpenEditProduct = (p: Product) => {
     setEditingProduct(p);
     setProdName(p.name);
@@ -2921,7 +2926,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                   }}
                   onEditProduct={handleOpenEditProduct}
                   onEditDiscount={handleOpenEditDiscount}
-                  onAddProduct={handleOpenAddProduct}
+                  onAddProduct={handleOpenAddSpecialOffer}
                 />
               )}
 
