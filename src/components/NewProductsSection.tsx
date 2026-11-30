@@ -25,12 +25,12 @@ export const NewProductsSection: React.FC<NewProductsSectionProps> = ({
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-7 rounded-full bg-[#d6b45f] inline-block" />
             <h2 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight flex items-center gap-2">
-              <span>New Products</span>
+              <span>Latest Products</span>
               <Sparkles className="w-5 h-5 text-emerald-700" />
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5 ml-4.5">
-            Sabuwar Shigo – Fresh stock arrivals with guaranteed manufacturer warranty
+            Sabbin kayayyaki — suna nan na awanni 24 kafin su koma All Products
           </p>
         </div>
 
