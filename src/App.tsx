@@ -5,9 +5,8 @@ import { Header } from './components/Header';
 import { NavigationBar } from './components/NavigationBar';
 import { TrustBadges } from './components/TrustBadges';
 import { FlashSalesSection } from './components/FlashSalesSection';
-import { SpecialOffersSection } from './components/SpecialOffersSection';
+import { SpecialOffersBanner } from './components/SpecialOffersBanner';
 import { DiscountAdvertisements } from './components/DiscountAdvertisements';
-import { PopularProductsSection } from './components/PopularProductsSection';
 import { NewProductsSection } from './components/NewProductsSection';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
@@ -346,60 +345,56 @@ export default function App() {
     () => liveProducts.filter((p) => p.isPopular),
     [liveProducts]
   );
-  // Normalize the API catalogue before rendering so repeated records do not create duplicate cards.
-  // Keep separate seller listings when the seller identity is available.
+  // One canonical catalogue: newest record wins when the same item was listed more than once.
+  // Identity intentionally ignores price and seller so repeated copies do not create duplicate cards.
   const allProducts = useMemo(() => {
     const seen = new Set<string>();
     return [...liveProducts]
-      .sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || ''))
+      .sort((a, b) => (Date.parse(b.createdAt || '') || 0) - (Date.parse(a.createdAt || '') || 0))
       .filter((product) => {
-        const seller = String((product as any).sellerId || (product as any).seller?.id || (product as any).sellerName || 'unknown-seller').trim().toLowerCase();
-        const identity = [
-          String(product.name || '').trim().toLowerCase().replace(/\s+/g, ' '),
-          String(product.categoryId || product.category || '').trim().toLowerCase(),
-          String(product.price ?? ''),
-          seller,
-        ].join('::');
-        if (seen.has(identity)) return false;
+        const name = String(product.name || '').normalize('NFKC').trim().toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ');
+        const category = String(product.categoryId || product.category || '').normalize('NFKC').trim().toLocaleLowerCase().replace(/\\s+/g, ' ');
+        const identity = `${name}::${category}`;
+        if (!name || seen.has(identity)) return false;
         seen.add(identity);
         return true;
       });
   }, [liveProducts]);
-  const newProducts = useMemo(
-    () => allProducts.filter((p) => p.isNew).slice(0, 12),
-    [allProducts]
+
+  // Latest is time-based: a new item leaves this row automatically after 24 hours.
+  const newProducts = useMemo(() => {
+    const now = Date.now();
+    const twentyFourHours = 24 * 60 * 60 * 1000;
+    return allProducts.filter((product) => {
+      const createdAt = Date.parse(product.createdAt || '');
+      return Number.isFinite(createdAt) && createdAt <= now && now - createdAt < twentyFourHours;
+    });
+  }, [allProducts]);
+
+  const catalogueWithoutLatest = useMemo(
+    () => allProducts.filter((product) => !newProducts.some((latest) => latest.id === product.id)),
+    [allProducts, newProducts]
   );
-  // Exclude every product marked as new from All Products, not just the first 12 shown above.
-  const catalogueWithoutLatest = useMemo(() => allProducts.filter((p) => !p.isNew), [allProducts]);
+
+  // Special offers are highlighted in one banner, not repeated in another product-card grid.
   const specialOfferProducts = useMemo(
-    () => liveProducts.filter((p) => (p.isSpecialOffer || (p.discountPercentage && p.discountPercentage >= 15)) && !p.isFlashSale),
-    [liveProducts]
-  );
-  // Keep homepage collections mutually exclusive so a product card is not repeated in several rows.
-  const homepagePopularProducts = useMemo(() => {
-    const featured = popularProducts.length > 0 ? popularProducts : liveProducts;
-    return featured.filter((p) => !flashSaleProducts.some((x) => x.id === p.id) && !specialOfferProducts.some((x) => x.id === p.id)).slice(0, 8);
-  }, [liveProducts, popularProducts, flashSaleProducts, specialOfferProducts]);
-  const homepageNewProducts = useMemo(
-    () => newProducts.filter((p) => !flashSaleProducts.some((x) => x.id === p.id) && !specialOfferProducts.some((x) => x.id === p.id) && !homepagePopularProducts.some((x) => x.id === p.id)).slice(0, 8),
-    [newProducts, flashSaleProducts, specialOfferProducts, homepagePopularProducts]
-  );
-  const homepageRecommendedProducts = useMemo(
-    () => allProducts.filter((p) => !flashSaleProducts.some((x) => x.id === p.id) && !specialOfferProducts.some((x) => x.id === p.id) && !homepagePopularProducts.some((x) => x.id === p.id) && !homepageNewProducts.some((x) => x.id === p.id)),
-    [allProducts, flashSaleProducts, specialOfferProducts, homepagePopularProducts, homepageNewProducts]
+    () => allProducts.filter((product) =>
+      (product.isSpecialOffer || (product.discountPercentage || 0) >= 15) && !product.isFlashSale
+    ),
+    [allProducts]
   );
 
   // Search Results
   const searchResults = useMemo(() => {
     if (!searchQuery.trim()) return null;
     const q = searchQuery.toLowerCase();
-    return liveProducts.filter(
+    return allProducts.filter(
       (p) =>
         p.name.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
         (p.description && p.description.toLowerCase().includes(q))
     );
-  }, [searchQuery, liveProducts]);
+  }, [searchQuery, allProducts]);
 
   // Category Filter Results
   const categoryFilteredProducts = useMemo(() => {
@@ -407,14 +402,14 @@ export default function App() {
     const selected = db.getCategories().find((category) => category.id === selectedCategory);
     const selectedName = selected?.name.trim().toLocaleLowerCase();
     const selectedId = selectedCategory.trim().toLocaleLowerCase();
-    return liveProducts.filter((product) => {
+    return allProducts.filter((product) => {
       const productCategory = product.category.trim().toLocaleLowerCase();
       const productCategoryId = product.categoryId?.trim().toLocaleLowerCase();
       return productCategoryId === selectedId ||
         productCategory === selectedId ||
         (selectedName !== undefined && productCategory === selectedName);
-    }).sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || ''));
-  }, [selectedCategory, liveProducts]);
+    });
+  }, [selectedCategory, allProducts]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -636,7 +631,7 @@ export default function App() {
               onViewDetails={(p) => setSelectedProductForDetail(p)}
             />
 
-            {/* Latest Products is shown first; product IDs are excluded from the full catalogue below. */}
+            {/* New arrivals appear here for their first 24 hours only. */}
             <NewProductsSection
               products={newProducts}
               onAddToCart={handleAddToCart}
@@ -664,16 +659,8 @@ export default function App() {
               )}
             </section>
 
-            <PopularProductsSection
-              products={homepagePopularProducts}
-              onAddToCart={handleAddToCart}
-              onBuyNow={handleBuyNow}
-              onViewDetails={(p) => setSelectedProductForDetail(p)}
-            />
-            <SpecialOffersSection
+            <SpecialOffersBanner
               products={specialOfferProducts}
-              onAddToCart={handleAddToCart}
-              onBuyNow={handleBuyNow}
               onViewDetails={(p) => setSelectedProductForDetail(p)}
             />
             <DiscountAdvertisements
