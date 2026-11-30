@@ -3670,19 +3670,19 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
       {/* ============================================================ */}
       {isAddingProduct && (
         <div className="fixed inset-0 z-70 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-lg rounded-2xl p-5 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b pb-2">
-              <h3 className="font-black text-sm text-[#0B172E]">
+          <div className="w-full max-w-lg rounded-2xl border border-emerald-400/50 bg-[#06381C] p-5 text-white shadow-2xl shadow-emerald-950/40 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-emerald-300/30 pb-2">
+              <h3 className="font-black text-base text-white">
                 {editingProduct ? 'Edit Product' : 'Add New Marketplace Product'}
               </h3>
-              <button onClick={() => setIsAddingProduct(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setIsAddingProduct(false)} className="rounded-lg bg-emerald-900/70 p-2 text-white hover:bg-emerald-800">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <form onSubmit={handleSaveProduct} className="space-y-3 text-xs">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Product Title</label>
+                <label className="block font-bold text-emerald-50 mb-1">Product Title</label>
                 <input
                   type="text"
                   required
@@ -3694,7 +3694,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Category / Market</label>
+                  <label className="block font-bold text-emerald-50 mb-1">Category / Market</label>
                   <select
                     value={prodCategory}
                     onChange={(e) => setProdCategory(e.target.value)}
@@ -3710,7 +3710,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Assigned Seller</label>
+                  <label className="block font-bold text-emerald-50 mb-1">Assigned Seller</label>
                   <select
                     value={prodSellerId}
                     onChange={(e) => setProdSellerId(e.target.value)}
@@ -3725,7 +3725,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
 
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Selling Price (₦)</label>
+                  <label className="block font-bold text-emerald-50 mb-1">Selling Price (₦)</label>
                   <input
                     type="number"
                     required
@@ -3735,7 +3735,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Original Price (₦)</label>
+                  <label className="block font-bold text-emerald-50 mb-1">Original Price (₦)</label>
                   <input
                     type="number"
                     value={prodOrigPrice}
@@ -3744,7 +3744,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Discount (%)</label>
+                  <label className="block font-bold text-emerald-50 mb-1">Discount (%)</label>
                   <input
                     type="number"
                     value={prodDiscountPercent}
@@ -3764,7 +3764,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
               </label>
 
               <div className="space-y-3">
-                <label className="block font-bold text-slate-700 mb-1">Product Image</label>
+                <label className="block font-bold text-emerald-50 mb-1">Product Image</label>
                 <div className="flex flex-wrap items-center gap-3">
                   <img src={prodImage} alt="Product preview" className="h-24 w-24 rounded-xl border border-slate-200 object-cover bg-slate-50" />
                   <div className="flex flex-col gap-2">
@@ -3800,7 +3800,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Description</label>
+                <label className="block font-bold text-emerald-50 mb-1">Description</label>
                 <textarea
                   rows={3}
                   value={prodDescription}
@@ -3813,13 +3813,13 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAddingProduct(false)}
-                  className="px-3 py-1.5 border border-slate-300 rounded-lg font-bold"
+                  className="rounded-lg border border-emerald-300 bg-emerald-950 px-4 py-2 font-bold text-white hover:bg-emerald-900"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-[#E6007E] text-white font-bold rounded-lg"
+                  className="rounded-lg bg-[#E6007E] px-4 py-2 font-bold text-white shadow-lg shadow-pink-950/30 hover:bg-pink-700"
                 >
                   Save Product
                 </button>
