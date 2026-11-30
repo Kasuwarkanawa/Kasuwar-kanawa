@@ -11,8 +11,16 @@ export const SpecialOffersBanner: React.FC<SpecialOffersBannerProps> = ({ produc
   if (!products.length) return null;
 
   return (
-    <section id="special-offers-section" className="mx-auto my-8 w-full max-w-[1440px] px-3 sm:px-6">
-      <div className="relative isolate overflow-hidden rounded-[26px] border border-amber-300/50 bg-gradient-to-br from-[#2b1608] via-[#78320c] to-[#0b6846] p-4 text-white shadow-[0_18px_55px_rgba(120,50,12,.28)] sm:p-6">
+    <section id="special-offers-section" className="special-offers-vfx mx-auto my-8 w-full max-w-[1440px] px-3 sm:px-6">
+      <style>{`
+        @keyframes publicOfferGlow { 0%,100% { box-shadow: 0 0 24px rgba(251,191,36,.16); } 50% { box-shadow: 0 0 42px rgba(217,70,239,.28); } }
+        @keyframes publicOfferSweep { from { transform: translateX(-140%) skewX(-20deg); } to { transform: translateX(320%) skewX(-20deg); } }
+        .special-offers-vfx .offer-panel { animation: publicOfferGlow 4s ease-in-out infinite; }
+        .special-offers-vfx .offer-deal { position: relative; overflow: hidden; }
+        .special-offers-vfx .offer-deal:after { content: ''; position: absolute; inset: 0 auto 0 -35%; width: 22%; pointer-events: none; background: linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent); animation: publicOfferSweep 5.5s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .special-offers-vfx .offer-panel, .special-offers-vfx .offer-deal:after { animation: none !important; } }
+      `}</style>
+      <div className="offer-panel relative isolate overflow-hidden rounded-[26px] border border-amber-300/50 bg-gradient-to-br from-[#2b1608] via-[#78320c] to-[#0b6846] p-4 text-white shadow-[0_18px_55px_rgba(120,50,12,.28)] sm:p-6">
         <div className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full bg-amber-300/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-20 left-1/4 h-48 w-48 rounded-full bg-emerald-300/20 blur-3xl" />
         <div className="relative z-10 mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -35,7 +43,7 @@ export const SpecialOffersBanner: React.FC<SpecialOffersBannerProps> = ({ produc
         <div className="relative z-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {products.slice(0, 6).map((product) => (
             <button key={product.id} type="button" onClick={() => onViewDetails(product)}
-              className="group flex min-w-0 items-center gap-3 rounded-2xl border border-white/20 bg-black/20 p-3 text-left shadow-lg backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-amber-200 hover:bg-black/30 hover:shadow-2xl">
+              className="offer-deal group flex min-w-0 items-center gap-3 rounded-2xl border border-white/20 bg-black/20 p-3 text-left shadow-lg backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-amber-200 hover:bg-black/30 hover:shadow-2xl">
               <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/20 bg-white">
                 <img src={product.image} alt={product.name} className="h-full w-full object-contain transition duration-500 group-hover:scale-110" loading="lazy" />
                 <span className="absolute left-1 top-1 inline-flex items-center gap-0.5 rounded-md bg-red-600 px-1.5 py-0.5 text-[9px] font-black text-white shadow">
