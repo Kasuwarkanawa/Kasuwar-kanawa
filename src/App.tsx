@@ -341,10 +341,6 @@ export default function App() {
     return liveProducts.filter((p) => p.isFlashSale);
   }, [liveProducts, activeFlashSale]);
 
-  const popularProducts = useMemo(
-    () => liveProducts.filter((p) => p.isPopular),
-    [liveProducts]
-  );
   // One canonical catalogue: newest record wins when the same item was listed more than once.
   // Identity intentionally ignores price and seller so repeated copies do not create duplicate cards.
   const allProducts = useMemo(() => {
@@ -361,15 +357,22 @@ export default function App() {
       });
   }, [liveProducts]);
 
+  // Recheck the 24-hour boundary once per minute, including when the page stays open.
+  const [catalogueClock, setCatalogueClock] = useState(Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setCatalogueClock(Date.now()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   // Latest is time-based: a new item leaves this row automatically after 24 hours.
   const newProducts = useMemo(() => {
-    const now = Date.now();
+    const now = catalogueClock;
     const twentyFourHours = 24 * 60 * 60 * 1000;
     return allProducts.filter((product) => {
       const createdAt = Date.parse(product.createdAt || '');
       return Number.isFinite(createdAt) && createdAt <= now && now - createdAt < twentyFourHours;
     });
-  }, [allProducts]);
+  }, [allProducts, catalogueClock]);
 
   const catalogueWithoutLatest = useMemo(
     () => allProducts.filter((product) => !newProducts.some((latest) => latest.id === product.id)),
@@ -624,7 +627,7 @@ export default function App() {
 
             {/* Flash Sales banner and selected sale products appear before the main product catalogue. */}
             <FlashSalesSection
-              products={flashSaleProducts}
+              products={[]}
               activeFlashSale={activeFlashSale}
               onAddToCart={handleAddToCart}
               onBuyNow={handleBuyNow}
