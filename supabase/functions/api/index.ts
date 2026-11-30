@@ -855,7 +855,7 @@ async function dispatch(req: Request, origin: string | null) {
       discountPercentage:z.number().int().min(0).max(100).optional(),
       image:z.string().trim().url().max(1000),description:z.string().max(10000).optional(),
       stockQuantity:z.number().int().min(0).max(100000).default(0),
-      sellerId:z.string().min(1),
+      sellerId:z.string().min(1),isSpecialOffer:z.boolean().optional(),
     }).strict().parse(await bodyJson(req));
     const {data:seller,error:sellerError}=await db.from("User").select("id,role,status").eq("id",b.sellerId).maybeSingle();
     if(sellerError)throw sellerError;
@@ -866,7 +866,7 @@ async function dispatch(req: Request, origin: string | null) {
       id:crypto.randomUUID(),name:b.name,category:b.category,categoryId:category?.id??null,
       price:b.price,originalPrice:b.originalPrice??b.price,discountPercentage:b.discountPercentage??0,
       image:b.image,images:[],colors:[],sizes:[],variations:[],badge:null,
-      stockQuantity:b.stockQuantity,isFlashSale:false,isPopular:false,isNew:true,isSpecialOffer:false,
+      stockQuantity:b.stockQuantity,isFlashSale:false,isPopular:false,isNew:true,isSpecialOffer:b.isSpecialOffer??false,
       description:b.description??"",sellerId:b.sellerId,approvalStatus:"APPROVED",createdAt:now,updatedAt:now,
     };
     const {data,error}=await db.from("Product").insert(row).select("*").single();
