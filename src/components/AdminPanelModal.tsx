@@ -783,23 +783,18 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
   };
 
   // Product Handlers
-  const handleOpenAddProduct = () => {
+  const handleOpenAddProduct = (specialOffer = false) => {
     setEditingProduct(null);
     setProdName('');
     setProdCategory('Kasuwar Kwari');
     setProdPrice(15000);
     setProdOrigPrice(20000);
     setProdDiscountPercent(25);
-    setProdIsSpecialOffer(false);
+    setProdIsSpecialOffer(specialOffer);
     setProdImage('https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80');
     setProdDescription('High quality product direct from Kano central wholesale market.');
     setProdSellerId(sellersList[0]?.id || 'usr-seller-1');
     setIsAddingProduct(true);
-  };
-
-  const handleOpenAddSpecialOffer = () => {
-    handleOpenAddProduct();
-    setProdIsSpecialOffer(true);
   };
 
   const handleOpenEditProduct = (p: Product) => {
@@ -2926,7 +2921,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                   }}
                   onEditProduct={handleOpenEditProduct}
                   onEditDiscount={handleOpenEditDiscount}
-                  onAddProduct={handleOpenAddSpecialOffer}
+                  onAddProduct={() => handleOpenAddProduct(true)}
                 />
               )}
 
