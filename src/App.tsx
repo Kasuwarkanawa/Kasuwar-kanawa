@@ -627,7 +627,7 @@ export default function App() {
 
             {/* Flash Sales banner and selected sale products appear before the main product catalogue. */}
             <FlashSalesSection
-              products={[]}
+              products={flashSaleProducts}
               activeFlashSale={activeFlashSale}
               onAddToCart={handleAddToCart}
               onBuyNow={handleBuyNow}
