@@ -103,20 +103,7 @@ export const FlashSalesSection: React.FC<FlashSalesSectionProps> = ({
         </div>
       </div>
 
-      {/* Product Cards Grid: Exactly 2 per row on mobile */}
-      {products.length > 0 && (
-        <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
-          {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onAddToCart={onAddToCart}
-              onBuyNow={onBuyNow}
-              onViewDetails={onViewDetails}
-            />
-          ))}
-        </div>
-      )}
+      {/* Sale products remain discoverable in Latest Products or All Products; no duplicate cards here. */}
     </section>
   );
 };
