@@ -8,10 +8,11 @@ interface SpecialOffersDashboardProps {
   onProductUpdated: (product: Product) => void;
   onEditProduct: (product: Product) => void;
   onEditDiscount: (product: Product) => void;
+  onAddProduct: () => void;
 }
 
 export const SpecialOffersDashboard: React.FC<SpecialOffersDashboardProps> = ({
-  products, onProductUpdated, onEditProduct, onEditDiscount,
+  products, onProductUpdated, onEditProduct, onEditDiscount, onAddProduct,
 }) => {
   const [search, setSearch] = useState('');
   const [savingId, setSavingId] = useState<string | null>(null);
@@ -72,7 +73,8 @@ export const SpecialOffersDashboard: React.FC<SpecialOffersDashboardProps> = ({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
-        <div><h3 className="text-sm font-black text-slate-900">Offer product manager</h3><p className="text-[11px] text-slate-500">Add a product through Products → Add Product, then enable its Special Offers switch.</p></div>
+        <div><h3 className="text-sm font-black text-slate-900">Offer product manager</h3><p className="text-[11px] text-slate-500">Add a product here, then enable its Special Offers switch in the product form.</p></div>
+        <button type="button" onClick={onAddProduct} className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-fuchsia-700 to-amber-600 px-4 py-2 text-xs font-black text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg"><Sparkles className="h-4 w-4" /> Add offer product</button>
         <label className="flex min-w-[190px] flex-1 items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 sm:max-w-xs"><Search className="h-4 w-4 text-slate-400" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search offer products…" className="w-full bg-transparent text-xs outline-none" /></label>
       </div>
 
