@@ -171,7 +171,7 @@ export const marketplaceApi = {
     deleteAnnouncement: (id: string) => request<{ success: boolean }>(`/content/admin/announcements/${encodeURIComponent(id)}`, { method: 'DELETE' }),
   },
   adminProducts: {
-    create: (data: { name: string; category: string; price: number; originalPrice?: number; discountPercentage?: number; image: string; description?: string; stockQuantity: number; sellerId: string }) =>
+    create: (data: { name: string; category: string; price: number; originalPrice?: number; discountPercentage?: number; image: string; description?: string; stockQuantity: number; sellerId: string; isSpecialOffer?: boolean }) =>
       request<Product>('/admin/products', { method: 'POST', body: JSON.stringify(data) }),
     pending: () => request<Product[]>('/admin/products/pending?take=100'),
     update: (id: string, data: Partial<Product>) => request<Product>(`/admin/products/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(data) }),
