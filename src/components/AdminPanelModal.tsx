@@ -2921,6 +2921,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                   }}
                   onEditProduct={handleOpenEditProduct}
                   onEditDiscount={handleOpenEditDiscount}
+                  onAddProduct={handleOpenAddProduct}
                 />
               )}
 
