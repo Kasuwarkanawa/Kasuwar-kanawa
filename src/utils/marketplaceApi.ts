@@ -25,6 +25,11 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   return result as T;
 }
 
+export interface SpecialOfferCampaign {
+  id: string; title: string; description: string; bannerImage?: string | null; productIds: string[];
+  startsAt: string; endsAt: string; status: 'draft' | 'pending_approval' | 'approved' | 'scheduled' | 'active' | 'ended' | 'rejected';
+  adminNotes?: string | null; createdAt: string; updatedAt: string;
+}
 export type SellerProductInput = Pick<Product, 'name' | 'category' | 'price' | 'image'> &
   Partial<Pick<Product, 'originalPrice' | 'discountPercentage' | 'images' | 'colors' | 'sizes' | 'variations' | 'badge' | 'stockQuantity' | 'isFlashSale' | 'isPopular' | 'isNew' | 'isSpecialOffer' | 'description'>>;
 
@@ -169,6 +174,14 @@ export const marketplaceApi = {
     createAnnouncement: (data: Omit<Announcement, 'id' | 'createdAt'>) => request<Announcement>('/content/admin/announcements', { method: 'POST', body: JSON.stringify(data) }),
     updateAnnouncement: (id: string, data: Partial<Omit<Announcement, 'id' | 'createdAt'>>) => request<Announcement>(`/content/admin/announcements/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(data) }),
     deleteAnnouncement: (id: string) => request<{ success: boolean }>(`/content/admin/announcements/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  },
+  specialOffers: {
+    adminList: () => request<SpecialOfferCampaign[]>('/admin/special-offers'),
+    publicList: () => request<SpecialOfferCampaign[]>('/special-offers'),
+    create: (data: { title: string; description: string; bannerImage?: string; productIds: string[]; startsAt: string; endsAt: string }) =>
+      request<SpecialOfferCampaign>('/admin/special-offers', { method: 'POST', body: JSON.stringify(data) }),
+    action: (id: string, data: { action: 'edit' | 'approve' | 'reject' | 'start' | 'end'; title?: string; description?: string; bannerImage?: string; productIds?: string[]; startsAt?: string; endsAt?: string; adminNotes?: string }) =>
+      request<SpecialOfferCampaign>(`/admin/special-offers/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(data) }),
   },
   adminProducts: {
     create: (data: { name: string; category: string; price: number; originalPrice?: number; discountPercentage?: number; image: string; description?: string; stockQuantity: number; sellerId: string; isSpecialOffer?: boolean }) =>
