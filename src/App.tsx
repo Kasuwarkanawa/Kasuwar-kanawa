@@ -348,8 +348,8 @@ export default function App() {
     return [...liveProducts]
       .sort((a, b) => (Date.parse(b.createdAt || '') || 0) - (Date.parse(a.createdAt || '') || 0))
       .filter((product) => {
-        const name = String(product.name || '').normalize('NFKC').trim().toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ');
-        const category = String(product.categoryId || product.category || '').normalize('NFKC').trim().toLocaleLowerCase().replace(/\\s+/g, ' ');
+        const name = String(product.name || '').normalize('NFKC').trim().toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ');
+        const category = String(product.category || product.categoryId || '').normalize('NFKC').trim().toLocaleLowerCase().replace(/\s+/g, ' ');
         const identity = `${name}::${category}`;
         if (!name || seen.has(identity)) return false;
         seen.add(identity);
