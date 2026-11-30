@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Zap, Timer } from 'lucide-react';
 import { Product, FlashSale } from '../types';
-import { ProductCard } from './ProductCard';
 
 interface FlashSalesSectionProps {
   products: Product[];
@@ -11,13 +10,7 @@ interface FlashSalesSectionProps {
   onViewDetails?: (product: Product) => void;
 }
 
-export const FlashSalesSection: React.FC<FlashSalesSectionProps> = ({
-  products,
-  activeFlashSale,
-  onAddToCart,
-  onBuyNow,
-  onViewDetails,
-}) => {
+export const FlashSalesSection: React.FC<FlashSalesSectionProps> = ({ activeFlashSale }) => {
   // Compute remaining seconds based on activeFlashSale.endTime
   const calculateRemainingSeconds = (): number => {
     if (!activeFlashSale || !activeFlashSale.isActive) return 0;
