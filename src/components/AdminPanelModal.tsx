@@ -52,6 +52,7 @@ import { ProfileImageUploader } from './ProfileImageUploader';
 import { CODSettlementPanel } from './CODSettlementPanel';
 import { TransferPayoutPanel } from './TransferPayoutPanel';
 import { SubscriptionCenter } from './SubscriptionCenter';
+import { SpecialOffersDashboard } from './SpecialOffersDashboard';
 import { SUPABASE_PUBLIC_KEY } from '../utils/apiConfig';
 import {
   User,
@@ -100,6 +101,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
     | 'categories'
     | 'flash_sales'
     | 'discounts'
+    | 'special_offers'
     | 'ads'
     | 'reports'
     | 'deliveries'
@@ -295,6 +297,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
   const [prodPrice, setProdPrice] = useState<number>(15000);
   const [prodOrigPrice, setProdOrigPrice] = useState<number>(20000);
   const [prodDiscountPercent, setProdDiscountPercent] = useState<number>(25);
+  const [prodIsSpecialOffer, setProdIsSpecialOffer] = useState(false);
   const [prodImage, setProdImage] = useState('https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80');
   const [isUploadingProductImage, setIsUploadingProductImage] = useState(false);
   const [productImageUploadError, setProductImageUploadError] = useState('');
@@ -787,6 +790,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
     setProdPrice(15000);
     setProdOrigPrice(20000);
     setProdDiscountPercent(25);
+    setProdIsSpecialOffer(false);
     setProdImage('https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80');
     setProdDescription('High quality product direct from Kano central wholesale market.');
     setProdSellerId(sellersList[0]?.id || 'usr-seller-1');
@@ -800,6 +804,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
     setProdPrice(p.price);
     setProdOrigPrice(p.originalPrice || p.price);
     setProdDiscountPercent(p.discountPercentage || 0);
+    setProdIsSpecialOffer(Boolean(p.isSpecialOffer));
     setProdImage(p.image);
     setProdDescription(p.description || '');
     setProdSellerId(p.sellerId || 'usr-seller-1');
@@ -814,6 +819,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
           name: prodName, category: prodCategory, price: Number(prodPrice),
           originalPrice: Number(prodOrigPrice), discountPercentage: Number(prodDiscountPercent),
           image: prodImage, description: prodDescription, stockQuantity: 0, sellerId: prodSellerId,
+          isSpecialOffer: prodIsSpecialOffer,
         });
         setBackendApprovedProducts((items) => [created, ...items]);
         showNotification('Product created and published to the marketplace.');
@@ -829,6 +835,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
         name: prodName, category: prodCategory, price: Number(prodPrice),
         originalPrice: Number(prodOrigPrice), discountPercentage: Number(prodDiscountPercent),
         image: prodImage, description: prodDescription,
+        isSpecialOffer: prodIsSpecialOffer,
       });
       setBackendApprovedProducts((items) => items.map((item) => item.id === updated.id ? updated : item));
       setPendingBackendProducts((items) => items.map((item) => item.id === updated.id ? updated : item));
@@ -1451,6 +1458,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                 { id: 'categories', label: 'Categories', icon: Building, badge: allCategories.length },
                 { id: 'flash_sales', label: 'Flash Sales', icon: Zap, badge: allFlashSales.length },
                 { id: 'discounts', label: 'Discounts', icon: Percent, badge: allProducts.filter(p => (p.discountPercentage || 0) > 0).length },
+                { id: 'special_offers', label: 'Special Offers', icon: Sparkles, badge: allProducts.filter(p => p.isSpecialOffer).length },
                 { id: 'ads', label: 'Ads & Broadcast', icon: Megaphone, badge: allAds.length + allAnnouncements.length },
                 { id: 'reports', label: 'Reports', icon: Flag, badge: productReports.length + buyerReports.length + sellerReports.length },
                 { id: 'deliveries', label: 'Delivery Monitor', icon: Truck, badge: dispatchedAndDelivered.length },
@@ -2903,6 +2911,19 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
               {/* ============================================================ */}
               {/* TAB 10: PRODUCT DISCOUNTS (3. PRODUCT DISCOUNTS) */}
               {/* ============================================================ */}
+              {activeTab === 'special_offers' && (
+                <SpecialOffersDashboard
+                  products={allProducts}
+                  onProductUpdated={(updated) => {
+                    setBackendApprovedProducts((items) => items.map((item) => item.id === updated.id ? updated : item));
+                    setPendingBackendProducts((items) => items.map((item) => item.id === updated.id ? updated : item));
+                    triggerRefresh();
+                  }}
+                  onEditProduct={handleOpenEditProduct}
+                  onEditDiscount={handleOpenEditDiscount}
+                />
+              )}
+
               {activeTab === 'discounts' && (
                 <div className="space-y-4">
                   <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between">
@@ -3731,6 +3752,15 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                   />
                 </div>
               </div>
+
+              <label className="flex items-center gap-3 rounded-xl border border-fuchsia-200 bg-gradient-to-r from-fuchsia-50 via-white to-amber-50 p-3 shadow-sm">
+                <input type="checkbox" checked={prodIsSpecialOffer} onChange={(e) => setProdIsSpecialOffer(e.target.checked)} className="h-5 w-5 accent-fuchsia-600" />
+                <span className="min-w-0">
+                  <span className="block text-sm font-black text-fuchsia-800">Add to Special Offers</span>
+                  <span className="block text-[11px] text-slate-600">Show this product in the animated Special Offers showcase.</span>
+                </span>
+                <Sparkles className="ml-auto h-5 w-5 shrink-0 text-amber-500" />
+              </label>
 
               <div className="space-y-3">
                 <label className="block font-bold text-slate-700 mb-1">Product Image</label>
