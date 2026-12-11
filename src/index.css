@@ -540,3 +540,17 @@ th { font-weight: 800; }
   .kk-storefront .kk-cart-drawer { width: 100vw !important; max-width: 100vw !important; }
   .kk-storefront .kk-cart-overlay > div:last-child { padding-left: 0 !important; }
 }
+
+
+/* Attribute selectors keep Tailwind arbitrary-colour classes valid in plain CSS. */
+.kk-storefront .kk-cart-drawer [class~="bg-[#E6007E]"],
+.kk-storefront .kk-cart-drawer [class~="bg-[#D00071]"] {
+  background: #f68b1e !important;
+}
+.kk-storefront .kk-cart-drawer [class~="text-[#E6007E]"] {
+  color: #d66d08 !important;
+}
+.kk-storefront .kk-cart-drawer [class~="bg-[#063b2a]"],
+.kk-storefront .kk-cart-drawer [class~="bg-[#0b6846]"] {
+  background: #f8faf9 !important;
+}
