@@ -22,6 +22,7 @@ import { MobileBottomDock } from './components/MobileBottomDock';
 import { AnnouncementsSection } from './components/AnnouncementsSection';
 import { NewsletterSection } from './components/NewsletterSection';
 import { ProductCard } from './components/ProductCard';
+import { MarketplaceShowcase } from './components/MarketplaceShowcase';
 import { CartItem, Product, User, Order, FlashSale, PromotionalAdvertisement, Announcement } from './types';
 import { db } from './db/database';
 import { authApi } from './utils/authApi';
@@ -635,6 +636,12 @@ export default function App() {
             <CategoriesSection selectedCategory={selectedCategory} onSelectCategory={(catId) => setSelectedCategory(catId)} products={liveProducts} />
             {!categoryFilteredProducts && (
               <>
+
+            <MarketplaceShowcase
+              products={liveProducts}
+              onAddToCart={handleAddToCart}
+              onViewDetails={(p) => setSelectedProductForDetail(p)}
+            />
 
             {/* Flash Sales banner and selected sale products appear before the main product catalogue. */}
             <FlashSalesSection
