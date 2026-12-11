@@ -54,6 +54,7 @@ export const MainPromotionalBanner: React.FC<Props> = ({
   onOpenSellerRegistration,
 }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [failedProductImages, setFailedProductImages] = useState<Set<string>>(() => new Set());
   const categories = useMemo(() => {
     const saved = db.getCategories();
     return [
@@ -61,7 +62,7 @@ export const MainPromotionalBanner: React.FC<Props> = ({
       ...saved.filter((item) => !CATEGORIES.some((base) => base.id === item.id)),
     ].slice(0, 9);
   }, []);
-  const featured = products.filter((product) => product.image).slice(0, 2);
+  const featured = products.filter((product) => product.image && !failedProductImages.has(String(product.id))).slice(0, 2);
   const slide = SLIDES[currentSlide];
 
   useEffect(() => {
@@ -152,7 +153,7 @@ export const MainPromotionalBanner: React.FC<Props> = ({
                     {featured.map((product, index) => (
                       <div key={product.id} className={'overflow-hidden rounded-xl border border-white/50 bg-white p-2.5 shadow-2xl ' + (index === 0 ? 'col-span-2 mx-auto w-[76%] -rotate-2' : 'rotate-2')}>
                         <div className="flex h-28 items-center justify-center overflow-hidden rounded-lg bg-slate-50">
-                          <img src={product.image} alt={product.name} className="h-full w-full object-contain" loading="lazy" />
+                          <img src={product.image} alt={product.name} className="h-full w-full object-contain" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailedProductImages((current) => new Set(current).add(String(product.id)))} />
                         </div>
                         <p className="mt-2 line-clamp-1 text-[10px] font-bold text-slate-800">{product.name}</p>
                         <p className="text-xs font-black text-[#087a3e]">{formatPrice(product.price)}</p>
