@@ -140,7 +140,7 @@ export const MainPromotionalBanner: React.FC<Props> = ({
                 </div>
               </div>
 
-              <div className="relative hidden min-h-[260px] items-center justify-center lg:flex">
+              <div className="relative mt-3 flex min-h-[118px] items-center justify-center lg:mt-0 lg:min-h-[260px]">
                 <div className="absolute h-64 w-64 rounded-full border border-white/25" />
                 <div className="absolute h-48 w-48 rounded-full bg-white/10 blur-sm" />
                 {activeFlashSale?.bannerImage ? (
