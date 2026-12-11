@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, BadgeCheck } from 'lucide-react';
+import { Sparkles, Clock3 } from 'lucide-react';
 import { Product } from '../types';
 import { ProductCard } from './ProductCard';
 
@@ -34,9 +34,9 @@ export const NewProductsSection: React.FC<NewProductsSectionProps> = ({
           </p>
         </div>
 
-        <div className="hidden sm:flex items-center gap-1.5 text-xs font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200">
-          <BadgeCheck className="w-3.5 h-3.5 text-sky-600" />
-          <span>100% Verified Authentic</span>
+        <div className="hidden sm:flex items-center gap-1.5 rounded-full border border-emerald-100 bg-white px-3 py-1.5 text-xs font-bold text-[#075b31] shadow-sm">
+          <Clock3 className="h-3.5 w-3.5" />
+          <span>Featured for 24 hours</span>
         </div>
       </div>
 
