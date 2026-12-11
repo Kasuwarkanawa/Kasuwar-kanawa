@@ -57,10 +57,10 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
   };
 
   return (
-    <nav className={mobileMenuOpen ? "fixed inset-y-0 left-0 z-[60] w-[min(22rem,88vw)] overflow-y-auto bg-white text-slate-800 shadow-2xl border-r border-emerald-100" : "hidden"}>
+    <nav aria-label="Main navigation" className={mobileMenuOpen ? "fixed inset-y-0 left-0 z-[60] w-[min(22rem,88vw)] overflow-y-auto bg-white text-slate-800 shadow-2xl border-r border-emerald-100" : "hidden border-b border-slate-200 bg-white text-slate-800 shadow-sm md:block"}>
       <div className="w-full px-4 py-4 sm:px-5">
         {/* Desktop Navigation */}
-        <div className="hidden items-center justify-between text-sm font-semibold">
+        <div className="hidden items-center justify-between text-sm font-semibold md:flex">
           <div className="flex items-center gap-1 lg:gap-2">
             {/* Home Tab */}
             <button
@@ -71,7 +71,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
               className={`flex items-center gap-2 px-4 py-3 rounded-t-md transition-colors cursor-pointer ${
                 activeTab === 'home' && (!selectedCategory || selectedCategory === 'all')
                   ? 'bg-[#087A35] text-white font-bold shadow-sm'
-                  : 'hover:bg-white/10 text-slate-200'
+                  : 'hover:bg-slate-100 text-slate-700'
               }`}
             >
               <Home className="w-4 h-4" />
@@ -88,8 +88,8 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
                 onClick={() => setCategoriesDropdownOpen(!categoriesDropdownOpen)}
                 className={`flex items-center gap-1.5 px-4 py-3 rounded-t-md transition-colors cursor-pointer ${
                   selectedCategory && selectedCategory !== 'all'
-                    ? 'bg-[#087A35]/30 text-emerald-300'
-                    : 'hover:bg-white/10 text-slate-200'
+                    ? 'bg-emerald-50 text-[#087A35]'
+                    : 'hover:bg-slate-100 text-slate-700'
                 }`}
               >
                 <LayoutGrid className="w-4 h-4 text-emerald-400" />
@@ -149,7 +149,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
               className={`flex items-center gap-1.5 px-4 py-3 rounded-t-md transition-colors cursor-pointer ${
                 activeTab === 'flash-sales'
                   ? 'bg-[#087A35] text-white font-bold'
-                  : 'hover:bg-white/10 text-slate-200'
+                  : 'hover:bg-slate-100 text-slate-700'
               }`}
             >
               <Zap className="w-4 h-4 text-yellow-400 fill-yellow-400" />
@@ -162,7 +162,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
               className={`flex items-center gap-1.5 px-4 py-3 rounded-t-md transition-colors cursor-pointer ${
                 activeTab === 'special-offers'
                   ? 'bg-[#087A35] text-white font-bold'
-                  : 'hover:bg-white/10 text-slate-200'
+                  : 'hover:bg-slate-100 text-slate-700'
               }`}
             >
               <Gift className="w-4 h-4 text-emerald-400" />
@@ -175,7 +175,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
               className={`flex items-center gap-1.5 px-4 py-3 rounded-t-md transition-colors cursor-pointer ${
                 activeTab === 'deals'
                   ? 'bg-[#087A35] text-white font-bold'
-                  : 'hover:bg-white/10 text-slate-200'
+                  : 'hover:bg-slate-100 text-slate-700'
               }`}
             >
               <Tag className="w-4 h-4 text-emerald-400" />
@@ -187,7 +187,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={onOpenCart}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-white/10 text-slate-200 hover:text-white transition-colors cursor-pointer text-xs lg:text-sm font-semibold"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-700 hover:text-[#087A35] transition-colors cursor-pointer text-xs lg:text-sm font-semibold"
             >
               <ShoppingBag className="w-4 h-4 text-emerald-400" />
               <span>My Cart</span>
@@ -200,7 +200,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
 
             <button
               onClick={onOpenAccount}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-white/10 text-slate-200 hover:text-white transition-colors cursor-pointer text-xs lg:text-sm font-semibold"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-700 hover:text-[#087A35] transition-colors cursor-pointer text-xs lg:text-sm font-semibold"
             >
               <User className="w-4 h-4 text-slate-300" />
               <span>Account</span>
