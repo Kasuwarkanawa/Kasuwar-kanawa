@@ -241,7 +241,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
 
       <div className="relative z-10 mx-auto flex h-[100dvh] w-full max-w-[1500px] flex-col overflow-hidden bg-[#0A4A26] text-white shadow-2xl animate-in fade-in duration-200 sm:my-3 sm:h-[calc(100dvh-24px)] sm:rounded-[28px]">
         {/* Top Header */}
-        <div className="shrink-0 border-b border-white/10 bg-gradient-to-r from-[#063b2a] via-[#07583b] to-[#0b6846] px-4 py-4 text-white shadow-lg sm:px-7 sm:py-5">
+        <div className="kk-dashboard-header shrink-0 border-b border-white/10 bg-gradient-to-r from-[#063b2a] via-[#07583b] to-[#0b6846] px-4 py-4 text-white shadow-lg sm:px-7 sm:py-5">
           <div className="flex items-center gap-3">
             <UserAvatar user={user} size="lg" showBadge />
             <div>
@@ -276,7 +276,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-          <aside className="shrink-0 border-b border-emerald-700 bg-[#06381C] p-3 lg:w-64 lg:border-b-0 lg:border-r lg:p-5">
+          <aside className="kk-dashboard-sidebar shrink-0 border-b border-emerald-700 bg-[#06381C] p-3 lg:w-64 lg:border-b-0 lg:border-r lg:p-5">
             <p className="hidden px-3 pb-3 text-[10px] font-black uppercase tracking-[.2em] text-[#e6bf63] lg:block">My workspace</p>
             <nav aria-label="Buyer dashboard sections" className="flex gap-2 overflow-x-auto lg:flex-col lg:gap-1">
               <button type="button" onClick={() => setActiveTab('overview')} className={"flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-4 text-sm font-bold transition lg:w-full lg:text-left "+(activeTab==='overview'?"bg-[#13622B] text-white shadow-md":"text-emerald-100 hover:bg-white/10 hover:text-white")}><Package className="h-4 w-4"/>Overview</button>

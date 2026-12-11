@@ -19,13 +19,13 @@ export const ProductCard:React.FC<ProductCardProps>=({product,onAddToCart,onBuyN
    <button type="button" onClick={e=>{e.stopPropagation();setPreviewOpen(true);}} className="absolute bottom-2 right-2 rounded-full bg-white/95 p-2 text-slate-700 shadow-md transition hover:text-emerald-700" aria-label="View full image"><Eye className="h-4 w-4"/></button>
    {product.sellerVerified&&<span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-1 text-[8px] font-black text-emerald-800 shadow sm:text-[9px]"><BadgeCheck className="h-3 w-3"/> Verified seller</span>}
   </div>
-  <div className="flex flex-1 flex-col p-2.5 sm:p-3">
-   <h3 className="line-clamp-2 min-h-[2.3em] text-[11px] font-bold leading-snug text-[#F4F7F5] transition group-hover:text-amber-300 sm:text-sm" title={product.name}>{product.name}</h3>
+  <div className="flex flex-1 flex-col p-3 sm:p-3.5">
+   <h3 className="line-clamp-2 min-h-[2.3em] text-xs font-bold leading-snug text-[#F4F7F5] transition group-hover:text-amber-300 sm:text-sm" title={product.name}>{product.name}</h3>
    <div className="mt-1.5 flex items-center gap-1"><div className="flex items-center text-amber-400">{[...Array(5)].map((_,i)=><Star key={i} className={`h-3 w-3 ${i<Math.floor(product.rating)?'fill-amber-400 text-amber-400':i<product.rating?'fill-amber-200 text-amber-400':'text-slate-200'}`}/>)}</div><span className="text-[9px] font-bold text-[#DCEBE2]">{product.rating||'New'}</span><span className="text-[9px] text-[#B8D1C2]">({product.reviewsCount||0})</span></div>
-   <div className="mt-2 flex flex-wrap items-baseline gap-1.5"><span className="text-sm font-black tracking-tight text-[#FDE68A] sm:text-base">{formatPrice(product.price)}</span>{product.originalPrice>product.price&&<span className="text-[10px] text-slate-400 line-through">{formatPrice(product.originalPrice)}</span>}</div>
+   <div className="mt-2 flex flex-wrap items-baseline gap-1.5"><span className="text-base font-black tracking-tight text-[#FDE68A] sm:text-base">{formatPrice(product.price)}</span>{product.originalPrice>product.price&&<span className="text-[10px] text-slate-400 line-through">{formatPrice(product.originalPrice)}</span>}</div>
    <div className="mt-1 text-[9px] font-semibold">{isOutOfStock?<span className="text-red-600">Out of stock</span>:product.sellerActive?<span className="text-emerald-700">Seller active</span>:<span className="text-slate-400">Available to order</span>}</div>
    {!compact&&<div className="mt-auto grid grid-cols-2 gap-1.5 pt-3">
-    <button onClick={handleAdd} disabled={isOutOfStock} className="kk-action inline-flex min-w-0 items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-[10px] font-extrabold disabled:opacity-40">{addedAnimation?<><Check className="h-3.5 w-3.5"/> Added</>:<><ShoppingCart className="h-3.5 w-3.5"/> Add</>}</button>
+    <button onClick={handleAdd} disabled={isOutOfStock} className="kk-action inline-flex min-w-0 items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-[11px] font-extrabold disabled:opacity-40">{addedAnimation?<><Check className="h-3.5 w-3.5"/> Added</>:<><ShoppingCart className="h-3.5 w-3.5"/> Add</>}</button>
     <button onClick={handleBuy} disabled={isOutOfStock} className="kk-action-secondary inline-flex min-w-0 items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-[10px] font-extrabold disabled:opacity-40"><Zap className="h-3.5 w-3.5"/> Buy now</button>
    </div>}
   </div>

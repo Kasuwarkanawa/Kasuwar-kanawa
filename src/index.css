@@ -554,3 +554,280 @@ th { font-weight: 800; }
 .kk-storefront .kk-cart-drawer [class~="bg-[#0b6846]"] {
   background: #f8faf9 !important;
 }
+
+
+/* Phase 2: full marketplace storefront structure */
+.kk-storefront { background:#f4f5f7 !important; }
+.kk-site-header { box-shadow:0 2px 10px rgba(20,35,25,.07) !important; }
+.kk-storefront main.kk-marketplace-main { padding-top: 0 !important; }
+.kk-marketplace-main .kk-product-card {
+  border:1px solid #e7e9ec !important;
+  border-radius:10px !important;
+  background:#fff !important;
+  color:#242a25 !important;
+  box-shadow:0 1px 4px rgba(0,0,0,.055) !important;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease !important;
+}
+.kk-marketplace-main .kk-product-card:hover {
+  transform:translateY(-3px);
+  border-color:#c9ddce !important;
+  box-shadow:0 9px 22px rgba(14,65,36,.11) !important;
+}
+.kk-marketplace-main .kk-product-card > div:first-child {
+  background:#fff !important;
+  border-bottom:1px solid #f0f1f2;
+}
+.kk-marketplace-main .kk-product-card > div:first-child img {
+  padding:12px !important;
+  mix-blend-mode:multiply;
+}
+.kk-marketplace-main .kk-product-card > div:nth-child(2) { padding:12px !important; }
+.kk-marketplace-main .kk-product-card h3 {
+  min-height:2.6em;
+  color:#292d2a !important;
+  font-size:12px !important;
+  line-height:1.35 !important;
+}
+.kk-marketplace-main .kk-product-card [class~="text-[#FDE68A]"] { color:#202820 !important; font-size:15px !important; }
+.kk-marketplace-main .kk-product-card [class~="text-[#DCEBE2]"],
+.kk-marketplace-main .kk-product-card [class~="text-[#B8D1C2]"] { color:#858b86 !important; }
+.kk-marketplace-main .kk-product-card .kk-action,
+.kk-marketplace-main .kk-product-card .kk-action-secondary {
+  min-height:36px;
+  border-radius:6px !important;
+  font-size:11px !important;
+}
+.kk-marketplace-main .kk-product-card .kk-action { background:#087a3e !important; border-color:#087a3e !important; color:#fff !important; }
+.kk-marketplace-main .kk-product-card .kk-action-secondary { background:#fff !important; border-color:#087a3e !important; color:#087a3e !important; }
+.kk-marketplace-main #all-products-section,
+.kk-marketplace-main #new-products-section,
+.kk-marketplace-main #flash-sales-section,
+.kk-marketplace-main #special-offers-section,
+.kk-marketplace-main #discount-ads-section { scroll-margin-top:150px; }
+.kk-marketplace-main #all-products-section > div:first-child,
+.kk-marketplace-main #new-products-section > div:first-child {
+  border:0 !important;
+  border-bottom:1px solid #e4e7e5 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  padding:0 0 14px !important;
+}
+.kk-marketplace-main #all-products-section h2,
+.kk-marketplace-main #new-products-section h2 { color:#242b26 !important; font-size:21px !important; }
+.kk-marketplace-main #categories-section nav button { width:clamp(82px, 10vw, 132px); }
+.kk-marketplace-main #categories-section nav button img { object-fit:cover; }
+.kk-main-promo > div {
+  min-height:330px !important;
+  border-radius:14px !important;
+  box-shadow:0 12px 28px rgba(0,0,0,.10) !important;
+}
+@media (max-width:767px) {
+  .kk-site-header { position:sticky; }
+  .kk-storefront .kk-mobile-account-bar { min-height:38px; }
+  .kk-main-promo { padding:10px 10px 0 !important; }
+  .kk-main-promo > div { min-height:0 !important; }
+  .kk-main-promo h1 { font-size:clamp(1.75rem,7.5vw,2.5rem) !important; }
+  .kk-marketplace-main .kk-product-card > div:nth-child(2) { padding:9px !important; }
+  .kk-marketplace-main .kk-product-card h3 { font-size:11px !important; }
+  .kk-marketplace-main .kk-product-card .kk-action,
+  .kk-marketplace-main .kk-product-card .kk-action-secondary { min-height:34px; font-size:10px !important; }
+}
+@media (min-width:1280px) {
+  .kk-marketplace-main .kk-product-card h3 { font-size:13px !important; }
+  .kk-marketplace-main .kk-product-card [class~="text-[#FDE68A]"] { font-size:16px !important; }
+}
+
+
+/* Phase 2 dashboard and conversion-flow redesign */
+.kk-storefront .kk-buyer-dashboard,
+.kk-storefront .kk-seller-dashboard,
+.kk-storefront .kk-admin-dashboard,
+.kk-storefront .kk-logistics-dashboard {
+  background: rgba(9, 25, 16, .78) !important;
+  color: #202820 !important;
+}
+.kk-storefront .kk-buyer-dashboard > div.relative,
+.kk-storefront .kk-seller-dashboard > div.relative,
+.kk-storefront .kk-logistics-dashboard > div.max-w-\\[1440px\\] {
+  background: #f3f5f4 !important;
+  color: #202820 !important;
+}
+.kk-storefront .kk-buyer-dashboard > div.relative > div:first-child,
+.kk-storefront .kk-seller-dashboard > div.relative > div:first-child,
+.kk-storefront .kk-logistics-dashboard header {
+  background: linear-gradient(105deg,#06381c 0%,#087a3e 72%,#0b6846 100%) !important;
+  border-color: rgba(255,255,255,.14) !important;
+  color: #fff !important;
+}
+.kk-storefront .kk-buyer-dashboard aside {
+  background: #fff !important;
+  border-color: #e3e8e4 !important;
+  color: #26332a !important;
+}
+.kk-storefront .kk-buyer-dashboard aside button,
+.kk-storefront .kk-seller-dashboard nav button,
+.kk-storefront .kk-logistics-dashboard nav button {
+  border-radius: 9px !important;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+.kk-storefront .kk-buyer-dashboard aside button:hover,
+.kk-storefront .kk-seller-dashboard nav button:hover,
+.kk-storefront .kk-logistics-dashboard nav button:hover {
+  background: #eaf5ed !important;
+  color: #075b31 !important;
+}
+.kk-storefront .kk-buyer-dashboard aside button[aria-current="page"],
+.kk-storefront .kk-buyer-dashboard aside button[aria-selected="true"],
+.kk-storefront .kk-seller-dashboard nav button[aria-current="page"],
+.kk-storefront .kk-logistics-dashboard nav button[aria-current="page"] {
+  background: #e7f4eb !important;
+  color: #075b31 !important;
+}
+.kk-storefront .kk-buyer-dashboard > div.relative > div.flex.min-h-0,
+.kk-storefront .kk-seller-dashboard > div.relative > div.flex.min-h-0 {
+  background: #f3f5f4 !important;
+}
+.kk-storefront .kk-buyer-dashboard main,
+.kk-storefront .kk-seller-dashboard main,
+.kk-storefront .kk-admin-dashboard main,
+.kk-storefront .kk-logistics-dashboard main {
+  background: #f3f5f4 !important;
+  color: #202820 !important;
+}
+.kk-storefront .kk-buyer-dashboard main h1,
+.kk-storefront .kk-buyer-dashboard main h2,
+.kk-storefront .kk-buyer-dashboard main h3,
+.kk-storefront .kk-seller-dashboard main h1,
+.kk-storefront .kk-seller-dashboard main h2,
+.kk-storefront .kk-seller-dashboard main h3,
+.kk-storefront .kk-logistics-dashboard main h1,
+.kk-storefront .kk-logistics-dashboard main h2,
+.kk-storefront .kk-logistics-dashboard main h3 {
+  color: #202820 !important;
+}
+.kk-storefront .kk-buyer-dashboard main [class*="bg-white"],
+.kk-storefront .kk-seller-dashboard [class*="bg-white"],
+.kk-storefront .kk-admin-dashboard [class*="bg-white"],
+.kk-storefront .kk-logistics-dashboard main [class*="bg-white"] {
+  border-color: #e1e6e2 !important;
+  box-shadow: 0 2px 8px rgba(20,40,25,.045);
+}
+.kk-storefront .kk-seller-dashboard > div.relative > div:first-of-type {
+  background: linear-gradient(105deg,#06381c,#087a3e) !important;
+}
+.kk-storefront .kk-admin-dashboard > div:first-child {
+  background: #f3f5f4 !important;
+}
+.kk-storefront .kk-admin-dashboard > div:first-child > div:first-child {
+  background: linear-gradient(105deg,#06381c,#087a3e) !important;
+  color: #fff !important;
+}
+.kk-storefront .kk-admin-dashboard nav,
+.kk-storefront .kk-admin-dashboard aside {
+  background: #fff !important;
+  color: #26332a !important;
+  border-color: #e2e8e3 !important;
+}
+.kk-storefront .kk-admin-dashboard nav button,
+.kk-storefront .kk-admin-dashboard aside button {
+  border-radius: 9px !important;
+}
+.kk-storefront .kk-admin-dashboard nav button:hover,
+.kk-storefront .kk-admin-dashboard aside button:hover {
+  background: #eaf5ed !important;
+  color: #075b31 !important;
+}
+.kk-storefront .kk-logistics-dashboard > div.max-w-\\[1440px\\] {
+  border-radius: 0 !important;
+}
+.kk-storefront .kk-logistics-dashboard main {
+  min-height: calc(100% - 84px);
+}
+.kk-storefront .kk-checkout-modal {
+  border-color: #e1e6e2 !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.24) !important;
+}
+.kk-storefront .kk-checkout-modal form {
+  background: #f7f8f7 !important;
+}
+.kk-storefront .kk-checkout-modal button[type="submit"],
+.kk-storefront .kk-checkout-modal button[class*="bg-emerald-700"],
+.kk-storefront .kk-product-detail-modal button[class*="bg-emerald-700"] {
+  background: #087a3e !important;
+  color: #fff !important;
+}
+.kk-storefront .kk-checkout-modal button[class*="bg-[#0B172E]"] {
+  background: #087a3e !important;
+  color: #fff !important;
+}
+.kk-storefront .kk-product-detail-modal > div:first-of-type {
+  background: #fff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  color: #26332a !important;
+}
+.kk-storefront .kk-product-detail-modal > div:first-of-type button {
+  color: #526157 !important;
+}
+.kk-storefront .kk-product-detail-modal > div:nth-child(2) {
+  background: #f3f5f4 !important;
+}
+.kk-storefront .kk-product-detail-modal > div:nth-child(2) > div {
+  background: #fff !important;
+  border-color: #e3e8e4 !important;
+}
+.kk-storefront .kk-product-detail-modal [class*="bg-[#0B172E]"] {
+  background: #087a3e !important;
+  color: #fff !important;
+}
+.kk-storefront .kk-product-detail-modal [class*="text-[#E6007E]"] {
+  color: #d66d08 !important;
+}
+@media (max-width: 767px) {
+  .kk-storefront .kk-buyer-dashboard > div.relative,
+  .kk-storefront .kk-seller-dashboard > div.relative {
+    border-radius: 0 !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+  }
+  .kk-storefront .kk-buyer-dashboard aside {
+    padding: 8px !important;
+  }
+  .kk-storefront .kk-logistics-dashboard > div.max-w-\\[1440px\\] {
+    height: 100dvh !important;
+    border-radius: 0 !important;
+  }
+  .kk-storefront .kk-product-detail-modal {
+    max-height: 100dvh !important;
+    height: 100dvh !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+
+/* Semantic dashboard chrome hooks */
+.kk-storefront .kk-dashboard-header {
+  background: linear-gradient(105deg,#06381c 0%,#087a3e 72%,#0b6846 100%) !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,.16) !important;
+}
+.kk-storefront .kk-dashboard-sidebar {
+  background: #fff !important;
+  color: #26332a !important;
+  border-color: #e3e8e4 !important;
+}
+.kk-storefront .kk-dashboard-sidebar button {
+  color: #405047 !important;
+  border-radius: 9px !important;
+}
+.kk-storefront .kk-dashboard-sidebar button:hover {
+  background: #eaf5ed !important;
+  color: #075b31 !important;
+}
+.kk-storefront .kk-dashboard-header button {
+  color: #fff !important;
+}
+.kk-storefront .kk-dashboard-header button:hover {
+  background: rgba(255,255,255,.13) !important;
+}

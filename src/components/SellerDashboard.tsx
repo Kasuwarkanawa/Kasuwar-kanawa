@@ -644,7 +644,7 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
         )}
         
         {/* Top Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-950/20 bg-gradient-to-r from-[#063b2a] via-[#07583b] to-[#0b6846] px-5 py-4 text-white shadow-lg sm:px-7 sm:py-5">
+        <div className="kk-dashboard-header flex flex-wrap items-center justify-between gap-3 border-b border-emerald-950/20 bg-gradient-to-r from-[#063b2a] via-[#07583b] to-[#0b6846] px-5 py-4 text-white shadow-lg sm:px-7 sm:py-5">
           <div className="flex items-center gap-3">
             <UserAvatar user={currentSeller} size="lg" showBadge />
             <div>

@@ -657,7 +657,7 @@ export default function App() {
               {catalogueWithoutLatest.length === 0 ? (
                 <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">No additional products beyond Latest Products yet.</div>
               ) : (
-                <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                   {catalogueWithoutLatest.map((product) => (
                     <ProductCard key={product.id} product={product} onAddToCart={handleAddToCart} onBuyNow={handleBuyNow} onViewDetails={(p) => setSelectedProductForDetail(p)} />
                   ))}
@@ -712,7 +712,7 @@ export default function App() {
                 </p>
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                 {searchResults.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -751,7 +751,7 @@ export default function App() {
             {categoryFilteredProducts.length === 0 ? (
               <div className="rounded-[26px] border border-emerald-100 bg-white p-10 text-center text-sm text-slate-500 shadow-sm">Babu kayayyaki a wannan category tukuna.</div>
             ) : (
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
               {categoryFilteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
