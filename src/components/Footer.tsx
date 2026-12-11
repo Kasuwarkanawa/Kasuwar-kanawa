@@ -169,6 +169,19 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
         </div>
       </div>
 
+      {/* Design credit and support contact */}
+      <div className="mx-auto mt-6 w-full max-w-7xl border-t border-emerald-900/60 px-4 pt-5 sm:px-6">
+        <div className="rounded-xl border border-emerald-800/70 bg-emerald-950/45 p-4 text-center sm:text-left">
+          <p className="text-[10px] font-bold uppercase tracking-[.2em] text-emerald-300">Website design & development</p>
+          <p className="mt-1 text-base font-black tracking-wide text-amber-200">WIZARD YAKASAI</p>
+          <div className="mt-2 flex flex-col justify-center gap-1.5 text-xs text-slate-200 sm:flex-row sm:flex-wrap sm:justify-start sm:gap-x-5">
+            <a className="hover:text-amber-200 hover:underline" href="mailto:wizardmaster979@gmail.com">wizardmaster979@gmail.com</a>
+            <a className="hover:text-amber-200 hover:underline" href="tel:+2349060938835">+234 906 093 8835</a>
+            <span>Yakasai, opposite Gidan Inuwaye Mai, along Kurmawa, Central Prison Road, Kano</span>
+          </div>
+        </div>
+      </div>
+
       {/* Copyright & Disclaimer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
         <p>
