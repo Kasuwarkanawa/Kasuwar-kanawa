@@ -113,7 +113,7 @@ export const MainPromotionalBanner: React.FC<Props> = ({
             {activeFlashSale?.bannerImage && (
               <img src={activeFlashSale.bannerImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-20" />
             )}
-            <div className="relative z-10 grid min-h-[300px] grid-cols-1 items-center gap-3 px-6 py-7 sm:min-h-[350px] sm:px-9 lg:min-h-[410px] lg:grid-cols-[1.05fr_.95fr] lg:px-10">
+            <div className="kk-jumia-hero-content relative z-10 grid min-h-[300px] grid-cols-1 items-center gap-3 px-6 py-7 sm:min-h-[350px] sm:px-9 lg:min-h-[410px] lg:grid-cols-[1.05fr_.95fr] lg:px-10">
               <div className="max-w-xl">
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.16em] text-white backdrop-blur-sm">
                   <Zap className="h-3.5 w-3.5 text-amber-300" />
@@ -140,7 +140,7 @@ export const MainPromotionalBanner: React.FC<Props> = ({
                 </div>
               </div>
 
-              <div className="relative hidden min-h-[260px] items-center justify-center lg:flex">
+              <div className="kk-jumia-hero-products relative mt-3 flex min-h-[118px] items-center justify-center lg:mt-0 lg:min-h-[260px]">
                 <div className="absolute h-64 w-64 rounded-full border border-white/25" />
                 <div className="absolute h-48 w-48 rounded-full bg-white/10 blur-sm" />
                 {activeFlashSale?.bannerImage ? (
