@@ -436,3 +436,14 @@ th { font-weight: 800; }
   background: #fff !important;
   border-color: #d7dce0 !important;
 }
+
+
+/* Homepage merchandising: branded hero and browseable category tiles. */
+.kk-main-promo > div { min-height: 300px !important; border-radius: 18px !important; background: linear-gradient(115deg, #075b31 0%, #087a3e 58%, #f68b1e 100%) !important; box-shadow: 0 10px 28px rgba(7,91,49,.16) !important; }
+.kk-main-promo h1 { text-wrap: balance; }
+.kk-main-promo a[href="#all-products-section"] { background: #f68b1e !important; color: #fff !important; }
+.kk-main-promo a[href="#all-products-section"]:hover { background: #dc7410 !important; }
+.kk-storefront #categories-section { background: transparent !important; }
+.kk-storefront #categories-section nav button { min-height: 128px; border-radius: 12px !important; box-shadow: 0 2px 8px rgba(0,0,0,.045) !important; }
+.kk-storefront #categories-section nav button > span:first-child { max-width: 84px; border-radius: 10px !important; }
+@media (max-width: 640px) { .kk-main-promo { padding-top: 10px !important; } .kk-main-promo > div { min-height: 0 !important; border-radius: 14px !important; } .kk-main-promo h1 { font-size: clamp(1.8rem, 8vw, 2.6rem) !important; } .kk-storefront #categories-section nav button { min-height: 112px; } }
