@@ -1112,18 +1112,17 @@ th { font-weight: 800; }
 }
 
 
-/* Mobile hero: retain the product visual instead of reducing the campaign to text only. */
+
+/* Mobile hero: retain the product visual instead of hiding it below desktop. */
 @media (max-width: 1023px) {
-  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child > div:nth-child(3) {
+  .kk-marketplace-main .kk-jumia-hero .kk-jumia-hero-content {
     display: grid !important;
     grid-template-columns: minmax(0, 1.12fr) minmax(104px, .88fr) !important;
     align-items: center !important;
     gap: 8px !important;
   }
-  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child > div:nth-child(3) > div:first-child {
-    min-width: 0;
-  }
-  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child > div:nth-child(3) > div:nth-child(2) {
+  .kk-marketplace-main .kk-jumia-hero .kk-jumia-hero-content > div:first-child { min-width: 0; }
+  .kk-marketplace-main .kk-jumia-hero .kk-jumia-hero-products {
     display: flex !important;
     min-width: 0;
     min-height: 108px !important;
@@ -1131,21 +1130,19 @@ th { font-weight: 800; }
     padding: 0 !important;
     overflow: hidden;
   }
-  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child > div:nth-child(3) > div:nth-child(2) > div {
+  .kk-marketplace-main .kk-jumia-hero .kk-jumia-hero-products > div {
     width: 100% !important;
     max-width: 100% !important;
     gap: 5px !important;
   }
-  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child > div:nth-child(3) > div:nth-child(2) > div > div {
+  .kk-marketplace-main .kk-jumia-hero .kk-jumia-hero-products > div > div {
     width: 100% !important;
     min-width: 0;
     padding: 5px !important;
     transform: none !important;
   }
-  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child > div:nth-child(3) > div:nth-child(2) img {
-    height: 64px !important;
-  }
-  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child > div:nth-child(3) > div:nth-child(2) p {
+  .kk-marketplace-main .kk-jumia-hero .kk-jumia-hero-products img { height: 64px !important; }
+  .kk-marketplace-main .kk-jumia-hero .kk-jumia-hero-products p {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1153,16 +1150,14 @@ th { font-weight: 800; }
   }
 }
 @media (max-width: 420px) {
-  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child > div:nth-child(3) {
+  .kk-marketplace-main .kk-jumia-hero .kk-jumia-hero-content {
     grid-template-columns: minmax(0, 1fr) minmax(88px, .78fr) !important;
     padding-inline: 16px !important;
   }
-  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child > div:nth-child(3) > div:nth-child(2) > div {
+  .kk-marketplace-main .kk-jumia-hero .kk-jumia-hero-products > div {
     grid-template-columns: minmax(0, 1fr) !important;
   }
-  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child > div:nth-child(3) > div:nth-child(2) > div > div:nth-child(2) {
-    display: none;
-  }
+  .kk-marketplace-main .kk-jumia-hero .kk-jumia-hero-products > div > div:nth-child(2) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .kk-marketplace-main .kk-jumia-hero * { transition-duration: .01ms !important; }
