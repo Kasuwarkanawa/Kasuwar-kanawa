@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   Search, ShoppingCart, Home, MessageCircle, LayoutDashboard, LogOut,
-  Package, ChevronDown, UserPlus, LogIn, Menu, X, Store, Truck, Zap, Tag
+  Package, ChevronDown, UserPlus, LogIn, Menu, X, Store, Zap, Tag
 } from 'lucide-react';
 import { User } from '../types';
 import { UserAvatar } from './UserAvatar';
