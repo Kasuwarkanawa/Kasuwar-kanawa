@@ -250,6 +250,10 @@ th { font-weight: 800; }
   background: transparent !important;
   background-image: none !important;
 }
+#root .kk-marketplace-main {
+  background: var(--kk-market-canvas) !important;
+  background-image: none !important;
+}
 
 
 /* Kasuwar Kanawa marketplace refresh — Jumia-inspired, original brand styling. */
@@ -339,4 +343,49 @@ th { font-weight: 800; }
     object-fit: contain;
   }
   .kk-marketplace-main .kk-product-card { border-radius: 9px !important; }
+}
+
+
+/* Shared marketplace treatment for account workspaces and purchase flows. */
+.kk-storefront .kk-buyer-dashboard,
+.kk-storefront .kk-seller-dashboard,
+.kk-storefront .kk-logistics-dashboard {
+  background: rgba(12, 24, 18, .72) !important;
+}
+.kk-storefront .kk-buyer-dashboard > div:nth-child(2),
+.kk-storefront .kk-seller-dashboard > div:nth-child(2),
+.kk-storefront .kk-logistics-dashboard > div:first-child {
+  background: #f5f6f8 !important;
+  color: #282828 !important;
+}
+.kk-storefront .kk-buyer-dashboard [class~="bg-[#0A4A26]"],
+.kk-storefront .kk-seller-dashboard [class~="bg-[#0A4A26]"],
+.kk-storefront .kk-logistics-dashboard [class~="bg-[#0A4A26]"] {
+  background: #fff !important;
+  color: #282828 !important;
+}
+.kk-storefront .kk-cart-drawer {
+  background: #fff !important;
+  color: #282828 !important;
+  border-left-color: #e5e7eb !important;
+}
+.kk-storefront .kk-cart-drawer [class~="bg-[#0b6846]"] {
+  background: #f7f8f7 !important;
+  color: #282828 !important;
+  border-color: #e5e7eb !important;
+}
+.kk-storefront .kk-checkout-modal,
+.kk-storefront .kk-product-detail-modal {
+  background: #fff !important;
+  color: #282828 !important;
+}
+.kk-storefront .kk-checkout-modal input,
+.kk-storefront .kk-checkout-modal select,
+.kk-storefront .kk-checkout-modal textarea,
+.kk-storefront .kk-product-detail-modal input,
+.kk-storefront .kk-product-detail-modal select,
+.kk-storefront .kk-product-detail-modal textarea {
+  color: #282828 !important;
+  background: #fff !important;
+  border-color: #d7dce0 !important;
 }
