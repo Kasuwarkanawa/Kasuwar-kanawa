@@ -66,14 +66,25 @@ const Shelf: React.FC<ShelfProps> = ({ title, eyebrow, products, tone, onAddToCa
 export const MarketplaceShowcase: React.FC<Props> = ({ products, onAddToCart, onViewDetails }) => {
   if (!products.length) return null;
   const available = products.filter((product) => product.image && product.stockQuantity !== 0 && product.stockLeft !== 0 && product.inStock !== false);
-  const deals = [...available].filter((product) => product.discountPercentage > 0).sort((a, b) => b.discountPercentage - a.discountPercentage).slice(0, 12);
-  const recent = [...available].sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()).slice(0, 12);
-  const popular = [...available].sort((a, b) => (b.reviewsCount || 0) - (a.reviewsCount || 0)).slice(0, 12);
+  const deals = [...available]
+    .filter((product) => product.discountPercentage > 0)
+    .sort((a, b) => b.discountPercentage - a.discountPercentage)
+    .slice(0, 12);
+  const usedIds = new Set(deals.map((product) => product.id));
+  const popular = [...available]
+    .filter((product) => !usedIds.has(product.id))
+    .sort((a, b) => (b.reviewsCount || 0) - (a.reviewsCount || 0) || (b.rating || 0) - (a.rating || 0))
+    .slice(0, 12);
+  popular.forEach((product) => usedIds.add(product.id));
+  const topRated = [...available]
+    .filter((product) => !usedIds.has(product.id) && (product.rating || 0) > 0)
+    .sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.reviewsCount || 0) - (a.reviewsCount || 0))
+    .slice(0, 12);
   return (
     <div className="kk-marketplace-showcase">
       <Shelf title="Deals you don't want to miss" eyebrow="Great prices, selected from live listings" products={deals} tone="orange" onAddToCart={onAddToCart} onViewDetails={onViewDetails} icon={<Sparkles className="h-5 w-5 text-white" />} />
-      <Shelf title="Popular products" eyebrow="Marketplace favourites" products={popular} tone="charcoal" onAddToCart={onAddToCart} onViewDetails={onViewDetails} icon={<TrendingUp className="h-5 w-5" />} />
-      <Shelf title="Recently added" eyebrow="Fresh listings from sellers" products={recent} tone="cream" onAddToCart={onAddToCart} onViewDetails={onViewDetails} icon={<Clock3 className="h-5 w-5 text-[#b96a16]" />} />
+      <Shelf title="Popular products" eyebrow="Other marketplace listings, ranked by customer activity" products={popular} tone="charcoal" onAddToCart={onAddToCart} onViewDetails={onViewDetails} icon={<TrendingUp className="h-5 w-5" />} />
+      <Shelf title="Top rated products" eyebrow="Highly rated listings not shown above" products={topRated} tone="cream" onAddToCart={onAddToCart} onViewDetails={onViewDetails} icon={<Star className="h-5 w-5 text-[#b96a16]" />} />
     </div>
   );
 };

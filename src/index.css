@@ -980,3 +980,26 @@ th { font-weight: 800; }
   .kk-shelf-card { transition: none; }
   .kk-shelf-card:hover { transform: none; }
 }
+
+
+/* Product shelves: predictable touch scrolling and hidden visual scrollbar. */
+.kk-marketplace-showcase { min-width: 0; }
+.kk-market-shelf { min-width: 0; }
+.kk-shelf-track {
+  min-width: 0;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: .75rem;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+}
+.kk-shelf-track::-webkit-scrollbar { display: none; }
+.kk-shelf-card { min-width: 0; }
+@media (max-width: 640px) {
+  .kk-market-shelf { border-radius: 12px !important; }
+  .kk-shelf-track { scroll-snap-type: x mandatory; }
+  .kk-shelf-card { width: min(43vw, 190px) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kk-shelf-card, .kk-shelf-card * { transition-duration: .01ms !important; }
+}
