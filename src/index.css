@@ -1003,3 +1003,27 @@ th { font-weight: 800; }
 @media (prefers-reduced-motion: reduce) {
   .kk-shelf-card, .kk-shelf-card * { transition-duration: .01ms !important; }
 }
+
+
+/* Homepage category rail: four complete category cards are visible at once;
+   remaining categories stay available through horizontal touch scrolling. */
+.kk-category-rail {
+  min-width: 0;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scroll-padding-inline: .75rem;
+}
+.kk-category-rail::-webkit-scrollbar { display: none; }
+.kk-category-card {
+  width: calc((100vw - 48px) / 4);
+  max-width: 172px;
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  .kk-category-card { width: clamp(132px, 15vw, 172px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kk-category-card { transition: none !important; }
+  .kk-category-card:hover { transform: none !important; }
+}
