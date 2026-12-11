@@ -804,3 +804,30 @@ th { font-weight: 800; }
     margin: 0 !important;
   }
 }
+
+
+/* Semantic dashboard chrome hooks */
+.kk-storefront .kk-dashboard-header {
+  background: linear-gradient(105deg,#06381c 0%,#087a3e 72%,#0b6846 100%) !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,.16) !important;
+}
+.kk-storefront .kk-dashboard-sidebar {
+  background: #fff !important;
+  color: #26332a !important;
+  border-color: #e3e8e4 !important;
+}
+.kk-storefront .kk-dashboard-sidebar button {
+  color: #405047 !important;
+  border-radius: 9px !important;
+}
+.kk-storefront .kk-dashboard-sidebar button:hover {
+  background: #eaf5ed !important;
+  color: #075b31 !important;
+}
+.kk-storefront .kk-dashboard-header button {
+  color: #fff !important;
+}
+.kk-storefront .kk-dashboard-header button:hover {
+  background: rgba(255,255,255,.13) !important;
+}
