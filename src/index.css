@@ -447,3 +447,96 @@ th { font-weight: 800; }
 .kk-storefront #categories-section nav button { min-height: 128px; border-radius: 12px !important; box-shadow: 0 2px 8px rgba(0,0,0,.045) !important; }
 .kk-storefront #categories-section nav button > span:first-child { max-width: 84px; border-radius: 10px !important; }
 @media (max-width: 640px) { .kk-main-promo { padding-top: 10px !important; } .kk-main-promo > div { min-height: 0 !important; border-radius: 14px !important; } .kk-main-promo h1 { font-size: clamp(1.8rem, 8vw, 2.6rem) !important; } .kk-storefront #categories-section nav button { min-height: 112px; } }
+
+
+/* Cart drawer: high-contrast marketplace checkout surface. */
+.kk-storefront .kk-cart-drawer {
+  background: #fff !important;
+  color: #282828 !important;
+  border-left: 1px solid #e5e7eb !important;
+}
+.kk-storefront .kk-cart-drawer > div:first-child {
+  background: #fff !important;
+  color: #282828 !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+.kk-storefront .kk-cart-drawer > div:nth-child(2) {
+  background: #fff8eb !important;
+  color: #5b4630 !important;
+  border-bottom: 1px solid #f3dfbd !important;
+}
+.kk-storefront .kk-cart-drawer > div:nth-child(3) {
+  background: #f5f6f8 !important;
+}
+.kk-storefront .kk-cart-drawer > div:nth-child(3) > div {
+  background: #fff !important;
+  border: 1px solid #e5e7eb !important;
+  color: #282828 !important;
+}
+.kk-storefront .kk-cart-drawer > div:last-child {
+  background: #fff !important;
+  border-top: 1px solid #e5e7eb !important;
+  color: #282828 !important;
+}
+.kk-storefront .kk-cart-drawer h3,
+.kk-storefront .kk-cart-drawer h4,
+.kk-storefront .kk-cart-drawer strong,
+.kk-storefront .kk-cart-drawer span,
+.kk-storefront .kk-cart-drawer p,
+.kk-storefront .kk-cart-drawer label {
+  color: #282828 !important;
+}
+.kk-storefront .kk-cart-drawer .text-white,
+.kk-storefront .kk-cart-drawer .text-green-50,
+.kk-storefront .kk-cart-drawer .text-green-100,
+.kk-storefront .kk-cart-drawer .text-green-200,
+.kk-storefront .kk-cart-drawer .text-slate-300,
+.kk-storefront .kk-cart-drawer .text-slate-400 {
+  color: #555 !important;
+}
+.kk-storefront .kk-cart-drawer .bg-\\[\\#E6007E\\],
+.kk-storefront .kk-cart-drawer .bg-\\[\\#D00071\\] {
+  background: #f68b1e !important;
+}
+.kk-storefront .kk-cart-drawer .text-\\[\\#E6007E\\] {
+  color: #d66d08 !important;
+}
+.kk-storefront .kk-cart-drawer button[class*="bg-[#E6007E]"],
+.kk-storefront .kk-cart-drawer button[class*="bg-[#D00071]"] {
+  background: #f68b1e !important;
+  color: #fff !important;
+}
+.kk-storefront .kk-cart-drawer button[class*="bg-[#E6007E]"] *,
+.kk-storefront .kk-cart-drawer button[class*="bg-[#D00071]"] * {
+  color: #fff !important;
+}
+.kk-storefront .kk-cart-drawer button[aria-label="Increase quantity"],
+.kk-storefront .kk-cart-drawer button[aria-label="Decrease quantity"] {
+  background: #f3f4f6 !important;
+  color: #087a3e !important;
+}
+.kk-storefront .kk-cart-drawer button[aria-label="Increase quantity"] *,
+.kk-storefront .kk-cart-drawer button[aria-label="Decrease quantity"] * {
+  color: #087a3e !important;
+}
+.kk-storefront .kk-cart-drawer .border-emerald-700 {
+  border-color: #e5e7eb !important;
+}
+.kk-storefront .kk-cart-drawer .bg-\\[\\#063b2a\\],
+.kk-storefront .kk-cart-drawer .bg-\\[\\#0b6846\\] {
+  background: #f8faf9 !important;
+}
+.kk-storefront .kk-cart-drawer .bg-pink-100 {
+  background: #fff0dc !important;
+}
+.kk-storefront .kk-cart-drawer .text-pink-200,
+.kk-storefront .kk-cart-drawer .text-pink-300 {
+  color: #555 !important;
+}
+.kk-storefront .kk-cart-drawer .text-\\[\\#E6007E\\] {
+  color: #d66d08 !important;
+}
+@media (max-width: 640px) {
+  .kk-storefront .kk-cart-drawer { width: 100vw !important; max-width: 100vw !important; }
+  .kk-storefront .kk-cart-overlay > div:last-child { padding-left: 0 !important; }
+}
