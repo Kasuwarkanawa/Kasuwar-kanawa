@@ -10,7 +10,7 @@ export const ProductCard:React.FC<ProductCardProps>=({product,onAddToCart,onBuyN
  const isOutOfStock=product.stockQuantity===0||product.stockLeft===0||product.inStock===false;
  const handleAdd=(e:React.MouseEvent)=>{e.stopPropagation();if(product.colors?.length){onViewDetails?.(product);return;}onAddToCart(product);setAddedAnimation(true);setTimeout(()=>setAddedAnimation(false),1200);};
  const handleBuy=(e:React.MouseEvent)=>{e.stopPropagation();if(product.colors?.length){onViewDetails?.(product);return;}onBuyNow(product);};
- return <article onClick={()=>onViewDetails?.(product)} className="group flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0A4A26] text-[#F4F7F5] shadow-[0_3px_16px_rgba(0,0,0,.18)] transition duration-200 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-[0_14px_34px_rgba(15,75,45,.12)]">
+ return <article onClick={()=>onViewDetails?.(product)} className="kk-product-card group flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0A4A26] text-[#F4F7F5] shadow-[0_3px_16px_rgba(0,0,0,.18)] transition duration-200 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-[0_14px_34px_rgba(15,75,45,.12)]">
   <div className={`relative w-full overflow-hidden bg-[#f5f7f3] ${compact?'aspect-[4/3]':'aspect-square'}`}>
    {product.discountPercentage>0&&<span className="absolute left-2 top-2 z-10 rounded-md bg-[#b83b32] px-2 py-1 text-[9px] font-black text-white shadow sm:text-[10px]">-{product.discountPercentage}%</span>}
    {product.isNew&&<span className="absolute right-2 top-2 z-10 rounded-md bg-[#e7c56f] px-2 py-1 text-[9px] font-black text-[#183c2c]">NEW</span>}
