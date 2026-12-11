@@ -588,9 +588,9 @@ th { font-weight: 800; }
   font-size:12px !important;
   line-height:1.35 !important;
 }
-.kk-marketplace-main .kk-product-card .text-\\[\\#FDE68A\\] { color:#202820 !important; font-size:15px !important; }
-.kk-marketplace-main .kk-product-card .text-\\[\\#DCEBE2\\],
-.kk-marketplace-main .kk-product-card .text-\\[\\#B8D1C2\\] { color:#858b86 !important; }
+.kk-marketplace-main .kk-product-card [class~="text-[#FDE68A]"] { color:#202820 !important; font-size:15px !important; }
+.kk-marketplace-main .kk-product-card [class~="text-[#DCEBE2]"],
+.kk-marketplace-main .kk-product-card [class~="text-[#B8D1C2]"] { color:#858b86 !important; }
 .kk-marketplace-main .kk-product-card .kk-action,
 .kk-marketplace-main .kk-product-card .kk-action-secondary {
   min-height:36px;
@@ -635,5 +635,5 @@ th { font-weight: 800; }
 }
 @media (min-width:1280px) {
   .kk-marketplace-main .kk-product-card h3 { font-size:13px !important; }
-  .kk-marketplace-main .kk-product-card .text-\\[\\#FDE68A\\] { font-size:16px !important; }
+  .kk-marketplace-main .kk-product-card [class~="text-[#FDE68A]"] { font-size:16px !important; }
 }
