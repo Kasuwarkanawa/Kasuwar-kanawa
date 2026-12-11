@@ -88,7 +88,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
                 onClick={() => setCategoriesDropdownOpen(!categoriesDropdownOpen)}
                 className={`flex items-center gap-1.5 px-4 py-3 rounded-t-md transition-colors cursor-pointer ${
                   selectedCategory && selectedCategory !== 'all'
-                    ? 'bg-[#087A35]/30 text-emerald-300'
+                    ? 'bg-emerald-50 text-[#087A35]'
                     : 'hover:bg-slate-100 text-slate-700'
                 }`}
               >
