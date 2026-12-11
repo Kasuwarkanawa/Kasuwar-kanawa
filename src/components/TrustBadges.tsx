@@ -7,53 +7,49 @@ export const TrustBadges: React.FC = () => {
       icon: ShieldCheck,
       title: 'Secure Shopping',
       subtitle: 'Shop with Confidence',
-      iconColor: 'text-[#00C853]',
-      bgAccent: 'bg-emerald-50 border-emerald-100',
+      iconColor: 'text-[#087a3e]',
+      accent: 'bg-emerald-50',
     },
     {
       icon: Wallet,
       title: 'Multiple Payments',
       subtitle: 'Pay Your Way',
-      iconColor: 'text-sky-600',
-      bgAccent: 'bg-sky-50 border-sky-100',
+      iconColor: 'text-[#b96a16]',
+      accent: 'bg-orange-50',
     },
     {
       icon: Truck,
       title: 'Fast Delivery',
       subtitle: 'Get It Fast in Kano',
-      iconColor: 'text-[#0B172E]',
-      bgAccent: 'bg-slate-50 border-slate-200',
+      iconColor: 'text-[#087a3e]',
+      accent: 'bg-emerald-50',
     },
     {
       icon: Headset,
-      title: '24/7 Support',
-      subtitle: "We're Always Here",
-      iconColor: 'text-[#E6007E]',
-      bgAccent: 'bg-pink-50 border-pink-100',
+      title: 'Customer Support',
+      subtitle: "We're Here to Help",
+      iconColor: 'text-[#b96a16]',
+      accent: 'bg-orange-50',
     },
   ];
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 my-6">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-        {badges.map((badge, index) => {
+    <section aria-label="Shopping benefits" className="mx-auto my-6 w-full max-w-[1440px] px-3 sm:px-6 lg:px-8">
+      <div className="grid grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm sm:gap-3 sm:p-3 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-slate-100">
+        {badges.map((badge) => {
           const Icon = badge.icon;
           return (
             <div
-              key={index}
-              className={`p-3.5 sm:p-4 rounded-2xl border ${badge.bgAccent} shadow-xs hover:shadow-md transition-shadow flex items-center gap-3 bg-white`}
+              key={badge.title}
+              className="flex min-w-0 items-center gap-2.5 rounded-xl px-2 py-3 sm:gap-3 sm:px-4 lg:rounded-none lg:px-5 lg:py-4"
             >
-              <div className={`p-2.5 rounded-xl ${badge.bgAccent} shrink-0`}>
-                <Icon className={`w-6 h-6 sm:w-7 sm:h-7 ${badge.iconColor}`} />
-              </div>
-              <div className="min-w-0">
-                <h4 className="text-xs sm:text-sm font-extrabold text-[#0B172E] truncate">
-                  {badge.title}
-                </h4>
-                <p className="text-[11px] sm:text-xs text-slate-500 truncate font-medium">
-                  {badge.subtitle}
-                </p>
-              </div>
+              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${badge.accent} sm:h-11 sm:w-11`}>
+                <Icon className={`h-5 w-5 sm:h-6 sm:w-6 ${badge.iconColor}`} aria-hidden="true" />
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate text-[11px] font-extrabold leading-tight text-slate-900 sm:text-sm">{badge.title}</span>
+                <span className="mt-1 block truncate text-[10px] font-medium leading-tight text-slate-500 sm:text-xs">{badge.subtitle}</span>
+              </span>
             </div>
           );
         })}
