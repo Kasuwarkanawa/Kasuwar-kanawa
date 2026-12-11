@@ -1246,7 +1246,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
         {!isSuperAdmin ? (
           <div className="flex flex-col flex-1">
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#063b2a] to-[#0b6846] text-white p-5 flex items-center justify-between border-b border-[#1b2b4e]">
+            <div className="kk-dashboard-header bg-gradient-to-r from-[#063b2a] to-[#0b6846] text-white p-5 flex items-center justify-between border-b border-[#1b2b4e]">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 bg-[#E6007E] rounded-xl text-white shadow-lg">
                   <ShieldCheck className="w-6 h-6" />
