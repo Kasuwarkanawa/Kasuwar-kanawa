@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { TopContactBar } from './components/TopContactBar';
 import { CategoriesSection } from './components/CategoriesSection';
+import { MainPromotionalBanner } from './components/MainPromotionalBanner';
 import { Header } from './components/Header';
 import { NavigationBar } from './components/NavigationBar';
 import { TrustBadges } from './components/TrustBadges';
@@ -522,7 +523,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-transparent flex flex-col selection:bg-[#E6007E] selection:text-white">
+    <div className="kk-storefront min-h-screen bg-transparent flex flex-col selection:bg-[#E6007E] selection:text-white">
       {showGlobalSellerWarning && (
         <section role="alert" aria-live="assertive" className={"fixed top-2 left-2 right-2 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[min(760px,calc(100vw-2rem))] z-[100] rounded-2xl border-2 p-4 shadow-2xl animate-pulse " + (globalSub.status === 'grace' ? 'border-red-500 bg-red-50 text-red-950' : 'border-amber-500 bg-amber-50 text-amber-950')}>
           <button type="button" onClick={() => setGlobalWarningDismissed(true)} aria-label="Close subscription warning" className="absolute right-2 top-2 rounded-full bg-white p-1.5 text-slate-700 shadow"><X className="h-4 w-4" /></button>
@@ -619,9 +620,10 @@ export default function App() {
       )}
 
       {/* Main Content Area */}
-      <main className="min-h-screen flex-1 bg-[linear-gradient(180deg,#06381C_0%,#0A4A26_52%,#053223_100%)] pb-0">
+      <main className="kk-marketplace-main min-h-screen flex-1 pb-0">
         {!searchResults && (
           <>
+            <MainPromotionalBanner products={liveProducts} activeFlashSale={activeFlashSale} />
             <CategoriesSection selectedCategory={selectedCategory} onSelectCategory={(catId) => setSelectedCategory(catId)} products={liveProducts} />
             {!categoryFilteredProducts && (
               <>

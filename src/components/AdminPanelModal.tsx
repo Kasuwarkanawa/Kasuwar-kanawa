@@ -1237,7 +1237,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-60 bg-[#053223] overflow-hidden">
+    <div className="kk-admin-dashboard fixed inset-0 z-60 bg-[#053223] overflow-hidden">
       <div className="bg-[#0A4A26] text-white w-full h-[100dvh] overflow-hidden flex flex-col min-h-0 animate-in fade-in duration-200">
         
         {/* ============================================================ */}

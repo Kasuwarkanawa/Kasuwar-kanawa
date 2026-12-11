@@ -235,7 +235,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-[#062d21]">
+    <div className="kk-buyer-dashboard fixed inset-0 z-50 overflow-hidden bg-[#062d21]">
       {/* Backdrop */}
       <div onClick={onClose} className="fixed inset-0 bg-[#031b14]/85 backdrop-blur-md transition-opacity" />
 

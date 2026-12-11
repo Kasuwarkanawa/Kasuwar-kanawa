@@ -48,7 +48,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const remainingForFree = Math.max(0, freeDeliveryThreshold - subtotal);
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden">
+    <div className="kk-cart-overlay fixed inset-0 z-50 overflow-hidden">
       {/* Backdrop */}
       <div
         onClick={onClose}

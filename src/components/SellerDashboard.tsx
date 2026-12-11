@@ -592,7 +592,7 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-[#062d21]">
+    <div className="kk-seller-dashboard fixed inset-0 z-50 overflow-hidden bg-[#062d21]">
       <div className="relative mx-auto flex h-[100dvh] w-full max-w-[1500px] flex-col overflow-hidden bg-[#0A4A26] text-white shadow-2xl sm:my-3 sm:h-[calc(100dvh-24px)] sm:rounded-[28px]">
         {showSellerWelcome && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
