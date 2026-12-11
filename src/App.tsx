@@ -18,7 +18,6 @@ import { LogisticsDashboard } from './components/LogisticsDashboard';
 import { AdminPanelModal } from './components/AdminPanelModal';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { Footer } from './components/Footer';
-import { MobileBottomDock } from './components/MobileBottomDock';
 import { AnnouncementsSection } from './components/AnnouncementsSection';
 import { NewsletterSection } from './components/NewsletterSection';
 import { ProductCard } from './components/ProductCard';
@@ -893,31 +892,6 @@ export default function App() {
         />
       )}
 
-      {/* 13. Footer with Kano Ribbon */}
-      <MobileBottomDock
-        cartCount={cartCount}
-        onHome={() => {
-          setSelectedCategory('all');
-          setSearchQuery('');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-        onOpenCart={() => setCartDrawerOpen(true)}
-        onChat={() => window.open('https://wa.me/2349060938835', '_blank', 'noopener,noreferrer')}
-        onOpenAccount={() => {
-          if (!currentUser) {
-            setAuthInitialMode('login');
-            setAuthModalOpen(true);
-          } else if (currentUser.accountType === 'seller') {
-            openSellerDashboard();
-          } else if (currentUser.accountType === 'logistics') {
-            openLogisticsDashboard();
-          } else if (currentUser.accountType === 'admin') {
-            openAdminPanel();
-          } else {
-            openBuyerDashboard();
-          }
-        }}
-      />
       <Footer
         onSelectCategory={(catId) => {
           setSelectedCategory(catId);
