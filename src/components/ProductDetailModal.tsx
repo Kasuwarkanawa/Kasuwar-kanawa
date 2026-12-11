@@ -159,7 +159,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       {/* Backdrop */}
       <div onClick={onClose} className="fixed inset-0 bg-[#031b14]/80 backdrop-blur-md transition-opacity" />
 
-      <div className="relative z-10 my-1 flex max-h-[98vh] w-full max-w-[1440px] flex-col overflow-hidden rounded-[26px] border border-white/15 bg-[#0A4A26] text-white shadow-2xl animate-in zoom-in-95 duration-200 sm:my-3 kk-panel">
+      <div className="kk-product-detail-modal relative z-10 my-1 flex max-h-[98vh] w-full max-w-[1440px] flex-col overflow-hidden rounded-[26px] border border-white/15 bg-[#0A4A26] text-white shadow-2xl animate-in zoom-in-95 duration-200 sm:my-3 kk-panel">
         {/* Top Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-white/15 bg-[#0E5A30] px-4 py-4 text-white shadow-sm sm:px-6">
           <div className="flex items-center gap-2">
