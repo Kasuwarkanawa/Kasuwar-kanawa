@@ -389,3 +389,50 @@ th { font-weight: 800; }
   background: #fff !important;
   border-color: #d7dce0 !important;
 }
+
+
+.kk-storefront .kk-admin-dashboard > div:nth-child(2) {
+  background: #f5f6f8 !important;
+  color: #282828 !important;
+}
+.kk-storefront .kk-admin-dashboard [class~="bg-[#0A4A26]"] {
+  background: #fff !important;
+  color: #282828 !important;
+}
+.kk-storefront .kk-admin-dashboard [class~="bg-[#0E5A30]"] {
+  background: #087a3e !important;
+  color: #fff !important;
+}
+.kk-storefront .kk-product-detail-modal {
+  background: #fff !important;
+  color: #282828 !important;
+  border-color: #e5e7eb !important;
+}
+.kk-storefront .kk-product-detail-modal > div:first-of-type {
+  background: #087a3e !important;
+}
+.kk-storefront [data-kk-auth-modal] {
+  background: #fff !important;
+  border-color: #e5e7eb !important;
+}
+.kk-storefront [data-kk-auth-modal] > div:first-child {
+  background: #087a3e !important;
+}
+.kk-storefront [data-kk-auth-modal] label,
+.kk-storefront [data-kk-auth-modal] p,
+.kk-storefront [data-kk-auth-modal] h2,
+.kk-storefront [data-kk-auth-modal] h3,
+.kk-storefront [data-kk-auth-modal] .text-slate-500,
+.kk-storefront [data-kk-auth-modal] .text-slate-600,
+.kk-storefront [data-kk-auth-modal] .text-slate-700 {
+  color: #333 !important;
+  -webkit-text-fill-color: #333 !important;
+}
+.kk-storefront [data-kk-auth-modal] input:not([type="file"]),
+.kk-storefront [data-kk-auth-modal] select,
+.kk-storefront [data-kk-auth-modal] textarea {
+  color: #282828 !important;
+  -webkit-text-fill-color: #282828 !important;
+  background: #fff !important;
+  border-color: #d7dce0 !important;
+}
