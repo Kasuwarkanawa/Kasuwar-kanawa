@@ -1027,3 +1027,86 @@ th { font-weight: 800; }
   .kk-category-card { transition: none !important; }
   .kk-category-card:hover { transform: none !important; }
 }
+
+
+/* Homepage merchandising hierarchy — campaign content is intentionally above product grids. */
+.kk-marketplace-main #discount-ads-section {
+  margin-block: clamp(14px, 2vw, 26px) !important;
+}
+.kk-marketplace-main #discount-ads-section > div:first-child img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+}
+.kk-marketplace-main .special-offers-vfx {
+  margin-block: clamp(16px, 2.2vw, 28px) !important;
+}
+.kk-marketplace-main #flash-sales-section {
+  margin-block: clamp(16px, 2.2vw, 28px) !important;
+}
+.kk-marketplace-main #all-products-section {
+  margin-block: clamp(18px, 2.5vw, 34px) !important;
+}
+.kk-marketplace-main #all-products-section > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 0 !important;
+  border-bottom: 2px solid #f68b1e !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  padding: 14px 16px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.035) !important;
+}
+.kk-marketplace-main #all-products-section > div:first-child h2 {
+  color: #303030 !important;
+  font-size: clamp(18px, 2vw, 24px) !important;
+  letter-spacing: -.025em;
+}
+.kk-marketplace-main #all-products-section > div:first-child p {
+  margin-left: 0 !important;
+}
+.kk-marketplace-main #all-products-section > div:last-child {
+  align-items: stretch;
+}
+@media (max-width: 767px) {
+  .kk-marketplace-main #discount-ads-section {
+    margin-block: 12px !important;
+    padding-inline: 10px !important;
+  }
+  .kk-marketplace-main #discount-ads-section > div:first-child {
+    border-radius: 10px !important;
+  }
+  .kk-marketplace-main #discount-ads-section > div:first-child img {
+    max-height: 210px;
+    object-fit: cover;
+  }
+  .kk-marketplace-main .special-offers-vfx {
+    margin-block: 14px !important;
+    padding-inline: 10px !important;
+  }
+  .kk-marketplace-main .special-offers-vfx .offer-panel {
+    border-radius: 14px !important;
+    padding: 13px !important;
+  }
+  .kk-marketplace-main #flash-sales-section {
+    margin-block: 14px !important;
+    padding-inline: 10px !important;
+  }
+  .kk-marketplace-main #all-products-section {
+    margin-block: 16px !important;
+    padding-inline: 10px !important;
+  }
+  .kk-marketplace-main #all-products-section > div:first-child {
+    align-items: flex-start;
+    padding: 12px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kk-marketplace-main .special-offers-vfx * {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
