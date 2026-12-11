@@ -250,3 +250,93 @@ th { font-weight: 800; }
   background: transparent !important;
   background-image: none !important;
 }
+
+
+/* Kasuwar Kanawa marketplace refresh — Jumia-inspired, original brand styling. */
+.kk-storefront {
+  --kk-market-green: #087a3e;
+  --kk-market-green-dark: #075b31;
+  --kk-market-orange: #f68b1e;
+  --kk-market-ink: #282828;
+  --kk-market-muted: #757575;
+  --kk-market-canvas: #f5f6f8;
+  --kk-market-card: #ffffff;
+  color: var(--kk-market-ink);
+  background: var(--kk-market-canvas);
+}
+.kk-storefront body { background: var(--kk-market-canvas); }
+.kk-marketplace-main {
+  background: var(--kk-market-canvas) !important;
+  color: var(--kk-market-ink) !important;
+  background-image: none !important;
+}
+.kk-marketplace-main > section,
+.kk-marketplace-main > div { color: var(--kk-market-ink); }
+.kk-marketplace-main .kk-product-card {
+  background: var(--kk-market-card) !important;
+  color: var(--kk-market-ink) !important;
+  border: 1px solid #e6e8eb !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 9px rgba(0,0,0,.055) !important;
+}
+.kk-marketplace-main .kk-product-card:hover {
+  border-color: #cbd8ce !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.10) !important;
+}
+.kk-marketplace-main .kk-product-card h3 { color: #282828 !important; }
+.kk-marketplace-main .kk-product-card .text-\[\#FDE68A\] { color: #282828 !important; }
+.kk-marketplace-main .kk-product-card .text-\[\#F4F7F5\],
+.kk-marketplace-main .kk-product-card .text-\[\#DCEBE2\] { color: #555 !important; }
+.kk-marketplace-main .kk-product-card .text-\[\#B8D1C2\] { color: #777 !important; }
+.kk-marketplace-main .kk-product-card .text-emerald-700 { color: #087a3e !important; }
+.kk-marketplace-main .kk-product-card .kk-action {
+  background: #087a3e !important;
+  color: #fff !important;
+  border: 1px solid #087a3e !important;
+}
+.kk-marketplace-main .kk-product-card .kk-action-secondary {
+  background: #fff !important;
+  color: #087a3e !important;
+  border: 1px solid #087a3e !important;
+}
+.kk-storefront header#top {
+  background: #fff !important;
+  color: #282828 !important;
+  border-bottom: 1px solid #e7e7e7 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06) !important;
+}
+.kk-storefront header#top > div:first-child { background: #fff !important; }
+.kk-storefront header#top > div:first-child img {
+  max-height: clamp(74px, 16vw, 172px);
+  object-fit: contain;
+}
+.kk-storefront header#top nav a,
+.kk-storefront header#top nav button { color: #333 !important; }
+.kk-storefront header#top form input {
+  border: 1px solid #bfc6c2 !important;
+  background: #fff !important;
+  border-radius: 6px !important;
+}
+.kk-storefront header#top form button {
+  background: var(--kk-market-orange) !important;
+  color: #fff !important;
+  border-radius: 5px !important;
+}
+.kk-storefront header#top button[class*="bg-[#13622B]"] {
+  background: var(--kk-market-green) !important;
+}
+.kk-storefront main section > div[class*="bg-white"] {
+  border-color: #e7e7e7 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04) !important;
+}
+.kk-storefront :focus-visible {
+  outline-color: var(--kk-market-orange) !important;
+}
+@media (max-width: 767px) {
+  .kk-storefront header#top > div:first-child img {
+    max-height: 100px;
+    width: 100%;
+    object-fit: contain;
+  }
+  .kk-marketplace-main .kk-product-card { border-radius: 9px !important; }
+}
