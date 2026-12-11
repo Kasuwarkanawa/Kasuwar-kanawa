@@ -141,7 +141,7 @@ export const LogisticsDashboard: React.FC<Props> = ({ user, onClose, onLogout, o
   );
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center bg-[#031b14]/85 p-0 backdrop-blur-md sm:p-4">
+    <div className="kk-logistics-dashboard fixed inset-0 z-[100] flex items-start justify-center bg-[#031b14]/85 p-0 backdrop-blur-md sm:p-4">
       <div className="h-[100dvh] w-full max-w-[1440px] overflow-y-auto bg-[#0A4A26] text-white shadow-2xl sm:h-[94vh] sm:rounded-[28px]">
         {company.logo && <ImagePreview src={company.logo} alt={company.companyName} isOpen={companyImagePreviewOpen} onClose={() => setCompanyImagePreviewOpen(false)} />}
         <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-[#063b2a] via-[#07583b] to-[#0b6846] p-4 text-white shadow-lg sm:p-7">
