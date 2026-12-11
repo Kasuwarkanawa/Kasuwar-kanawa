@@ -633,17 +633,23 @@ export default function App() {
                 setAuthModalOpen(true);
               }}
             />
+            {/* Admin-published campaign artwork now sits directly below the hero, before product browsing. */}
+            <DiscountAdvertisements
+              promotions={activePromotions}
+              onStartShopping={() => document.getElementById('all-products-section')?.scrollIntoView({ behavior: 'smooth' })}
+              onSelectCategory={setSelectedCategory}
+            />
+
             <CategoriesSection selectedCategory={selectedCategory} onSelectCategory={(catId) => setSelectedCategory(catId)} products={liveProducts} />
             {!categoryFilteredProducts && (
               <>
-
-            <MarketplaceShowcase
-              products={liveProducts}
-              onAddToCart={handleAddToCart}
+            {/* Curated offer strip is shown before catalogue cards, not buried after the product grid. */}
+            <SpecialOffersBanner
+              products={specialOfferProducts}
               onViewDetails={(p) => setSelectedProductForDetail(p)}
             />
 
-            {/* Flash Sales banner and selected sale products appear before the main product catalogue. */}
+            {/* Time-limited flash sale campaign and countdown precede product discovery shelves. */}
             <FlashSalesSection
               products={flashSaleProducts}
               activeFlashSale={activeFlashSale}
@@ -657,6 +663,13 @@ export default function App() {
               products={newProducts}
               onAddToCart={handleAddToCart}
               onBuyNow={handleBuyNow}
+              onViewDetails={(p) => setSelectedProductForDetail(p)}
+            />
+
+            {/* Distinct merchandising shelves use live approved products only. */}
+            <MarketplaceShowcase
+              products={liveProducts}
+              onAddToCart={handleAddToCart}
               onViewDetails={(p) => setSelectedProductForDetail(p)}
             />
 
@@ -680,15 +693,6 @@ export default function App() {
               )}
             </section>
 
-            <SpecialOffersBanner
-              products={specialOfferProducts}
-              onViewDetails={(p) => setSelectedProductForDetail(p)}
-            />
-            <DiscountAdvertisements
-              promotions={activePromotions}
-              onStartShopping={() => document.getElementById('all-products-section')?.scrollIntoView({ behavior: 'smooth' })}
-              onSelectCategory={setSelectedCategory}
-            />
             <TrustBadges />
               </>
             )}
