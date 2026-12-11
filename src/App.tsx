@@ -623,7 +623,15 @@ export default function App() {
       <main className="kk-marketplace-main min-h-screen flex-1 pb-0">
         {!searchResults && (
           <>
-            <MainPromotionalBanner products={liveProducts} activeFlashSale={activeFlashSale} />
+            <MainPromotionalBanner
+              products={liveProducts}
+              activeFlashSale={activeFlashSale}
+              onSelectCategory={(catId) => setSelectedCategory(catId)}
+              onOpenSellerRegistration={() => {
+                setAuthInitialMode('register');
+                setAuthModalOpen(true);
+              }}
+            />
             <CategoriesSection selectedCategory={selectedCategory} onSelectCategory={(catId) => setSelectedCategory(catId)} products={liveProducts} />
             {!categoryFilteredProducts && (
               <>
