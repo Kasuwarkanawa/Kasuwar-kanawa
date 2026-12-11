@@ -1115,6 +1115,7 @@ th { font-weight: 800; }
 /* Mobile hero: retain the product visual instead of reducing the campaign to text only. */
 @media (max-width: 1023px) {
   .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child > div:nth-child(3) {
+    display: grid !important;
     grid-template-columns: minmax(0, 1.12fr) minmax(104px, .88fr) !important;
     align-items: center !important;
     gap: 8px !important;
