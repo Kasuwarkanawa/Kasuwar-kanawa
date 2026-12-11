@@ -51,7 +51,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-[1440px] grid-cols-[auto_1fr_auto] items-center gap-2 px-3 py-3 sm:gap-4 sm:px-5 lg:grid-cols-[minmax(190px,250px)_minmax(280px,1fr)_auto] lg:gap-6 lg:px-7">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 py-2.5 sm:gap-4 sm:px-5 lg:grid-cols-[minmax(190px,250px)_minmax(280px,1fr)_auto] lg:py-3 lg:gap-6 lg:px-7">
         <div className="flex min-w-0 items-center gap-2">
           <button type="button" onClick={onToggleMobileMenu} aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileMenuOpen} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 md:hidden">
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -65,14 +65,14 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
         </div>
 
-        <form onSubmit={onSearchSubmit} role="search" className="col-span-3 row-start-2 w-full lg:col-span-1 lg:col-start-2 lg:row-start-1">
-          <div className="relative mx-auto max-w-3xl">
+        <form onSubmit={onSearchSubmit} role="search" className="col-span-2 row-start-2 w-full lg:col-span-1 lg:col-start-2 lg:row-start-1">
+          <div className="relative mx-auto max-w-4xl">
             <input type="search" value={searchQuery} onChange={(e) => onSearchChange(e.target.value)} placeholder="Search products, brands and categories..." aria-label="Search products" className="h-11 w-full rounded-lg border border-slate-300 bg-slate-50 pl-4 pr-14 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#087a3e] focus:bg-white focus:ring-4 focus:ring-emerald-100 sm:h-12" />
             <button type="submit" aria-label="Search" className="absolute right-1 top-1 flex h-9 w-11 items-center justify-center rounded-md bg-[#f68b1e] text-white transition hover:bg-[#dc7410] sm:h-10"><Search className="h-5 w-5" /></button>
           </div>
         </form>
 
-        <div className="col-start-3 row-start-1 flex items-center justify-end gap-1.5 lg:col-start-3">
+        <div className="col-start-2 row-start-1 flex items-center justify-end gap-1.5 lg:col-start-3">
           <div className="relative hidden sm:block">
             {currentUser ? (
               <>
@@ -97,8 +97,8 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             )}
           </div>
-          <button type="button" onClick={onOpenCart} className="relative flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 text-[#06381C] transition hover:border-emerald-300 hover:bg-emerald-50 sm:px-3">
-            <ShoppingCart className="h-5 w-5" /><span className="hidden text-xs font-bold sm:inline">Cart</span>
+          <button type="button" onClick={onOpenCart} aria-label={`Open cart, ${cartCount} items`} className="relative flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 text-[#06381C] transition hover:border-emerald-300 hover:bg-emerald-50 sm:px-3">
+            <ShoppingCart className="h-5 w-5" /><span className="hidden text-xs font-bold sm:inline">Cart</span><span className="hidden text-[11px] font-semibold text-slate-500 lg:inline">₦{cartTotal.toLocaleString("en-NG")}</span>
             {cartCount > 0 && <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#f68b1e] px-1 text-[10px] font-black text-white">{cartCount}</span>}
           </button>
         </div>
