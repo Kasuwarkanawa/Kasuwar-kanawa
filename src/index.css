@@ -831,3 +831,64 @@ th { font-weight: 800; }
 .kk-storefront .kk-dashboard-header button:hover {
   background: rgba(255,255,255,.13) !important;
 }
+
+
+/* Jumia-inspired storefront treatment: neutral canvas, white product cards and compact mobile hero. */
+.kk-marketplace-main {
+  background: #f2f2f2 !important;
+  color: #303030 !important;
+}
+.kk-marketplace-main .kk-jumia-hero { padding-top: 12px; }
+.kk-marketplace-main .kk-product-card {
+  background: #fff !important;
+  color: #303030 !important;
+  border: 1px solid #e8e8e8 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06) !important;
+}
+.kk-marketplace-main .kk-product-card h3 { color: #424242 !important; }
+.kk-marketplace-main .kk-product-card > div:last-of-type { color: #424242 !important; }
+.kk-marketplace-main .kk-product-card > div:last-of-type > div:nth-of-type(2) span:first-child { color: #303030 !important; }
+.kk-marketplace-main .kk-product-card .text-\\[\\#F4F7F5\\] { color: #424242 !important; }
+.kk-marketplace-main .kk-product-card .text-\\[\\#FDE68A\\] { color: #303030 !important; }
+.kk-marketplace-main .kk-market-shelf { border-radius: 18px; }
+.kk-marketplace-main .kk-shelf-track { scrollbar-width: none; -ms-overflow-style: none; }
+.kk-marketplace-main .kk-shelf-track::-webkit-scrollbar { display: none; }
+.kk-marketplace-main .kk-shelf-card img { display: block; }
+.kk-site-header { background: #fff !important; color: #303030 !important; }
+@media (max-width: 767px) {
+  .kk-marketplace-main .kk-jumia-hero { padding: 8px 10px 0; }
+  .kk-marketplace-main .kk-jumia-hero > div { display: block; }
+  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) { width: 100%; }
+  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child {
+    min-height: 190px !important;
+    border-radius: 12px !important;
+  }
+  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child > div:nth-child(3) {
+    min-height: 190px !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 18px 22px !important;
+  }
+  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child h1 {
+    font-size: clamp(1.35rem, 6vw, 2rem) !important;
+    line-height: 1.05 !important;
+  }
+  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child p { margin-top: 7px !important; }
+  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:first-child .mt-6 { margin-top: 12px !important; }
+  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:last-child { display: none !important; }
+  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:nth-child(2) {
+    margin-top: 8px !important;
+    gap: 6px !important;
+    padding-bottom: 2px !important;
+  }
+  .kk-marketplace-main .kk-jumia-hero > div > div:nth-child(2) > div:nth-child(2) button {
+    padding: 7px 10px !important;
+    font-size: 10px !important;
+  }
+  .kk-marketplace-main .kk-market-shelf { margin: 12px 10px !important; width: calc(100% - 20px) !important; padding: 13px 11px !important; }
+  .kk-marketplace-main .kk-market-shelf h2 { font-size: 17px !important; }
+  .kk-marketplace-main .kk-shelf-card { width: min(44vw, 180px) !important; }
+  .kk-marketplace-main .kk-product-card { border-radius: 10px !important; }
+  .kk-marketplace-main #categories-section > div:first-child { margin-top: 14px !important; }
+}
