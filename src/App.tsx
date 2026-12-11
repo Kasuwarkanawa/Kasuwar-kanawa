@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { TopContactBar } from './components/TopContactBar';
 import { CategoriesSection } from './components/CategoriesSection';
+import { MainPromotionalBanner } from './components/MainPromotionalBanner';
 import { Header } from './components/Header';
 import { NavigationBar } from './components/NavigationBar';
 import { TrustBadges } from './components/TrustBadges';
@@ -622,6 +623,7 @@ export default function App() {
       <main className="kk-marketplace-main min-h-screen flex-1 pb-0">
         {!searchResults && (
           <>
+            <MainPromotionalBanner products={liveProducts} activeFlashSale={activeFlashSale} />
             <CategoriesSection selectedCategory={selectedCategory} onSelectCategory={(catId) => setSelectedCategory(catId)} products={liveProducts} />
             {!categoryFilteredProducts && (
               <>
