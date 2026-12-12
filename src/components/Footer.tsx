@@ -40,13 +40,12 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
           <div className="inline-block bg-[#b48b36] text-white text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-3">
             AREWA SAI DAN AREWA
           </div>
-          <p className="text-slate-400 text-xs leading-relaxed">
-            Leading northern digital marketplace connecting Kano merchants with customers nationwide.
-            Authentic traditional fabrics, latest smartphones, home essentials, and Arabian perfumes.
+          <p className="text-slate-300 text-xs leading-6">
+            Shop products across fashion, phones, electronics, home essentials and more. Discover local sellers and marketplace offers in one place.
           </p>
-          <div className="mt-4 flex items-center gap-2 text-xs text-emerald-400 font-bold">
+          <div className="mt-4 flex items-center gap-2 text-xs text-emerald-300 font-bold">
             <ShieldCheck className="w-4 h-4" />
-            <span>100% Verified Northern Merchants</span>
+            <span>Marketplace seller network</span>
           </div>
         </div>
 
@@ -108,7 +107,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
             <li className="flex items-start gap-2">
               <Phone className="w-4 h-4 text-[#e6bf63] shrink-0 mt-0.5" />
               <div>
-                <span className="block font-bold text-white">Direct Hotlines:</span>
+                <span className="block font-bold text-white">Customer care:</span>
                 <a href="tel:09060938835" className="hover:underline text-slate-200">
                   09060938835
                 </a>
@@ -121,7 +120,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
             <li className="flex items-start gap-2">
               <Mail className="w-4 h-4 text-[#e6bf63] shrink-0 mt-0.5" />
               <div>
-                <span className="block font-bold text-white">Email Desk:</span>
+                <span className="block font-bold text-white">Email support:</span>
                 <a href="mailto:wizardmaster979@gmail.com" className="hover:underline text-slate-200">
                   wizardmaster979@gmail.com
                 </a>
@@ -130,20 +129,20 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
             <li className="flex items-start gap-2">
               <MapPin className="w-4 h-4 text-[#e6bf63] shrink-0 mt-0.5" />
               <div>
-                <span className="block font-bold text-white">Main Fulfillment Center:</span>
-                <span>Kano Municipal & Fagge Commercial Center, Kano State</span>
+                <span className="block font-bold text-white">Marketplace location:</span>
+                <span>Kano State, Nigeria</span>
               </div>
             </li>
           </ul>
         </div>
 
-        {/* Fast Delivery Kano LGAs */}
+        {/* Kano delivery areas */}
         <div>
           <h3 className="font-extrabold text-sm uppercase tracking-wider text-[#f0d58a] mb-4">
             Kano Fast Delivery Zones
           </h3>
           <p className="text-xs text-slate-400 mb-3">
-            Same-day and next-day express motorcycle delivery dispatched to:
+            Delivery availability and timing depend on the seller and destination. Serving customers around:
           </p>
           <div className="flex flex-wrap gap-1.5 text-[11px]">
             {[
@@ -160,7 +159,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
             ].map((lga, i) => (
               <span
                 key={i}
-                className="bg-emerald-950/60 px-2 py-0.5 rounded text-slate-300 border border-emerald-800"
+                className="bg-white/5 px-2.5 py-1 rounded-md text-slate-200 border border-white/10"
               >
                 {lga}
               </span>
