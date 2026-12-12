@@ -41,12 +41,12 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
             AREWA SAI DAN AREWA
           </div>
           <p className="text-slate-400 text-xs leading-relaxed">
-            Leading northern digital marketplace connecting Kano merchants with customers nationwide.
-            Authentic traditional fabrics, latest smartphones, home essentials, and Arabian perfumes.
+            A marketplace connecting sellers and customers in Kano and across Nigeria.
+            Browse fashion, smartphones, home essentials and more.
           </p>
           <div className="mt-4 flex items-center gap-2 text-xs text-emerald-400 font-bold">
             <ShieldCheck className="w-4 h-4" />
-            <span>100% Verified Northern Merchants</span>
+            <span>Marketplace seller listings</span>
           </div>
         </div>
 
@@ -130,8 +130,8 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
             <li className="flex items-start gap-2">
               <MapPin className="w-4 h-4 text-[#e6bf63] shrink-0 mt-0.5" />
               <div>
-                <span className="block font-bold text-white">Main Fulfillment Center:</span>
-                <span>Kano Municipal & Fagge Commercial Center, Kano State</span>
+                <span className="block font-bold text-white">Marketplace coverage:</span>
+                <span>Connecting customers with sellers in Kano and across Nigeria.</span>
               </div>
             </li>
           </ul>
@@ -140,10 +140,10 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
         {/* Fast Delivery Kano LGAs */}
         <div>
           <h3 className="font-extrabold text-sm uppercase tracking-wider text-[#f0d58a] mb-4">
-            Kano Fast Delivery Zones
+            Kano Delivery Areas
           </h3>
           <p className="text-xs text-slate-400 mb-3">
-            Same-day and next-day express motorcycle delivery dispatched to:
+            Delivery availability and timing depend on the seller, item and destination. Service areas may include:
           </p>
           <div className="flex flex-wrap gap-1.5 text-[11px]">
             {[
