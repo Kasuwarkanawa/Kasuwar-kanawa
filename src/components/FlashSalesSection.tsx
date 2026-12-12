@@ -50,41 +50,41 @@ export const FlashSalesSection: React.FC<FlashSalesSectionProps> = ({ activeFlas
         </div>
       )}
       {/* Flash Sales Banner Header */}
-      <div className="bg-gradient-to-r from-[#073d2c] via-[#0b6846] to-[#124b36] rounded-[26px] p-4 sm:p-6 text-white shadow-[0_18px_45px_rgba(5,65,42,.18)] flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="relative flex flex-col items-stretch justify-between gap-5 overflow-hidden rounded-2xl border border-[#0b6846]/20 bg-gradient-to-br from-[#06381C] via-[#0b6846] to-[#124b36] p-4 text-white shadow-[0_14px_36px_rgba(5,65,42,.16)] sm:rounded-[26px] sm:p-6 md:flex-row md:items-center"><div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-14 h-44 w-44 rounded-full border-[24px] border-white/5" />
         {/* Left Badge */}
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
+        <div className="relative z-10 flex min-w-0 items-center gap-3 sm:gap-4">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f68b1e] shadow-lg shadow-black/10 sm:h-14 sm:w-14">
             <Zap className="w-7 h-7 text-yellow-300 fill-yellow-300 animate-pulse" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-lg font-black uppercase leading-tight tracking-tight sm:text-2xl">
                 {activeFlashSale.title || 'FLASH SALES'}
               </h2>
               {activeFlashSale.discountPercentage > 0 && (
-                <span className="bg-yellow-400 text-slate-900 text-xs font-black px-2 py-0.5 rounded-full">
+                <span className="rounded-full bg-[#f68b1e] px-2.5 py-1 text-[10px] font-black text-white shadow-sm sm:text-xs">
                   Up to {activeFlashSale.discountPercentage}% OFF
                 </span>
               )}
             </div>
-            <p className="text-xs sm:text-sm font-semibold text-yellow-200">
+            <p className="mt-1 text-xs font-medium leading-relaxed text-emerald-50/90 sm:text-sm">
               {activeFlashSale.description || 'Limited Time Only! Grab Unbeatable Deals'}
             </p>
           </div>
         </div>
 
         {/* Live Countdown Timer Block */}
-        <div className="flex items-center gap-2 sm:gap-3 bg-[#0B172E]/90 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/20 shadow-inner">
-          <div className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-pink-300">
-            <Timer className="w-4 h-4 text-yellow-400" />
+        <div className="relative z-10 flex w-full items-center justify-between gap-3 rounded-xl border border-white/15 bg-black/15 px-3 py-3 shadow-inner sm:justify-start sm:gap-4 sm:px-4 md:w-auto">
+          <div className="flex shrink-0 items-center gap-1.5 text-xs font-bold text-white/90 sm:text-sm">
+            <Timer className="h-4 w-4 text-[#f68b1e]" />
             <span>Ends in:</span>
           </div>
 
-          <div className="flex items-center gap-1 text-white font-mono font-black text-base sm:text-xl">
-            <div className="bg-[#d6b45f] px-2 py-0.5 rounded-md min-w-[32px] text-center shadow-xs">
+          <div role="timer" aria-label="Flash sale countdown" className="flex items-center gap-1 font-mono text-base font-black tabular-nums text-white sm:text-xl">
+            <div className="min-w-[34px] rounded-md bg-white px-2 py-1 text-center text-[#06381C] shadow-sm sm:min-w-[40px]">
               {pad(hours)}
             </div>
-            <span className="text-yellow-400">:</span>
+            <span className="text-[#f68b1e]">:</span>
             <div className="bg-[#d6b45f] px-2 py-0.5 rounded-md min-w-[32px] text-center shadow-xs">
               {pad(minutes)}
             </div>
