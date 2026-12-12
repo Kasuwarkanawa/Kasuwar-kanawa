@@ -81,24 +81,20 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             </button>
           </div>
 
-          {/* Kano Free Delivery Threshold Banner */}
-          <div className="p-3.5 bg-[#0b6846] border-b border-emerald-700 text-xs">
+          {/* Cart delivery threshold information */}
+          <div className="border-b border-emerald-700 bg-[#0b6846] p-3.5 text-xs">
             {remainingForFree > 0 ? (
-              <p className="text-green-50 font-medium">
-                Add <span className="font-bold text-[#E6007E]">{formatPrice(remainingForFree)}</span> more to qualify for{' '}
-                <strong className="text-green-200">FREE Kano Delivery!</strong>
+              <p className="font-medium leading-relaxed text-green-50">
+                Add <span className="font-bold text-[#f6b84b]">{formatPrice(remainingForFree)}</span> to reach the cart's current delivery-charge threshold. Delivery fees and eligibility depend on the seller and destination and are confirmed at checkout.
               </p>
             ) : (
-              <p className="text-green-200 font-bold flex items-center gap-1.5">
-                <Truck className="w-4 h-4 text-green-300 shrink-0" />
-                <span>🎉 FREE Delivery Unlocked across Kano State!</span>
+              <p className="flex items-start gap-2 font-semibold leading-relaxed text-green-100">
+                <Truck className="mt-0.5 h-4 w-4 shrink-0 text-[#f6b84b]" />
+                <span>Your cart has reached its current delivery-charge threshold. The seller will confirm delivery availability and any applicable charges at checkout.</span>
               </p>
             )}
-            <div className="w-full bg-[#063b2a] h-2 rounded-full mt-2 overflow-hidden">
-              <div
-                className="bg-[#E6007E] h-full transition-all duration-300 rounded-full"
-                style={{ width: `${progressToFreeDelivery}%` }}
-              />
+            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#063b2a]" role="progressbar" aria-label="Cart delivery threshold progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progressToFreeDelivery}>
+              <div className="h-full rounded-full bg-[#f6b84b] transition-all duration-300" style={{ width: `${progressToFreeDelivery}%` }} />
             </div>
           </div>
 
@@ -259,10 +255,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <div className="flex justify-between text-green-100">
                   <span className="flex items-center gap-1">
                     <Truck className="w-3.5 h-3.5 text-slate-400" />
-                    <span>Shipping Charge (Kano Delivery):</span>
+                    <span>Estimated delivery charge:</span>
                   </span>
                   <span className={`font-bold tabular-nums ${shippingCharge === 0 ? 'text-green-300' : 'text-white'}`}>
-                    {shippingCharge === 0 ? 'FREE' : formatPrice(shippingCharge)}
+                    {shippingCharge === 0 ? '₦0 estimated' : formatPrice(shippingCharge)}
                   </span>
                 </div>
 
@@ -290,8 +286,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              <div className="text-[10px] text-green-100/70 text-center flex items-center justify-center gap-1">
-                <span>🔒 Secure checkout • OPay Bank Transfer & Cash on Delivery supported</span>
+              <div className="text-center text-[10px] text-green-100/70">
+                Secure checkout. Final delivery availability and charges are confirmed at checkout.
               </div>
             </div>
           )}
