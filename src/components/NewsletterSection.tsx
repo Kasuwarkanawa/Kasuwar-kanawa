@@ -44,22 +44,22 @@ export const NewsletterSection: React.FC = () => {
             </div>
 
             <h3 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight leading-tight text-white">
-              Never Miss Kano Market Deals & Special Offers
+              Get Kasuwar Kanawa Market Updates
             </h3>
             
             <p className="text-xs sm:text-sm text-slate-300 mt-2 font-medium">
-              Ku Sami Sabbin Rangwame & Sanarwar Kasuwar Kanawa Kai Tsaye. Get weekly price drops from Kasuwar Kwari, Singa, Kurmi, and Farm Center delivered to your inbox.
+              Ku samu labaran kasuwa da sanarwar rangwame daga Kasuwar Kanawa. Receive marketplace updates and selected offers by email.
             </p>
 
             {/* Badges */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 mt-4 text-[11px] text-slate-300 font-semibold">
               <span className="flex items-center gap-1.5">
-                <Bell className="w-3.5 h-3.5 text-pink-400" />
-                <span>Instant Flash Sale Alerts</span>
+                <Bell className="w-3.5 h-3.5 text-[#f0d58a]" />
+                <span>Marketplace updates</span>
               </span>
               <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Zero Spam Guarantee</span>
+                <ShieldCheck className="w-3.5 h-3.5 text-[#f0d58a]" />
+                <span>Email subscription</span>
               </span>
             </div>
           </div>
@@ -75,14 +75,14 @@ export const NewsletterSection: React.FC = () => {
                   placeholder="Enter your email address..."
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 text-xs sm:text-sm bg-white/10 hover:bg-white/15 focus:bg-white text-white focus:text-[#0B172E] placeholder:text-slate-400 rounded-xl border border-white/20 focus:border-[#d6b45f] focus:outline-hidden transition-all shadow-inner"
+                  className="w-full min-w-0 pl-10 pr-4 py-3.5 text-xs sm:text-sm bg-white/10 hover:bg-white/15 focus:bg-white text-white focus:text-[#063b2a] placeholder:text-slate-300 rounded-xl border border-white/20 focus:border-[#d6b45f] focus:outline-hidden transition-all shadow-inner"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="py-3 px-6 bg-[#d6b45f] hover:bg-[#f0d58a] active:bg-[#c39c47] text-white font-black text-xs sm:text-sm rounded-xl shadow-lg hover:shadow-pink-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 disabled:opacity-60"
+                className="min-h-[48px] py-3 px-6 bg-[#f0d58a] hover:bg-white active:bg-[#d6b45f] text-[#063b2a] font-black text-xs sm:text-sm rounded-xl shadow-lg hover:shadow-pink-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 disabled:opacity-60"
               >
                 <span>Subscribe</span>
                 <Send className="w-3.5 h-3.5" />
