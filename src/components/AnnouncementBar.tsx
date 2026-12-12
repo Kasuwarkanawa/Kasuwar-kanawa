@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Megaphone, ChevronRight, Bell } from 'lucide-react';
 
 const ANNOUNCEMENTS = [
-  'Free delivery across Kano (Fagge, Kano Municipal, Nassarawa, Gwale, Dala, Tarauni) on orders over ₦25,000!',
-  'Direct phone order line: 09060938835 | 07066300079 – Pay on Delivery available in Kano state.',
-  'Ramadan & Sallah Early Bird Specials: Up to 50% discount on Kano Shadda, Kaftans & Arabian Oud.',
-  'Daily Flash Sales updated live: Grab authentic electronics and smartphones before stock runs out!',
+  'Discover products from sellers across Kano and beyond on Kasuwar Kanawa E-STORE.',
+  'Need help with an order? Contact our customer support team for assistance.',
+  'Check product pages for current prices, availability, and delivery options.',
+  'Visit Flash Sales and Special Offers to explore currently published deals.',
 ];
 
 export const AnnouncementBar: React.FC = () => {
@@ -19,11 +19,11 @@ export const AnnouncementBar: React.FC = () => {
   }, []);
 
   return (
-    <div className="bg-gradient-to-r from-[#0B172E] via-[#1E293B] to-[#0B172E] text-white border-b border-pink-500/20 py-2 px-3 sm:px-6">
+    <div className="border-b border-[#f68b1e]/30 bg-gradient-to-r from-[#06381C] via-[#0b6846] to-[#06381C] px-3 py-2 text-white sm:px-6">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 text-xs sm:text-sm">
         {/* Left Badge */}
         <div className="flex items-center gap-2 shrink-0">
-          <div className="bg-[#E6007E] text-white text-[10px] sm:text-xs font-black px-2.5 py-0.5 rounded-full flex items-center gap-1 uppercase tracking-wider animate-pulse">
+          <div className="flex items-center gap-1 rounded-full bg-[#f68b1e] px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-white sm:text-xs">
             <Megaphone className="w-3.5 h-3.5" />
             <span>Announcement</span>
           </div>
@@ -33,9 +33,9 @@ export const AnnouncementBar: React.FC = () => {
         <div className="flex-1 overflow-hidden">
           <div
             key={currentIndex}
-            className="animate-in fade-in slide-in-from-bottom-1 duration-300 flex items-center gap-2 text-slate-200 font-medium truncate"
+            aria-live="polite" aria-atomic="true" className="flex items-center gap-2 truncate font-medium text-emerald-50"
           >
-            <Bell className="w-3.5 h-3.5 text-yellow-400 shrink-0 hidden sm:block" />
+            <Bell className="hidden h-3.5 w-3.5 shrink-0 text-[#f68b1e] sm:block" />
             <span className="truncate">{ANNOUNCEMENTS[currentIndex]}</span>
           </div>
         </div>
@@ -43,7 +43,7 @@ export const AnnouncementBar: React.FC = () => {
         {/* Right Call-to-Action Link */}
         <a
           href="#flash-sales-section"
-          className="shrink-0 hidden md:flex items-center gap-1 text-[11px] font-bold text-pink-300 hover:text-white transition-colors"
+          className="hidden shrink-0 items-center gap-1 text-[11px] font-bold text-orange-200 transition-colors hover:text-white md:flex"
         >
           <span>View Daily Deals</span>
           <ChevronRight className="w-3.5 h-3.5" />
