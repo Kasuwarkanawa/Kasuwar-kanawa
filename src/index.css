@@ -73,21 +73,11 @@ th { font-weight: 800; }
     min-width: 0;
     max-width: 100%;
   }
-  main { padding-bottom: max(5.5rem, env(safe-area-inset-bottom)); }
   main section { scroll-margin-top: 1rem; }
   main .grid.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   main h1, main h2, main h3, main h4, main p,
   main a[href^="mailto:"] { min-width: 0; overflow-wrap: anywhere; }
   main section [class*="aspect-"] { width: 100%; max-width: 100%; }
-  nav[aria-label="Mobile quick navigation"] {
-    background: rgba(5,50,35,.97) !important;
-    border-top: 1px solid var(--kk-border) !important;
-    color: #F4FFF6 !important;
-    box-shadow: 0 -8px 28px rgba(0,0,0,.18);
-    backdrop-filter: blur(16px);
-  }
-  nav[aria-label="Mobile quick navigation"] button,
-  nav[aria-label="Mobile quick navigation"] a { color: #E4F5E8; }
   [class*="max-h-[92vh]"] {
     width: calc(100vw - 1rem);
     max-width: 56rem;
