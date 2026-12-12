@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Home,
   LayoutGrid,
@@ -38,6 +38,12 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
   cartCount,
 }) => {
   const [categoriesDropdownOpen, setCategoriesDropdownOpen] = useState(false);
+  useEffect(() => {
+    if (!categoriesDropdownOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setCategoriesDropdownOpen(false); };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [categoriesDropdownOpen]);
   const savedCategories = db.getCategories();
   const categories = savedCategories.length > 0 ? savedCategories : CATEGORIES;
 
@@ -86,6 +92,9 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
             >
               <button
                 onClick={() => setCategoriesDropdownOpen(!categoriesDropdownOpen)}
+                aria-haspopup="true"
+                aria-expanded={categoriesDropdownOpen}
+                aria-controls="desktop-category-menu"
                 className={`flex items-center gap-1.5 px-4 py-3 rounded-t-md transition-colors cursor-pointer ${
                   selectedCategory && selectedCategory !== 'all'
                     ? 'bg-emerald-50 text-[#087A35]'
@@ -99,7 +108,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
 
               {/* Mega / Dropdown Menu */}
               {categoriesDropdownOpen && (
-                <div className="absolute top-full left-0 w-72 bg-white text-slate-900 rounded-b-xl shadow-2xl border border-slate-200 py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div id="desktop-category-menu" className="absolute top-full left-0 z-50 max-h-[min(70vh,32rem)] w-72 overflow-y-auto overscroll-contain rounded-b-xl border border-slate-200 bg-white py-2 text-slate-900 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-150">
                   <div className="px-4 py-2 border-b border-slate-100 flex items-center justify-between text-xs font-bold text-slate-400 uppercase tracking-wider">
                     <span>Browse Department</span>
                     <button
