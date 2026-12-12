@@ -85,11 +85,11 @@ export const FlashSalesSection: React.FC<FlashSalesSectionProps> = ({ activeFlas
               {pad(hours)}
             </div>
             <span className="text-[#f68b1e]">:</span>
-            <div className="bg-[#d6b45f] px-2 py-0.5 rounded-md min-w-[32px] text-center shadow-xs">
+            <div className="min-w-[34px] rounded-md bg-white px-2 py-1 text-center text-[#06381C] shadow-sm sm:min-w-[40px]">
               {pad(minutes)}
             </div>
             <span className="text-yellow-400">:</span>
-            <div className="bg-[#d6b45f] px-2 py-0.5 rounded-md min-w-[32px] text-center shadow-xs">
+            <div className="min-w-[34px] rounded-md bg-white px-2 py-1 text-center text-[#06381C] shadow-sm sm:min-w-[40px]">
               {pad(seconds)}
             </div>
           </div>
