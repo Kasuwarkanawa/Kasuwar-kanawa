@@ -1152,3 +1152,96 @@ th { font-weight: 800; }
 @media (prefers-reduced-motion: reduce) {
   .kk-marketplace-main .kk-jumia-hero * { transition-duration: .01ms !important; }
 }
+
+
+/* Phase 1: consistent Jumia-style storefront browsing while retaining Kasuwar Kanawa identity. */
+.kk-storefront {
+  background: #f5f6f8 !important;
+}
+.kk-storefront .kk-marketplace-main {
+  background: #f5f6f8 !important;
+  color: #282828 !important;
+}
+.kk-storefront .kk-jumia-hero {
+  padding-top: 14px;
+}
+.kk-storefront .kk-jumia-hero > div {
+  gap: 14px;
+}
+.kk-storefront .kk-jumia-hero aside {
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.055) !important;
+}
+.kk-storefront .kk-jumia-hero aside button {
+  min-height: 39px;
+}
+.kk-storefront .kk-jumia-hero > div > div:nth-child(2) > div:first-child {
+  border-radius: 10px !important;
+}
+.kk-storefront .kk-jumia-hero > div > div:last-child > a,
+.kk-storefront .kk-jumia-hero > div > div:last-child > button {
+  border-radius: 10px !important;
+}
+.kk-storefront .kk-category-rail {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5d1 transparent;
+}
+.kk-storefront .kk-category-card {
+  width: clamp(92px, 11vw, 142px);
+  min-width: clamp(92px, 11vw, 142px);
+  padding: 9px !important;
+  border-radius: 10px !important;
+}
+.kk-storefront .kk-category-card > span:first-child {
+  width: 100%;
+  max-width: none !important;
+  aspect-ratio: 1 / 1;
+}
+.kk-storefront .kk-category-card > span:last-child {
+  min-height: 46px;
+}
+.kk-storefront #all-products-section > div:first-child {
+  border-radius: 10px !important;
+  border-top: 3px solid #f68b1e !important;
+}
+.kk-storefront #all-products-section .kk-product-card {
+  min-width: 0;
+}
+.kk-storefront .kk-marketplace-main section:not(.kk-jumia-hero) {
+  scroll-margin-top: 150px;
+}
+@media (max-width: 767px) {
+  .kk-storefront .kk-jumia-hero {
+    padding-inline: 10px;
+    padding-top: 10px;
+  }
+  .kk-storefront .kk-jumia-hero > div {
+    gap: 10px;
+  }
+  .kk-storefront .kk-category-card {
+    width: 22vw;
+    min-width: 22vw;
+    max-width: 112px;
+    padding: 7px !important;
+  }
+  .kk-storefront .kk-category-card > span:last-child {
+    min-height: 42px;
+  }
+  .kk-storefront .kk-jumia-hero .kk-jumia-hero-content {
+    padding: 22px 18px 30px;
+  }
+  .kk-storefront .kk-jumia-hero .kk-jumia-hero-products {
+    min-height: 110px;
+  }
+  .kk-storefront #all-products-section {
+    padding-inline: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kk-storefront .kk-category-card,
+  .kk-storefront .kk-jumia-hero * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
