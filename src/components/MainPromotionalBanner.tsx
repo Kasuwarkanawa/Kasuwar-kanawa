@@ -73,7 +73,10 @@ export const MainPromotionalBanner: React.FC<Props> = ({
 
   const chooseCategory = (categoryId: string) => {
     onSelectCategory?.(categoryId);
-    document.getElementById('category-products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.setTimeout(() => {
+      const targetId = categoryId === 'all' ? 'all-products-section' : 'category-products-section';
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 0);
   };
 
   const moveSlide = (direction: number) => {
@@ -173,11 +176,6 @@ export const MainPromotionalBanner: React.FC<Props> = ({
             </div>
           </div>
 
-          <div className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:hidden">
-            {categories.map((category) => (
-              <button key={category.id} type="button" onClick={() => chooseCategory(category.id)} className="shrink-0 rounded-full border border-slate-200 bg-white px-3 py-2 text-[11px] font-bold text-slate-700 shadow-sm hover:border-emerald-300 hover:text-[#087a3e]">{category.name}</button>
-            ))}
-          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">

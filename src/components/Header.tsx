@@ -103,7 +103,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
         </div>
       </div>
 
-      <nav aria-label="Marketplace navigation" className="border-t border-slate-100 bg-[#f8faf8]">
+      <nav aria-label="Marketplace navigation" className="hidden">
         <div className="mx-auto flex max-w-[1440px] items-center gap-1 overflow-x-auto px-3 py-1.5 text-xs font-bold sm:gap-3 sm:px-6">
           <a href="#top" className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#06381C] px-3 py-2 text-white hover:bg-[#087a3e]"><Home className="h-4 w-4" />Home</a>
           <a href="#categories-section" className="inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-2 text-slate-700 hover:bg-emerald-50 hover:text-[#087a3e]"><Store className="h-4 w-4" />Categories</a>
