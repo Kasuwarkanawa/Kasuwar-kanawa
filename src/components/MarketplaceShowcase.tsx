@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Plus, Star, Sparkles, TrendingUp, Clock3 } from 'lucide-react';
+import { ArrowRight, Plus, Star, Sparkles, TrendingUp, Clock3, ShoppingBag } from 'lucide-react';
 import { Product } from '../types';
 import { formatPrice } from '../utils/format';
 

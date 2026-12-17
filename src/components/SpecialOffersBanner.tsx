@@ -7,6 +7,30 @@ interface SpecialOffersBannerProps {
   onViewDetails: (product: Product) => void;
 }
 
+interface OfferProductImageProps {
+  src: string;
+  name: string;
+}
+
+const OfferProductImage: React.FC<OfferProductImageProps> = ({ src, name }) => {
+  const [failed, setFailed] = React.useState(false);
+  return (
+    <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/20 bg-white">
+      {!failed ? (
+        <img src={src} alt={name} onError={() => setFailed(true)} className="h-full w-full object-contain" loading="lazy" />
+      ) : (
+        <span role="img" aria-label={`Image unavailable for ${name}`} className="flex h-full w-full flex-col items-center justify-center gap-1 bg-slate-50 px-1 text-center text-slate-400">
+          <Gift className="h-6 w-6" />
+          <span className="line-clamp-2 text-[8px] font-semibold">{name}</span>
+        </span>
+      )}
+      <span className="absolute left-1 top-1 inline-flex items-center gap-0.5 rounded-md bg-red-600 px-1.5 py-0.5 text-[9px] font-black text-white shadow">
+        <Flame className="h-3 w-3" /> DEAL
+      </span>
+    </span>
+  );
+};
+
 export const SpecialOffersBanner: React.FC<SpecialOffersBannerProps> = ({ products, onViewDetails }) => {
   if (!products.length) return null;
 
@@ -44,12 +68,7 @@ export const SpecialOffersBanner: React.FC<SpecialOffersBannerProps> = ({ produc
           {products.slice(0, 6).map((product) => (
             <button key={product.id} type="button" onClick={() => onViewDetails(product)}
               className="offer-deal group flex min-w-0 items-center gap-3 rounded-2xl border border-white/20 bg-black/20 p-3 text-left shadow-lg backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-amber-200 hover:bg-black/30 hover:shadow-2xl">
-              <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/20 bg-white">
-                <img src={product.image} alt={product.name} className="h-full w-full object-contain transition duration-500 group-hover:scale-110" loading="lazy" />
-                <span className="absolute left-1 top-1 inline-flex items-center gap-0.5 rounded-md bg-red-600 px-1.5 py-0.5 text-[9px] font-black text-white shadow">
-                  <Flame className="h-3 w-3" /> DEAL
-                </span>
-              </span>
+              <OfferProductImage src={product.image} name={product.name} />
               <span className="min-w-0 flex-1">
                 <span className="block line-clamp-2 text-sm font-black text-white">{product.name}</span>
                 <span className="mt-1 block text-xs font-bold text-amber-200">{product.discountPercentage > 0 ? `${product.discountPercentage}% OFF` : 'SPECIAL PRICE'}</span>
