@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, BadgeCheck } from 'lucide-react';
+import { Sparkles, Clock3 } from 'lucide-react';
 import { Product } from '../types';
 import { ProductCard } from './ProductCard';
 
@@ -19,29 +19,25 @@ export const NewProductsSection: React.FC<NewProductsSectionProps> = ({
   if (products.length === 0) return null;
   return (
     <section id="new-products-section" className="mx-auto my-10 w-full max-w-[1440px] px-3 sm:px-6">
-      {/* Section Header */}
-      <div className="flex items-center justify-between mb-5">
-        <div>
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-7 rounded-full bg-[#d6b45f] inline-block" />
-            <h2 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight flex items-center gap-2">
+            <span className="inline-block h-7 w-1.5 rounded-full bg-[#d6b45f]" />
+            <h2 className="flex items-center gap-2 text-xl font-black tracking-tight text-slate-950 sm:text-2xl">
               <span>Latest Products</span>
-              <Sparkles className="w-5 h-5 text-emerald-700" />
+              <Sparkles className="h-5 w-5 text-emerald-700" />
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5 ml-4.5">
+          <p className="ml-4.5 mt-0.5 text-xs font-medium text-slate-500 sm:text-sm">
             Sabbin kayayyaki — suna nan na awanni 24 kafin su koma All Products
           </p>
         </div>
-
-        <div className="hidden sm:flex items-center gap-1.5 text-xs font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200">
-          <BadgeCheck className="w-3.5 h-3.5 text-sky-600" />
-          <span>100% Verified Authentic</span>
+        <div className="hidden shrink-0 items-center gap-1.5 rounded-full border border-emerald-100 bg-white px-3 py-1.5 text-xs font-bold text-[#075b31] shadow-sm sm:flex">
+          <Clock3 className="h-3.5 w-3.5" />
+          <span>Featured for 24 hours</span>
         </div>
       </div>
-
-      {/* Product Cards Grid: Exactly 2 per row on mobile */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3 sm:gap-5">
+      <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-3">
         {products.map((product) => (
           <ProductCard
             key={product.id}
