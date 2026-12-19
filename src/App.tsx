@@ -578,8 +578,9 @@ export default function App() {
         onSelectCategory={(catId) => {
           setSelectedCategory(catId);
           if (catId !== 'all') {
-            const el = document.getElementById('category-products-section');
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
+            window.setTimeout(() => {
+              document.getElementById('category-products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 0);
           }
         }}
         selectedCategory={selectedCategory}
@@ -639,7 +640,17 @@ export default function App() {
               onSelectCategory={setSelectedCategory}
             />
 
-            <CategoriesSection selectedCategory={selectedCategory} onSelectCategory={(catId) => setSelectedCategory(catId)} products={liveProducts} />
+            <CategoriesSection
+              selectedCategory={selectedCategory}
+              onSelectCategory={(catId) => {
+                setSelectedCategory(catId);
+                window.setTimeout(() => {
+                  const targetId = catId === 'all' ? 'all-products-section' : 'category-products-section';
+                  document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 0);
+              }}
+              products={liveProducts}
+            />
             {!categoryFilteredProducts && (
               <>
             {/* Curated offer strip is shown before catalogue cards, not buried after the product grid. */}
