@@ -23,6 +23,7 @@ import { formatPrice } from '../utils/format';
 import { UserAvatar } from './UserAvatar';
 import { ProfileImageUploader } from './ProfileImageUploader';
 import { marketplaceApi } from '../utils/marketplaceApi';
+import { BuyerAccountSecurity } from './BuyerAccountSecurity';
 
 interface BuyerDashboardProps {
   user: User;
@@ -51,7 +52,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
   onClose,
   onContinueShopping,
 }) => {
-  const [activeTab, setActiveTab] = useState<'menu' | 'overview' | 'orders' | 'profile'>('overview');
+  const [activeTab, setActiveTab] = useState<'menu' | 'overview' | 'orders' | 'profile' | 'security'>('overview');
   const [selectedStatusTab, setSelectedStatusTab] = useState<OrderStatus | 'all'>('all');
   const [orders, setOrders] = useState<Order[]>([]);
   const [ordersLoading, setOrdersLoading] = useState(false);
@@ -282,6 +283,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
               <button type="button" onClick={() => setActiveTab('overview')} className={"flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-4 text-sm font-bold transition lg:w-full lg:text-left "+(activeTab==='overview'?"bg-[#13622B] text-white shadow-md":"text-emerald-100 hover:bg-white/10 hover:text-white")}><Package className="h-4 w-4"/>Overview</button>
               <button type="button" onClick={() => setActiveTab('orders')} className={"flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-4 text-sm font-bold transition lg:w-full lg:text-left "+(activeTab==='orders'?"bg-[#13622B] text-white shadow-md":"text-slate-600 hover:bg-emerald-50 hover:text-[#13622B]")}><Truck className="h-4 w-4"/>My Orders <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px]">{orders.length}</span></button>
               <button type="button" onClick={() => setActiveTab('profile')} className={"flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-4 text-sm font-bold transition lg:w-full lg:text-left "+(activeTab==='profile'?"bg-[#13622B] text-white shadow-md":"text-slate-600 hover:bg-emerald-50 hover:text-[#13622B]")}><UserIcon className="h-4 w-4"/>Profile & Address</button>
+              <button type="button" onClick={() => setActiveTab('security')} className={"flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-4 text-sm font-bold transition lg:w-full lg:text-left "+(activeTab==='security'?"bg-[#13622B] text-white shadow-md":"text-emerald-100 hover:bg-white/10 hover:text-white")}><ShieldCheck className="h-4 w-4"/>Account Security</button>
               <a href="https://wa.me/2349060938835" target="_blank" rel="noreferrer" className="flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-4 text-sm font-bold text-emerald-100 transition hover:bg-white/10 hover:text-white lg:w-full"><MessageCircle className="h-4 w-4"/>Customer Support</a>
             </nav>
           </aside>
@@ -861,6 +863,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
               )}
             </div>
           )}
+          {activeTab === 'security' && <BuyerAccountSecurity />}
         </div>
         </div>
       </div>

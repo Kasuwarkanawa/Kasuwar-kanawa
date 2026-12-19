@@ -107,6 +107,14 @@ export const authApi = {
     }
   },
 
+  async changePassword(data: { currentPassword: string; newPassword: string }): Promise<void> {
+    const result = await request<{ success?: boolean; error?: string }>('/auth/password', {
+      method: 'PATCH',
+      body: JSON.stringify(data),
+    });
+    if (!result.success) throw new Error(result.error || 'Password update failed.');
+  },
+
   async heartbeat(): Promise<void> {
     await request<{ success: boolean }>('/auth/heartbeat', { method: 'POST' });
   },

@@ -91,6 +91,31 @@ authRouter.get('/me', requireAuth, async (req, res, next) => {
     return user ? res.json({ user: serializeUser(user) }) : res.status(401).json({ error: 'Authentication required.' });
   } catch (error) { return next(error); }
 });
+
+authRouter.patch('/password', requireAuth, async (req, res, next) => {
+  try {
+    const data = z.object({
+      currentPassword: z.string().min(1).max(128),
+      newPassword: z.string().min(10).max(128),
+    }).strict().refine(value => value.currentPassword !== value.newPassword, {
+      message: 'Choose a password different from your current password.',
+      path: ['newPassword'],
+    }).parse(req.body);
+    const user = await prisma.user.findUnique({ where: { id: req.authUser!.id } });
+    if (!user) return res.status(404).json({ error: 'Account not found.' });
+    const matches = await bcrypt.compare(data.currentPassword, user.passwordHash);
+    if (!matches) return res.status(400).json({ error: 'Your current password is incorrect.' });
+    const passwordHash = await bcrypt.hash(data.newPassword, 12);
+    await prisma.$transaction([
+      prisma.user.update({ where: { id: user.id }, data: { passwordHash } }),
+      prisma.session.deleteMany({ where: { userId: user.id } }),
+    ]);
+    // Rotate the session after a password change and revoke every older device session.
+    await issueSession(user.id, res);
+    return res.json({ success: true, message: 'Password updated. Other active sessions have been signed out.' });
+  } catch (error) { return next(error); }
+});
+
 // Logout is idempotent: revoke any presented session and always clear the cookie.
 authRouter.post('/logout', async (req, res, next) => {
   try {
