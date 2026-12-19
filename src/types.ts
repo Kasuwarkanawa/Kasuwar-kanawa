@@ -148,6 +148,8 @@ export interface Product {
   name: string;
   category: string;
   categoryId?: string;
+  subcategoryId?: string;
+  subcategoryName?: string;
   createdAt?: string;
   price: number;
   originalPrice: number;
@@ -185,6 +187,7 @@ export interface Category {
   iconName: string;
   itemCount: number;
   image: string;
+  subcategories?: Array<{ id: string; name: string; description?: string; itemCount?: number }>;
 }
 
 export interface CartItem {
