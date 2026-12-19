@@ -33,6 +33,8 @@ import { CheckCircle2, Search, X, Shield, Store, UserCheck, ArrowRight, ShieldCh
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [recentSearches, setRecentSearches] = useState<string[]>(() => { try { return JSON.parse(window.localStorage.getItem('kk-recent-searches') || '[]').filter((x: unknown) => typeof x === 'string').slice(0, 6); } catch { return []; } });
+  const [remoteSearch, setRemoteSearch] = useState<{ query: string; products: Product[] } | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [catalogueFilters, setCatalogueFilters] = useState<CatalogueFilters>({ sort: 'recommended', availability: 'all', subcategoryId: '', minRating: 0, minPrice: '', maxPrice: '' });
   const [activeTab, setActiveTab] = useState('home');
@@ -67,6 +69,15 @@ export default function App() {
   useEffect(() => {
     void refreshLiveProducts();
   }, [refreshLiveProducts]);
+
+  // Debounced server search can find products beyond the storefront's initial catalogue page.
+  useEffect(() => {
+    const query = searchQuery.trim();
+    if (query.length < 2) { setRemoteSearch(null); return; }
+    let active = true;
+    const timer = window.setTimeout(() => { marketplaceApi.catalog.list({ search: query, take: 100 }).then((products) => { if (active) setRemoteSearch({ query: query.toLocaleLowerCase(), products }); }).catch(() => { if (active) setRemoteSearch(null); }); }, 280);
+    return () => { active = false; window.clearTimeout(timer); };
+  }, [searchQuery]);
 
   // The first active admin promotion (or active flash sale) is also shown as a dismissible on-screen spotlight.
   const spotlightPromotion = activePromotions[0] || null;
@@ -421,13 +432,9 @@ export default function App() {
   const searchResults = useMemo(() => {
     if (!searchQuery.trim()) return null;
     const q = searchQuery.toLowerCase();
-    return allProducts.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
-        (p.description && p.description.toLowerCase().includes(q))
-    );
-  }, [searchQuery, allProducts]);
+    const serverMatches = remoteSearch?.query === q ? remoteSearch.products : null;
+    return (serverMatches || allProducts).filter((p) => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.description && p.description.toLowerCase().includes(q)) || (p.subcategoryName && p.subcategoryName.toLowerCase().includes(q)));
+  }, [searchQuery, allProducts, remoteSearch]);
   const visibleSearchResults = useMemo(() => searchResults ? applyCatalogueFilters(searchResults) : null, [searchResults, applyCatalogueFilters]);
 
   // Category Filter Results
@@ -446,15 +453,14 @@ export default function App() {
   }, [selectedCategory, allProducts]);
   const visibleCategoryProducts = useMemo(() => categoryFilteredProducts ? applyCatalogueFilters(categoryFilteredProducts) : null, [categoryFilteredProducts, applyCatalogueFilters]);
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      const el = document.getElementById('search-results-section');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
+  const rememberSearch = (value: string) => {
+    const query = value.trim().replace(/\s+/g, ' ');
+    if (!query) return;
+    setRecentSearches((current) => { const next = [query, ...current.filter((item) => item.toLocaleLowerCase() !== query.toLocaleLowerCase())].slice(0, 6); try { window.localStorage.setItem('kk-recent-searches', JSON.stringify(next)); } catch { /* storage may be disabled */ } return next; });
   };
+  const handleSearchSubmit = (e: React.FormEvent) => { e.preventDefault(); rememberSearch(searchQuery); if (searchQuery.trim()) document.getElementById('search-results-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const handleSelectSearch = (value: string) => { setSearchQuery(value); rememberSearch(value); window.setTimeout(() => document.getElementById('search-results-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); };
+  const searchSuggestions = useMemo(() => { const query = searchQuery.trim().toLocaleLowerCase(); if (!query) return []; return allProducts.filter((product) => product.name.toLocaleLowerCase().includes(query) || product.category.toLocaleLowerCase().includes(query) || (product.subcategoryName || '').toLocaleLowerCase().includes(query)).slice(0, 6).map((product) => product.name); }, [searchQuery, allProducts]);
 
   // A seller dashboard must only ever receive the currently authenticated seller.
   const activeSellerUser = currentUser?.accountType === 'seller' ? currentUser : null;
@@ -584,6 +590,9 @@ export default function App() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         onSearchSubmit={handleSearchSubmit}
+        searchSuggestions={searchSuggestions}
+        recentSearches={recentSearches}
+        onSelectSearch={handleSelectSearch}
         cartCount={cartCount}
         cartTotal={cartTotal}
         onOpenCart={() => setCartDrawerOpen(true)}

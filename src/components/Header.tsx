@@ -11,6 +11,9 @@ interface HeaderProps {
   searchQuery: string;
   onSearchChange: (query: string) => void;
   onSearchSubmit: (e: React.FormEvent) => void;
+  searchSuggestions: string[];
+  recentSearches: string[];
+  onSelectSearch: (query: string) => void;
   cartCount: number;
   cartTotal: number;
   onOpenCart: () => void;
@@ -27,12 +30,15 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = (props) => {
   const {
-    searchQuery, onSearchChange, onSearchSubmit, cartCount, cartTotal, onOpenCart,
+    searchQuery, onSearchChange, onSearchSubmit, searchSuggestions, recentSearches, onSelectSearch, cartCount, cartTotal, onOpenCart,
     currentUser, onOpenAuth, onOpenDashboard, onOpenSellerDashboard,
     onOpenAdminPanel, onOpenLogisticsDashboard, onLogout, mobileMenuOpen,
     onToggleMobileMenu
   } = props;
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [searchFocused, setSearchFocused] = useState(false);
+  const suggestions = searchQuery.trim() ? searchSuggestions : recentSearches;
+  const showSearchPanel = searchFocused && suggestions.length > 0;
   const openDashboard = () => {
     setAccountMenuOpen(false);
     if (currentUser?.accountType === 'seller') onOpenSellerDashboard?.();
@@ -70,8 +76,12 @@ export const Header: React.FC<HeaderProps> = (props) => {
 
         <form onSubmit={onSearchSubmit} role="search" className="col-span-2 row-start-2 w-full lg:col-span-1 lg:col-start-2 lg:row-start-1">
           <div className="relative mx-auto max-w-4xl">
-            <input type="search" value={searchQuery} onChange={(e) => onSearchChange(e.target.value)} placeholder="Search products, brands and categories..." aria-label="Search products" className="h-11 w-full rounded-lg border-2 border-[#06381C]/15 bg-[#f7f8f7] pl-4 pr-14 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#087a3e] focus:bg-white focus:ring-4 focus:ring-emerald-100 sm:h-12" />
+            <input type="search" value={searchQuery} onFocus={() => setSearchFocused(true)} onBlur={() => window.setTimeout(() => setSearchFocused(false), 140)} onChange={(e) => onSearchChange(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") setSearchFocused(false); if (e.key === "ArrowDown" && suggestions[0]) { e.preventDefault(); onSelectSearch(suggestions[0]); setSearchFocused(false); } }} placeholder="Search products, brands and categories..." aria-label="Search products" aria-autocomplete="list" aria-expanded={showSearchPanel} className="h-11 w-full rounded-lg border-2 border-[#06381C]/15 bg-[#f7f8f7] pl-4 pr-14 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#087a3e] focus:bg-white focus:ring-4 focus:ring-emerald-100 sm:h-12" />
             <button type="submit" aria-label="Search" className="absolute right-1 top-1 flex h-9 w-12 items-center justify-center rounded-md bg-[#f68b1e] text-white transition hover:bg-[#dc7410] sm:h-10"><Search className="h-5 w-5" /></button>
+            {showSearchPanel && <div role="listbox" aria-label={searchQuery.trim() ? "Search suggestions" : "Recent searches"} className="absolute left-0 right-0 top-full z-[60] mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white py-2 shadow-xl">
+              <p className="px-4 pb-1 text-[10px] font-black uppercase tracking-wider text-slate-400">{searchQuery.trim() ? "Suggestions" : "Recent searches"}</p>
+              {suggestions.map((item, index) => <button key={`${item}-${index}`} type="button" role="option" onMouseDown={(e) => e.preventDefault()} onClick={() => { onSelectSearch(item); setSearchFocused(false); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-emerald-50"><Search className="h-4 w-4 shrink-0 text-slate-400" /><span className="truncate">{item}</span></button>)}
+            </div>}
           </div>
         </form>
 
