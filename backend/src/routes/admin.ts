@@ -8,6 +8,39 @@ import { serializeProduct, serializeUser } from '../utils/serializers.js';
 export const adminRouter = Router();
 adminRouter.use(...adminOnly);
 const pageQuery = z.object({ take: z.coerce.number().int().min(1).max(100).default(50), skip: z.coerce.number().int().min(0).max(100_000).default(0) });
+
+// Taxonomy is admin-managed. Deleting a subcategory leaves its products intact and uncategorized at subcategory level.
+adminRouter.post('/categories/:categoryId/subcategories', async (req, res, next) => {
+  try {
+    const body = z.object({ name: z.string().trim().min(2).max(120), description: z.string().trim().max(500).nullable().optional() }).strict().parse(req.body);
+    const category = await prisma.category.findUnique({ where: { id: req.params.categoryId }, select: { id: true } });
+    if (!category) return res.status(404).json({ error: 'Category not found.' });
+    const duplicate = await prisma.subcategory.findFirst({ where: { categoryId: category.id, name: { equals: body.name, mode: 'insensitive' } }, select: { id: true } });
+    if (duplicate) return res.status(409).json({ error: 'A subcategory with this name already exists in this category.' });
+    const subcategory = await prisma.subcategory.create({ data: { categoryId: category.id, name: body.name, description: body.description ?? null } });
+    return res.status(201).json(subcategory);
+  } catch (error) { return next(error); }
+});
+adminRouter.patch('/subcategories/:id', async (req, res, next) => {
+  try {
+    const body = z.object({ name: z.string().trim().min(2).max(120).optional(), description: z.string().trim().max(500).nullable().optional() }).strict().refine(value => Object.keys(value).length > 0, 'At least one field is required.').parse(req.body);
+    const existing = await prisma.subcategory.findUnique({ where: { id: req.params.id }, select: { id: true, categoryId: true } });
+    if (!existing) return res.status(404).json({ error: 'Subcategory not found.' });
+    if (body.name) {
+      const duplicate = await prisma.subcategory.findFirst({ where: { categoryId: existing.categoryId, name: { equals: body.name, mode: 'insensitive' }, NOT: { id: existing.id } }, select: { id: true } });
+      if (duplicate) return res.status(409).json({ error: 'A subcategory with this name already exists in this category.' });
+    }
+    return res.json(await prisma.subcategory.update({ where: { id: existing.id }, data: body }));
+  } catch (error) { return next(error); }
+});
+adminRouter.delete('/subcategories/:id', async (req, res, next) => {
+  try {
+    const existing = await prisma.subcategory.findUnique({ where: { id: req.params.id }, select: { id: true } });
+    if (!existing) return res.status(404).json({ error: 'Subcategory not found.' });
+    await prisma.subcategory.delete({ where: { id: existing.id } });
+    return res.json({ success: true, message: 'Subcategory deleted; existing products were preserved.' });
+  } catch (error) { return next(error); }
+});
 adminRouter.get('/dashboard', async (_req, res, next) => {
   try {
     const [buyers, sellers, pendingSellers, products, pendingProducts, orders, productReports, buyerReports, sellerReports] = await Promise.all([
@@ -42,7 +75,7 @@ adminRouter.get('/products/pending', async (req, res, next) => {
     const query = pageQuery.parse(req.query);
     const products = await prisma.product.findMany({
       where: { approvalStatus: ProductApproval.PENDING_APPROVAL },
-      include: { seller: { select: { id: true, fullName: true, businessName: true } }, reviews: { select: { rating: true } } },
+      include: { seller: { select: { id: true, fullName: true, businessName: true } }, reviews: { select: { rating: true } }, subcategoryRef: { select: { id: true, name: true, categoryId: true } } },
       orderBy: { createdAt: 'asc' }, take: query.take, skip: query.skip,
     });
     return res.json(products.map(serializeProduct));
@@ -51,7 +84,7 @@ adminRouter.get('/products/pending', async (req, res, next) => {
 adminRouter.patch('/products/:id/approval', async (req, res, next) => {
   try {
     const body = z.object({ status: z.enum(['APPROVED', 'REJECTED']) }).strict().parse(req.body);
-    const product = await prisma.product.update({ where: { id: req.params.id }, data: { approvalStatus: body.status }, include: { seller: { select: { id: true, fullName: true, businessName: true } } } });
+    const product = await prisma.product.update({ where: { id: req.params.id }, data: { approvalStatus: body.status }, include: { seller: { select: { id: true, fullName: true, businessName: true } }, subcategoryRef: { select: { id: true, name: true, categoryId: true } } } });
     return res.json(serializeProduct(product));
   } catch (error) { return next(error); }
 });
