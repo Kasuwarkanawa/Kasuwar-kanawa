@@ -108,6 +108,21 @@ model Category {
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
   products    Product[]
+  subcategories Subcategory[]
+}
+
+model Subcategory {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  categoryId  String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  products    Product[]
+
+  @@unique([categoryId, name])
+  @@index([categoryId, name])
 }
 
 model Product {
@@ -115,6 +130,7 @@ model Product {
   name               String
   category           String
   categoryId         String?
+  subcategoryId      String?
   price              Decimal         @db.Decimal(12, 2)
   originalPrice      Decimal         @default(0) @db.Decimal(12, 2)
   discountPercentage Int             @default(0)
@@ -136,6 +152,7 @@ model Product {
   updatedAt          DateTime        @updatedAt
   seller             User            @relation(fields: [sellerId], references: [id], onDelete: Restrict)
   categoryRef        Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  subcategoryRef     Subcategory?    @relation(fields: [subcategoryId], references: [id], onDelete: SetNull)
   reviews            ProductReview[]
   cartItems          CartItem[]
   orderItems         OrderItem[]
@@ -145,6 +162,7 @@ model Product {
   @@index([approvalStatus, createdAt])
   @@index([sellerId, createdAt])
   @@index([category])
+  @@index([categoryId, subcategoryId])
 }
 
 model ProductReview {
