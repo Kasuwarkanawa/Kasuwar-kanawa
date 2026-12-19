@@ -294,7 +294,7 @@ export default function App() {
     }
   };
 
-  const handleProceedCheckoutFromCart = () => {
+  const handleProceedCheckoutFromCart = (sellerId?: string) => {
     if (!currentUser) {
       setAuthInitialMode('login');
       setAuthModalOpen(true);
@@ -305,17 +305,26 @@ export default function App() {
       showToast('Only buyer accounts can checkout.');
       return;
     }
-    setCheckoutItems(cartItems);
+    const selectedItems = sellerId ? cartItems.filter((item) => item.product.sellerId === sellerId) : cartItems;
+    if (selectedItems.length === 0) { showToast('No products found for this seller.'); return; }
+    setCheckoutItems(selectedItems);
     setCartDrawerOpen(false);
     setCheckoutModalOpen(true);
   };
 
   const handleOrderSuccess = (order: Order) => {
-    db.clearCart();
+    const orderedProductIds = new Set((order.items || []).map((item) => item.productId));
+    const remainingItems = cartItems.filter((item) => !orderedProductIds.has(item.product.id));
+    setCartItems(remainingItems);
     if (currentUser?.accountType === 'buyer') {
-      void marketplaceApi.cart.clear().catch(() => undefined);
+      void marketplaceApi.cart.list().then(({ items }) => {
+        const remainingServerItems = items.filter((item) => !orderedProductIds.has(item.product.id));
+        return Promise.all(items.filter((item) => orderedProductIds.has(item.product.id)).map((item) => marketplaceApi.cart.remove(item.id)))
+          .then(() => setCartItems(remainingServerItems));
+      }).catch(() => showToast('Order placed, but the saved cart needs a refresh.'));
+    } else {
+      db.saveCart(remainingItems);
     }
-    setCartItems([]);
     showToast(`Order #${order.orderNumber} placed successfully!`);
   };
 
