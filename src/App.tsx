@@ -34,7 +34,7 @@ import { CheckCircle2, Search, X, Shield, Store, UserCheck, ArrowRight, ShieldCh
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [catalogueFilters, setCatalogueFilters] = useState<CatalogueFilters>({ sort: 'recommended', availability: 'all', minRating: 0, minPrice: '', maxPrice: '' });
+  const [catalogueFilters, setCatalogueFilters] = useState<CatalogueFilters>({ sort: 'recommended', availability: 'all', subcategoryId: '', minRating: 0, minPrice: '', maxPrice: '' });
   const [activeTab, setActiveTab] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dismissedSpotlightId, setDismissedSpotlightId] = useState<string | null>(null);
@@ -390,6 +390,7 @@ export default function App() {
     if (catalogueFilters.availability === 'in-stock') {
       filtered = filtered.filter((product) => product.stockQuantity !== 0 && product.stockLeft !== 0 && product.inStock !== false);
     }
+    if (catalogueFilters.subcategoryId) filtered = filtered.filter((product) => product.subcategoryId === catalogueFilters.subcategoryId);
     if (catalogueFilters.minRating > 0) filtered = filtered.filter((product) => Number(product.rating || 0) >= catalogueFilters.minRating);
     const minPrice = catalogueFilters.minPrice.trim() === '' ? null : Number(catalogueFilters.minPrice);
     const maxPrice = catalogueFilters.maxPrice.trim() === '' ? null : Number(catalogueFilters.maxPrice);
@@ -402,6 +403,11 @@ export default function App() {
     return filtered;
   }, [catalogueFilters]);
   const visibleCatalogueProducts = useMemo(() => applyCatalogueFilters(catalogueWithoutLatest), [applyCatalogueFilters, catalogueWithoutLatest]);
+  const catalogueSubcategories = useMemo(() => {
+    const options = new Map<string, string>();
+    allProducts.forEach((product) => { if (product.subcategoryId && product.subcategoryName) options.set(product.subcategoryId, product.subcategoryName); });
+    return Array.from(options, ([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name));
+  }, [allProducts]);
 
   // Special offers are highlighted in one banner, not repeated in another product-card grid.
   const specialOfferProducts = useMemo(
@@ -716,7 +722,7 @@ export default function App() {
                 </div>
                 <p className="ml-3 mt-1 text-xs font-medium text-slate-500 sm:text-sm">Browse all approved products from trusted sellers on Kasuwar Kanawa ({visibleCatalogueProducts.length})</p>
               </div>
-              <ProductCatalogueToolbar filters={catalogueFilters} onChange={setCatalogueFilters} resultCount={visibleCatalogueProducts.length} />
+              <ProductCatalogueToolbar filters={catalogueFilters} onChange={setCatalogueFilters} resultCount={visibleCatalogueProducts.length} subcategories={catalogueSubcategories} />
               {visibleCatalogueProducts.length === 0 ? (
                 <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">No additional products beyond Latest Products yet.</div>
               ) : (
@@ -756,7 +762,7 @@ export default function App() {
               </button>
             </div>
 
-            <ProductCatalogueToolbar filters={catalogueFilters} onChange={setCatalogueFilters} resultCount={visibleSearchResults?.length || 0} />
+            <ProductCatalogueToolbar filters={catalogueFilters} onChange={setCatalogueFilters} resultCount={visibleSearchResults?.length || 0} subcategories={catalogueSubcategories} />
             {visibleSearchResults?.length === 0 ? (
               <div className="rounded-[26px] border border-emerald-100 bg-white p-10 text-center shadow-sm sm:p-14">
                 <p className="text-base font-bold text-slate-700">
@@ -803,7 +809,7 @@ export default function App() {
               </button>
             </div>
 
-            <ProductCatalogueToolbar filters={catalogueFilters} onChange={setCatalogueFilters} resultCount={visibleCategoryProducts?.length || 0} />
+            <ProductCatalogueToolbar filters={catalogueFilters} onChange={setCatalogueFilters} resultCount={visibleCategoryProducts?.length || 0} subcategories={catalogueSubcategories} />
             {visibleCategoryProducts?.length === 0 ? (
               <div className="rounded-[26px] border border-emerald-100 bg-white p-10 text-center text-sm text-slate-500 shadow-sm">Babu kayayyaki a wannan category tukuna.</div>
             ) : (
