@@ -14,7 +14,8 @@ export function serializeProduct(product: any) {
   const reviewsCount = reviews?.length ?? product.reviewsCount ?? 0;
   const rating = reviews?.length ? reviews.reduce((sum: number, review: any) => sum + review.rating, 0) / reviews.length : Number(product.rating ?? 0);
   return {
-    ...rest, price: Number(price), originalPrice: Number(originalPrice), stockQuantity,
+    ...rest, subcategoryName: product.subcategoryRef?.name ?? undefined,
+    price: Number(price), originalPrice: Number(originalPrice), stockQuantity,
     stockLeft: stockQuantity, inStock: stockQuantity > 0,
     isApproved: approvalStatus === 'APPROVED',
     approvalStatus: approvalStatus === 'APPROVED' ? 'approved' : approvalStatus === 'REJECTED' ? 'rejected' : 'pending_approval',
