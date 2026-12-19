@@ -21,6 +21,8 @@ import { Footer } from './components/Footer';
 import { AnnouncementsSection } from './components/AnnouncementsSection';
 import { NewsletterSection } from './components/NewsletterSection';
 import { ProductCard } from './components/ProductCard';
+import { ProductCatalogueToolbar } from './components/ProductCatalogueToolbar';
+import type { CatalogueFilters } from './components/ProductCatalogueToolbar';
 import { MarketplaceShowcase } from './components/MarketplaceShowcase';
 import { CartItem, Product, User, Order, FlashSale, PromotionalAdvertisement, Announcement } from './types';
 import { db } from './db/database';
@@ -32,6 +34,7 @@ import { CheckCircle2, Search, X, Shield, Store, UserCheck, ArrowRight, ShieldCh
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [catalogueFilters, setCatalogueFilters] = useState<CatalogueFilters>({ sort: 'recommended', availability: 'all', minRating: 0, minPrice: '', maxPrice: '' });
   const [activeTab, setActiveTab] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dismissedSpotlightId, setDismissedSpotlightId] = useState<string | null>(null);
@@ -381,6 +384,25 @@ export default function App() {
     [allProducts, newProducts]
   );
 
+  // Apply catalogue controls consistently to All Products, search, and category results.
+  const applyCatalogueFilters = useCallback((products: Product[]) => {
+    let filtered = [...products];
+    if (catalogueFilters.availability === 'in-stock') {
+      filtered = filtered.filter((product) => product.stockQuantity !== 0 && product.stockLeft !== 0 && product.inStock !== false);
+    }
+    if (catalogueFilters.minRating > 0) filtered = filtered.filter((product) => Number(product.rating || 0) >= catalogueFilters.minRating);
+    const minPrice = catalogueFilters.minPrice.trim() === '' ? null : Number(catalogueFilters.minPrice);
+    const maxPrice = catalogueFilters.maxPrice.trim() === '' ? null : Number(catalogueFilters.maxPrice);
+    if (minPrice !== null && Number.isFinite(minPrice)) filtered = filtered.filter((product) => product.price >= minPrice);
+    if (maxPrice !== null && Number.isFinite(maxPrice)) filtered = filtered.filter((product) => product.price <= maxPrice);
+    if (catalogueFilters.sort === 'newest') filtered.sort((a, b) => (Date.parse(b.createdAt || '') || 0) - (Date.parse(a.createdAt || '') || 0));
+    if (catalogueFilters.sort === 'price-low') filtered.sort((a, b) => a.price - b.price);
+    if (catalogueFilters.sort === 'price-high') filtered.sort((a, b) => b.price - a.price);
+    if (catalogueFilters.sort === 'rating') filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.reviewsCount || 0) - (a.reviewsCount || 0));
+    return filtered;
+  }, [catalogueFilters]);
+  const visibleCatalogueProducts = useMemo(() => applyCatalogueFilters(catalogueWithoutLatest), [applyCatalogueFilters, catalogueWithoutLatest]);
+
   // Special offers are highlighted in one banner, not repeated in another product-card grid.
   const specialOfferProducts = useMemo(
     () => allProducts.filter((product) =>
@@ -400,6 +422,7 @@ export default function App() {
         (p.description && p.description.toLowerCase().includes(q))
     );
   }, [searchQuery, allProducts]);
+  const visibleSearchResults = useMemo(() => searchResults ? applyCatalogueFilters(searchResults) : null, [searchResults, applyCatalogueFilters]);
 
   // Category Filter Results
   const categoryFilteredProducts = useMemo(() => {
@@ -415,6 +438,7 @@ export default function App() {
         (selectedName !== undefined && productCategory === selectedName);
     });
   }, [selectedCategory, allProducts]);
+  const visibleCategoryProducts = useMemo(() => categoryFilteredProducts ? applyCatalogueFilters(categoryFilteredProducts) : null, [categoryFilteredProducts, applyCatalogueFilters]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -690,13 +714,14 @@ export default function App() {
                   <span className="h-6 w-1.5 rounded-full bg-emerald-700" />
                   <h2 className="text-xl font-black tracking-tight text-emerald-950 sm:text-2xl">All Products</h2>
                 </div>
-                <p className="ml-3 mt-1 text-xs font-medium text-slate-500 sm:text-sm">Browse all approved products from trusted sellers on Kasuwar Kanawa ({catalogueWithoutLatest.length})</p>
+                <p className="ml-3 mt-1 text-xs font-medium text-slate-500 sm:text-sm">Browse all approved products from trusted sellers on Kasuwar Kanawa ({visibleCatalogueProducts.length})</p>
               </div>
-              {catalogueWithoutLatest.length === 0 ? (
+              <ProductCatalogueToolbar filters={catalogueFilters} onChange={setCatalogueFilters} resultCount={visibleCatalogueProducts.length} />
+              {visibleCatalogueProducts.length === 0 ? (
                 <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">No additional products beyond Latest Products yet.</div>
               ) : (
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                  {catalogueWithoutLatest.map((product) => (
+                  {visibleCatalogueProducts.map((product) => (
                     <ProductCard key={product.id} product={product} onAddToCart={handleAddToCart} onBuyNow={handleBuyNow} onViewDetails={(p) => setSelectedProductForDetail(p)} />
                   ))}
                 </div>
@@ -719,7 +744,7 @@ export default function App() {
               <div className="flex items-center gap-2">
                 <Search className="w-5 h-5 text-[#E6007E]" />
                 <h2 className="text-lg font-black tracking-tight text-slate-950 sm:text-2xl">
-                  Search Results for "{searchQuery}" ({searchResults.length})
+                  Search Results for "{searchQuery}" ({visibleSearchResults?.length || 0})
                 </h2>
               </div>
               <button
@@ -731,7 +756,8 @@ export default function App() {
               </button>
             </div>
 
-            {searchResults.length === 0 ? (
+            <ProductCatalogueToolbar filters={catalogueFilters} onChange={setCatalogueFilters} resultCount={visibleSearchResults?.length || 0} />
+            {visibleSearchResults?.length === 0 ? (
               <div className="rounded-[26px] border border-emerald-100 bg-white p-10 text-center shadow-sm sm:p-14">
                 <p className="text-base font-bold text-slate-700">
                   No products matched your search.
@@ -742,7 +768,7 @@ export default function App() {
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                {searchResults.map((product) => (
+                {visibleSearchResults?.map((product) => (
                   <ProductCard
                     key={product.id}
                     product={product}
@@ -766,7 +792,7 @@ export default function App() {
               <div className="flex items-center gap-2">
                 <span className="inline-block h-7 w-1.5 rounded-full bg-[#d6b45f]" />
                 <h2 className="text-lg font-black capitalize tracking-tight text-slate-950 sm:text-2xl">
-                  {selectedCategory} Category ({categoryFilteredProducts.length} items)
+                  {selectedCategory} Category ({visibleCategoryProducts?.length || 0} items)
                 </h2>
               </div>
               <button
@@ -777,11 +803,12 @@ export default function App() {
               </button>
             </div>
 
-            {categoryFilteredProducts.length === 0 ? (
+            <ProductCatalogueToolbar filters={catalogueFilters} onChange={setCatalogueFilters} resultCount={visibleCategoryProducts?.length || 0} />
+            {visibleCategoryProducts?.length === 0 ? (
               <div className="rounded-[26px] border border-emerald-100 bg-white p-10 text-center text-sm text-slate-500 shadow-sm">Babu kayayyaki a wannan category tukuna.</div>
             ) : (
             <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-              {categoryFilteredProducts.map((product) => (
+              {visibleCategoryProducts?.map((product) => (
                 <ProductCard
                   key={product.id}
                   product={product}
