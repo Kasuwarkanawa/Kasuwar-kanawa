@@ -21,6 +21,13 @@ describe('backend HTTP API', () => {
     expect(response.status).toBe(400);
     expect(response.body).toHaveProperty('error');
   });
+  it('protects subcategory management behind the admin authentication guard', async () => {
+    const response = await request(app)
+      .post('/api/admin/categories/category-id/subcategories')
+      .send({ name: 'Mobile Phones' });
+    expect(response.status).toBe(401);
+    expect(response.body).toHaveProperty('error');
+  });
   it('rejects state-changing requests from an untrusted browser origin', async () => {
     const response = await request(app)
       .post('/api/auth/register')
