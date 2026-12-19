@@ -1198,6 +1198,7 @@ async function dispatch(req: Request, origin: string | null) {
   async function runOrderAction(orderId:string,auth:any,action:string,payload:any={}) {
     const {data,error}=await db.rpc("edge_order_action",{p_order_id:orderId,p_actor_id:auth.user.id,p_action:action,p_payload:payload});
     if(error) {
+      if(error.code==="23505" && String(error.message??"").includes("Order_paymentReference_key")) fail("This transaction reference has already been used for another order. Check the reference and submit the correct one.",409);
       const msg=String(error.message??"");
       if(msg.includes("not found"))fail(msg,404);
       if(msg.includes("permission") || msg.includes("Authentication"))fail(msg,403);
