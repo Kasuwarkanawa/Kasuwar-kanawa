@@ -190,12 +190,17 @@ async function ensureOpayTransferPayout(orderId:string) {
 }
 
 
-async function expiredSubscriptionSellerIds() {
-  const {data,error}=await db.from("SellerSubscription").select("sellerId,status,createdAt").order("createdAt",{ascending:false});
-  if(error) throw error;
+async function blockedMarketplaceSellerIds() {
+  const [{data:subscriptions,error:subscriptionError},{data:inactiveSellers,error:sellerError}]=await Promise.all([
+    db.from("SellerSubscription").select("sellerId,status,createdAt").order("createdAt",{ascending:false}),
+    db.from("User").select("id").eq("role","SELLER").neq("status","ACTIVE")
+  ]);
+  if(subscriptionError) throw subscriptionError;
+  if(sellerError) throw sellerError;
   const latest=new Map<string,string>();
-  for(const row of data??[]) if(!latest.has(row.sellerId)) latest.set(row.sellerId,row.status);
-  return [...latest.entries()].filter(([,status])=>status!=="active" && status!=="grace").map(([sellerId])=>sellerId);
+  for(const row of subscriptions??[]) if(!latest.has(row.sellerId)) latest.set(row.sellerId,row.status);
+  const expired=[...latest.entries()].filter(([,status])=>status!=="active" && status!=="grace").map(([sellerId])=>sellerId);
+  return [...new Set([...expired,...(inactiveSellers??[]).map((seller:any)=>seller.id)])];
 }
 async function notifySubscriptionSeller(userId:string, type:string, title:string, message:string, dedupeKey:string, data:Record<string,unknown>={}) {
   const {error}=await db.from("UserNotification").insert({
@@ -362,7 +367,7 @@ async function dispatch(req: Request, origin: string | null) {
     const take = Math.min(100,Math.max(1,Number(url.searchParams.get("take") ?? 50)));
     const skip = Math.max(0,Number(url.searchParams.get("skip") ?? 0));
     await runSubscriptionExpiry();
-    const blockedSellerIds=await expiredSubscriptionSellerIds();
+    const blockedSellerIds=await blockedMarketplaceSellerIds();
     let query = db.from("Product").select("*").eq("approvalStatus","APPROVED").order("createdAt",{ascending:false});
     if(blockedSellerIds.length) query=query.not("sellerId","in",`(${blockedSellerIds.join(",")})`);
     query=query.range(skip,skip+take-1);
@@ -388,7 +393,7 @@ async function dispatch(req: Request, origin: string | null) {
     const {data,error} = await db.from("Product").select("*").eq("id",decodeURIComponent(productMatch[1])).eq("approvalStatus","APPROVED").maybeSingle();
     if (error) throw error;
     if (!data) fail("Product not found.",404);
-    const blockedSellerIds=await expiredSubscriptionSellerIds();
+    const blockedSellerIds=await blockedMarketplaceSellerIds();
     if(blockedSellerIds.includes(data.sellerId)) fail("Product not found.",404);
     return reply((await withProductDetails([data]))[0],200,origin);
   }
@@ -1180,7 +1185,7 @@ async function dispatch(req: Request, origin: string | null) {
     const productIds=b.items.map(item=>item.productId);
     const {data:checkoutProducts,error:productReadError}=await db.from("Product").select("id,sellerId,approvalStatus").in("id",productIds);
     if(productReadError)throw productReadError;
-    const blockedSellerIds=await expiredSubscriptionSellerIds();
+    const blockedSellerIds=await blockedMarketplaceSellerIds();
     const unavailable=(checkoutProducts??[]).filter((product:any)=>product.approvalStatus!=="APPROVED" || blockedSellerIds.includes(product.sellerId));
     if(unavailable.length)fail("One or more products are no longer available because the seller subscription has expired or the product is not approved.",409);
     const {data:orderId,error}=await db.rpc("edge_checkout_order",{p_buyer_id:auth.user.id,p_items:b.items,p_payment_method:b.paymentMethod,p_shipping_address:b.shippingAddress});
