@@ -145,6 +145,7 @@ ordersRouter.get('/:id', requireAuth, async (req, res, next) => {
 ordersRouter.post('/:id/payment-confirmation', ...buyerOnly, async (req, res, next) => {
   try {
     const data = z.object({ senderName: z.string().trim().min(2).max(120), transactionReference: z.string().trim().min(3).max(160) }).strict().parse(req.body);
+    const normalizedReference = data.transactionReference.trim().toUpperCase();
     const order = await prisma.order.findFirst({ where: { id: req.params.id, buyerId: req.authUser!.id } });
     if (!order) return res.status(404).json({ error: 'Order not found.' });
     const paymentConfirmationStatuses: OrderStatus[] = [OrderStatus.pending_payment, OrderStatus.pending_verification, OrderStatus.rejected];
@@ -153,15 +154,20 @@ ordersRouter.post('/:id/payment-confirmation', ...buyerOnly, async (req, res, ne
     }
     const now = new Date();
     const oldPayment = paymentValue(order.paymentConfirmation);
-    const paymentConfirmation = { ...oldPayment, senderName: data.senderName, transactionReference: data.transactionReference, confirmedByBuyer: true, confirmedAt: now.toISOString(), verifiedByAdmin: false, verifiedAt: null, adminNotes: null };
+    const paymentConfirmation = { ...oldPayment, senderName: data.senderName, transactionReference: normalizedReference, confirmedByBuyer: true, confirmedAt: now.toISOString(), verifiedByAdmin: false, verifiedAt: null, adminNotes: null };
     const updated = await prisma.$transaction(async tx => {
-      const changed = await tx.order.updateMany({ where: { id: order.id, buyerId: req.authUser!.id, status: order.status }, data: { status: OrderStatus.pending_verification, paymentConfirmation: paymentConfirmation as Prisma.InputJsonValue } });
+      const changed = await tx.order.updateMany({ where: { id: order.id, buyerId: req.authUser!.id, status: order.status }, data: { status: OrderStatus.pending_verification, paymentReference: normalizedReference, paymentConfirmation: paymentConfirmation as Prisma.InputJsonValue } });
       if (changed.count !== 1) throw fail('Order has changed; reload and try again.', 409);
       await tx.orderTrackingStep.updateMany({ where: { orderId: order.id, sortOrder: 1 }, data: { title: 'Payment Pending Verification', dateLabel: formatDate(now), completed: false, description: 'Transfer details submitted for Super Admin verification.' } });
       return tx.order.findUniqueOrThrow({ where: { id: order.id }, include: orderInclude });
     });
     return res.json(serializeForBuyer(updated));
-  } catch (error) { return next(error); }
+  } catch (error) {
+    if (error && typeof error === 'object' && 'code' in error && (error as { code?: string }).code === 'P2002') {
+      return res.status(409).json({ error: 'This transaction reference has already been used for another order. Check the reference and submit the correct one.' });
+    }
+    return next(error);
+  }
 });
 
 

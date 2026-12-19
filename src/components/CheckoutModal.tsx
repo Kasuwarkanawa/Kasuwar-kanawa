@@ -712,11 +712,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 mb-1">
-                  Transaction Reference / Session ID (Optional)
+                  Transaction Reference / Session ID (Required)
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. OPAY-TRX-83921094"
+                  required
+                  minLength={3}
+                  maxLength={160}
+                  placeholder="Enter the exact reference on your transfer receipt"
                   value={transactionRef}
                   onChange={(e) => setTransactionRef(e.target.value)}
                   className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:border-[#E6007E]"

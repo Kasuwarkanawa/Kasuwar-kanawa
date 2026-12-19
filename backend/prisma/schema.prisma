@@ -221,6 +221,7 @@ model Order {
   paymentMethod         PaymentMethod
   status                OrderStatus
   paymentConfirmation   Json
+  paymentReference      String?            @unique
   adminRejectionReason  String?
   sellerRejectionReason String?
   dispatchedAt          DateTime?
