@@ -24,3 +24,6 @@ ALTER TABLE "Product"
   ADD CONSTRAINT "Product_subcategoryId_fkey"
   FOREIGN KEY ("subcategoryId") REFERENCES "Subcategory"("id")
   ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- Protect this exposed public-schema table from direct Data API access.
+ALTER TABLE "Subcategory" ENABLE ROW LEVEL SECURITY;
