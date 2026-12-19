@@ -5,6 +5,7 @@ export type CatalogueSort = 'recommended' | 'newest' | 'price-low' | 'price-high
 export interface CatalogueFilters {
   sort: CatalogueSort;
   availability: 'all' | 'in-stock';
+  subcategoryId: string;
   minRating: number;
   minPrice: string;
   maxPrice: string;
@@ -13,11 +14,12 @@ interface ProductCatalogueToolbarProps {
   filters: CatalogueFilters;
   onChange: (filters: CatalogueFilters) => void;
   resultCount: number;
+  subcategories?: Array<{ id: string; name: string }>;
 }
-export const ProductCatalogueToolbar: React.FC<ProductCatalogueToolbarProps> = ({ filters, onChange, resultCount }) => {
+export const ProductCatalogueToolbar: React.FC<ProductCatalogueToolbarProps> = ({ filters, onChange, resultCount, subcategories = [] }) => {
   const update = (patch: Partial<CatalogueFilters>) => onChange({ ...filters, ...patch });
-  const reset = () => onChange({ sort: 'recommended', availability: 'all', minRating: 0, minPrice: '', maxPrice: '' });
-  const hasFilters = filters.availability !== 'all' || filters.minRating > 0 || filters.minPrice !== '' || filters.maxPrice !== '' || filters.sort !== 'recommended';
+  const reset = () => onChange({ sort: 'recommended', availability: 'all', subcategoryId: '', minRating: 0, minPrice: '', maxPrice: '' });
+  const hasFilters = filters.availability !== 'all' || filters.subcategoryId !== '' || filters.minRating > 0 || filters.minPrice !== '' || filters.maxPrice !== '' || filters.sort !== 'recommended';
   return (
     <div className="mb-4 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4" aria-label="Product catalogue filters">
       <div className="mb-3 flex items-center justify-between gap-2">
@@ -33,6 +35,11 @@ export const ProductCatalogueToolbar: React.FC<ProductCatalogueToolbarProps> = (
         <label className="min-w-0 text-[11px] font-bold text-slate-600">Availability
           <select value={filters.availability} onChange={e => update({ availability: e.target.value as CatalogueFilters['availability'] })} className="mt-1 block min-h-10 w-full rounded-lg border border-slate-300 bg-white px-2 text-xs font-semibold text-slate-800">
             <option value="all">All products</option><option value="in-stock">In stock only</option>
+          </select>
+        </label>
+        <label className="min-w-0 text-[11px] font-bold text-slate-600">Subcategory
+          <select value={filters.subcategoryId} onChange={e => update({ subcategoryId: e.target.value })} className="mt-1 block min-h-10 w-full rounded-lg border border-slate-300 bg-white px-2 text-xs font-semibold text-slate-800">
+            <option value="">All subcategories</option>{subcategories.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select>
         </label>
         <label className="min-w-0 text-[11px] font-bold text-slate-600">Minimum rating
