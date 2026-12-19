@@ -9,6 +9,7 @@ export const catalogRouter = Router();
 const publicProductInclude = {
   seller: { select: { id: true, fullName: true, businessName: true, status: true, phone: true, whatsAppNumber: true } },
   reviews: { select: { rating: true } },
+  subcategoryRef: { select: { id: true, name: true, categoryId: true } },
 } as const;
 const paginationSchema = z.object({ take: z.coerce.number().int().min(1).max(100).default(50), skip: z.coerce.number().int().min(0).max(100_000).default(0) });
 
@@ -17,6 +18,8 @@ catalogRouter.get('/products', async (req, res, next) => {
   try {
     const query = z.object({
       category: z.string().trim().max(120).optional(),
+      categoryId: z.string().trim().min(1).max(128).optional(),
+      subcategoryId: z.string().trim().min(1).max(128).optional(),
       search: z.string().trim().max(200).optional(),
       sellerId: z.string().trim().max(128).optional(),
       take: paginationSchema.shape.take,
@@ -26,6 +29,8 @@ catalogRouter.get('/products', async (req, res, next) => {
       where: {
         approvalStatus: ProductApproval.APPROVED,
         ...(query.category ? { category: query.category } : {}),
+        ...(query.categoryId ? { categoryId: query.categoryId } : {}),
+        ...(query.subcategoryId ? { subcategoryId: query.subcategoryId } : {}),
         ...(query.sellerId ? { sellerId: query.sellerId } : {}),
         ...(query.search ? { OR: [
           { name: { contains: query.search, mode: 'insensitive' } },
@@ -54,7 +59,13 @@ catalogRouter.get('/products/:id', async (req, res, next) => {
 catalogRouter.get('/categories', async (_req, res, next) => {
   try {
     const categories = await prisma.category.findMany({
-      include: { _count: { select: { products: { where: { approvalStatus: ProductApproval.APPROVED } } } } },
+      include: {
+        _count: { select: { products: { where: { approvalStatus: ProductApproval.APPROVED } } } },
+        subcategories: {
+          include: { _count: { select: { products: { where: { approvalStatus: ProductApproval.APPROVED } } } } },
+          orderBy: { name: 'asc' },
+        },
+      },
       orderBy: { name: 'asc' },
     });
     return res.json(categories);
