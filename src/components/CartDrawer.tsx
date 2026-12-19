@@ -10,7 +10,7 @@ interface CartDrawerProps {
   items: CartItem[];
   onUpdateQuantity: (cartItemId: string, quantity: number) => void;
   onRemoveItem: (cartItemId: string) => void;
-  onProceedCheckout: () => void;
+  onProceedCheckout: (sellerId?: string) => void;
 }
 
 export const CartDrawer: React.FC<CartDrawerProps> = ({
@@ -97,6 +97,30 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <div className="h-full rounded-full bg-[#f6b84b] transition-all duration-300" style={{ width: `${progressToFreeDelivery}%` }} />
             </div>
           </div>
+
+          {/* Checkout is grouped by seller because each order is fulfilled and tracked by one seller. */}
+          {items.length > 0 && (() => {
+            const sellerGroups = Array.from(items.reduce((groups, item) => {
+              const sellerId = item.product.sellerId || 'unknown-seller';
+              const group = groups.get(sellerId) || { sellerId, name: item.product.sellerBusinessName || item.product.sellerName || 'Marketplace seller', items: [], total: 0 };
+              group.items.push(item);
+              group.total += item.product.price * item.quantity;
+              groups.set(sellerId, group);
+              return groups;
+            }, new Map<string, { sellerId: string; name: string; items: CartItem[]; total: number }>() ).values());
+            return sellerGroups.length > 1 ? (
+              <div className="border-b border-emerald-700 bg-[#063b2a] p-3 space-y-2">
+                <p className="text-xs font-bold text-white">Checkout by seller</p>
+                <p className="text-[10px] text-green-100/80">Products from different sellers are placed as separate orders. Choose a seller to continue.</p>
+                {sellerGroups.map((group) => (
+                  <div key={group.sellerId} className="flex items-center justify-between gap-2 rounded-lg bg-[#0b6846] p-2">
+                    <div className="min-w-0"><p className="truncate text-xs font-semibold text-white">{group.name}</p><p className="text-[10px] text-green-100">{group.items.reduce((n, item) => n + item.quantity, 0)} item(s) · {formatPrice(group.total)}</p></div>
+                    <button type="button" onClick={() => onProceedCheckout(group.sellerId)} className="shrink-0 rounded-lg bg-[#f68b1e] px-3 py-2 text-[10px] font-extrabold text-[#17210d]">Checkout seller</button>
+                  </div>
+                ))}
+              </div>
+            ) : null;
+          })()}
 
           {/* Cart Items List */}
           <div className="flex-1 overflow-y-auto p-4 space-y-3">
@@ -275,14 +299,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               {/* Proceed to Checkout Action */}
               <button
                 type="button"
+                disabled={items.some((item) => item.product.sellerId !== items[0]?.product.sellerId)}
                 onClick={() => {
                   onClose();
                   onProceedCheckout();
                 }}
-                className="w-full py-3.5 bg-[#E6007E] hover:bg-[#D00071] active:scale-98 text-white font-black text-sm rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 bg-[#E6007E] hover:bg-[#D00071] disabled:opacity-50 disabled:cursor-not-allowed active:scale-98 text-white font-black text-sm rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <ShieldCheck className="w-4 h-4" />
-                <span>Proceed to Checkout ({formatPrice(finalOrderTotal)})</span>
+                <span>{items.some((item) => item.product.sellerId !== items[0]?.product.sellerId) ? 'Choose seller above to checkout' : `Proceed to Checkout (${formatPrice(finalOrderTotal)})`}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
