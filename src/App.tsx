@@ -454,7 +454,7 @@ export default function App() {
   const visibleCategoryProducts = useMemo(() => categoryFilteredProducts ? applyCatalogueFilters(categoryFilteredProducts) : null, [categoryFilteredProducts, applyCatalogueFilters]);
 
   const rememberSearch = (value: string) => {
-    const query = value.trim().replace(/\\s+/g, ' ');
+    const query = value.trim().replace(/\s+/g, ' ');
     if (!query) return;
     setRecentSearches((current) => { const next = [query, ...current.filter((item) => item.toLocaleLowerCase() !== query.toLocaleLowerCase())].slice(0, 6); try { window.localStorage.setItem('kk-recent-searches', JSON.stringify(next)); } catch { /* storage may be disabled */ } return next; });
   };
