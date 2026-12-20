@@ -13,6 +13,13 @@ const statusLabel: Record<string, string> = {
   out_for_delivery: 'Out for delivery', delivered: 'Delivered', failed: 'Failed', cancelled: 'Cancelled',
 };
 
+const nextShipmentStatuses: Record<string, Array<'picked_up' | 'in_transit' | 'out_for_delivery' | 'delivered' | 'failed'>> = {
+  awaiting_pickup: ['picked_up', 'failed'],
+  picked_up: ['in_transit', 'failed'],
+  in_transit: ['out_for_delivery', 'failed'],
+  out_for_delivery: ['delivered', 'failed'],
+};
+
 export const LogisticsDashboard: React.FC<Props> = ({ user, onClose, onLogout, onDataChanged }) => {
   const [company, setCompany] = useState<LogisticsCompany | null>(null);
   const [agents, setAgents] = useState<DeliveryAgent[]>([]);
@@ -262,6 +269,7 @@ export const LogisticsDashboard: React.FC<Props> = ({ user, onClose, onLogout, o
 const ShipmentManagementCard: React.FC<{ shipment: LogisticsShipment; agents: DeliveryAgent[]; saving: boolean; onAssign: (agentId: string) => void; onUpdateStatus: (status: 'picked_up' | 'in_transit' | 'out_for_delivery' | 'delivered' | 'failed') => void }> = ({ shipment, agents, saving, onAssign, onUpdateStatus }) => {
   const [selectedAgentId, setSelectedAgentId] = useState(shipment.deliveryAgentId || '');
   const assignedAgent = agents.find(agent => agent.id === shipment.deliveryAgentId);
+  const nextStatuses = nextShipmentStatuses[shipment.status] || [];
   return <div className="bg-white border rounded-2xl p-4 space-y-3">
     <div className="flex flex-wrap justify-between gap-2"><div><p className="font-black text-slate-900">{shipment.trackingNumber}</p><p className="text-sm text-slate-500">Order: {shipment.orderId}</p></div><span className="rounded-full bg-pink-50 text-pink-700 px-3 py-1 text-xs font-bold">{statusLabel[shipment.status] || shipment.status}</span></div>
     <p className="text-sm text-slate-600">{shipment.recipientName} · {shipment.recipientPhone}</p>
@@ -271,7 +279,7 @@ const ShipmentManagementCard: React.FC<{ shipment: LogisticsShipment; agents: De
       <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2"><label className="block text-sm font-bold text-slate-800">Assigned Delivery Agent</label>{assignedAgent && <p className="text-xs text-slate-600">Current: {assignedAgent.fullName} · {assignedAgent.phone}</p>}
         <div className="flex flex-col sm:flex-row gap-2"><select value={selectedAgentId} onChange={event => setSelectedAgentId(event.target.value)} className="min-w-0 flex-1 border rounded-xl p-3 bg-white"><option value="">Unassign agent</option>{agents.filter(agent => agent.status === 'active' || agent.id === shipment.deliveryAgentId).map(agent => <option key={agent.id} value={agent.id}>{agent.fullName} · {agent.phone}</option>)}</select><button type="button" disabled={saving || selectedAgentId === (shipment.deliveryAgentId || '')} onClick={() => onAssign(selectedAgentId)} className="rounded-xl bg-[#0B172E] text-white px-4 py-3 font-bold disabled:opacity-50">Save Agent</button></div>
       </div>
-      <div className="flex flex-wrap gap-2">{(['picked_up','in_transit','out_for_delivery','delivered','failed'] as const).map(status => <button key={status} type="button" disabled={saving} onClick={() => onUpdateStatus(status)} className={`text-xs rounded-lg border px-2.5 py-2 disabled:opacity-50 ${shipment.status === status ? 'bg-emerald-800 text-white border-emerald-800' : status === 'delivered' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-200'}`}>{statusLabel[status]}</button>)}</div>
+      <div className="flex flex-wrap gap-2">{nextStatuses.map(status => <button key={status} type="button" disabled={saving} onClick={() => onUpdateStatus(status)} className={`text-xs rounded-lg border px-2.5 py-2 disabled:opacity-50 ${status === 'delivered' ? 'bg-emerald-600 text-white border-emerald-600' : status === 'failed' ? 'bg-red-50 text-red-700 border-red-200' : 'bg-white text-slate-700 border-slate-200'}`}>{statusLabel[status]}</button>)}</div>
     </>}
     {shipment.trackingTimeline?.length > 0 && <div className="border-t pt-3 space-y-2"><p className="text-xs font-black text-slate-700">Tracking history</p>{shipment.trackingTimeline.map((step,index) => <div key={index} className="text-xs"><p className="font-bold text-slate-800">{step.title} <span className="font-normal text-slate-400">{step.date}</span></p><p className="text-slate-500">{step.description}</p></div>)}</div>}
   </div>;
