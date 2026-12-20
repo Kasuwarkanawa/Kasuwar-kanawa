@@ -1619,8 +1619,9 @@ async function dispatch(req: Request, origin: string | null) {
     if(["cancelled","rejected"].includes(linkedOrder.status))fail("Cancelled or rejected orders cannot be delivered or paid out.",409);
     const orderStatusMap:Record<string,string>={picked_up:"picked_up",in_transit:"in_transit",out_for_delivery:"out_for_delivery",delivered:"delivered",failed:"failed"};
     const now=new Date().toISOString(),label=shipmentStatusLabels[b.status];
-    const {data:updated,error:updateError}=await db.from("LogisticsShipment").update({status:b.status,pickupAt:b.status==="picked_up"?(shipment.pickupAt??now):shipment.pickupAt,deliveredAt:b.status==="delivered"?now:shipment.deliveredAt,deliveryNotes:b.notes??shipment.deliveryNotes,updatedAt:now}).eq("id",id).select("*").single();
+    const {data:updated,error:updateError}=await db.from("LogisticsShipment").update({status:b.status,pickupAt:b.status==="picked_up"?(shipment.pickupAt??now):shipment.pickupAt,deliveredAt:b.status==="delivered"?now:shipment.deliveredAt,deliveryNotes:b.notes??shipment.deliveryNotes,updatedAt:now}).eq("id",id).eq("status",shipment.status).select("*").maybeSingle();
     if(updateError)throw updateError;
+    if(!updated)fail("Shipment status changed in another request. Refresh the shipment and try again.",409);
     const {data:steps,error:stepsError}=await db.from("LogisticsShipmentTrackingStep").select("sortOrder").eq("shipmentId",id).order("sortOrder",{ascending:false}).limit(1);
     if(stepsError)throw stepsError;
     const description=b.notes?.trim()||label;
