@@ -607,7 +607,9 @@ async function dispatch(req: Request, origin: string | null) {
     const current=(rows??[]).find((row:any)=>["active","grace","pending_payment","pending_approval"].includes(row.status))??(rows??[])[0]??null;
     if(current?.status==="active" && current.expiresAt) {
       const days=Math.ceil((new Date(current.expiresAt).getTime()-Date.now())/86400000);
-      for(const threshold of [7,3,1]) if(days<=threshold && days>=0) await notifySubscriptionSeller(auth.user.id,"subscription_expiry","Subscription ending soon",`WARNING: Your seller subscription expires in ${days} day(s). If you do not renew, it will enter a 7-day grace period. If payment is not approved before that grace period ends, your seller selling access will be suspended and all listings hidden from buyers. Your saved products and account data will not be deleted.`,`subscription:${current.id}:expiry:${threshold}`,{subscriptionId:current.id,expiresAt:current.expiresAt});
+      const currentPlan=Array.isArray(current.plan)?current.plan[0]:current.plan;
+      const graceDays=Number(currentPlan?.graceDays??7);
+      for(const threshold of [7,3,1]) if(days<=threshold && days>=0) await notifySubscriptionSeller(auth.user.id,"subscription_expiry","Subscription ending soon",`WARNING: Your seller subscription expires in ${days} day(s). If you do not renew, it will enter a ${graceDays}-day grace period. If payment is not approved before that grace period ends, your seller selling access will be suspended and all listings hidden from buyers. Your saved products and account data will not be deleted.`,`subscription:${current.id}:expiry:${threshold}`,{subscriptionId:current.id,expiresAt:current.expiresAt,graceDays});
     }
     return reply({plans:plans??[],subscription:current,subscriptions:rows??[],notifications:notifications??[],paymentAccount:paymentAccount??null},200,origin);
   }
