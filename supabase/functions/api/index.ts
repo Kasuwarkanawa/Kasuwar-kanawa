@@ -832,45 +832,18 @@ async function dispatch(req: Request, origin: string | null) {
     return reply({user:safeUser(data)},200,origin);
   }
 
-  // Independent Special Offer campaign lifecycle.
+  // Special Offer campaign lifecycle is reconciled transactionally before reads.
   if(path==="/admin/special-offers" && method==="GET") {
     await requireRole(req,["SUPER_ADMIN"]);
-    const now=new Date().toISOString();
-    const {data:expired,error:expiredError}=await db.from("SpecialOfferCampaign").select("id,productIds").in("status",["active","scheduled"]).lte("endsAt",now);
-    if(expiredError)throw expiredError;
-    for(const c of expired??[]) {
-      await db.from("SpecialOfferCampaign").update({status:"ended",endedAt:now,updatedAt:now}).eq("id",c.id);
-      for(const pid of c.productIds??[]) {
-        const {data:other,error}=await db.from("SpecialOfferCampaign").select("id").neq("id",c.id).eq("status","active").contains("productIds",[pid]).gt("endsAt",now).limit(1);
-        if(error)throw error;if(!other?.length)await db.from("Product").update({isSpecialOffer:false,updatedAt:now}).eq("id",pid);
-      }
-    }
-    const {data:due,error:dueError}=await db.from("SpecialOfferCampaign").select("id,productIds").eq("status","scheduled").lte("startsAt",now).gt("endsAt",now);
-    if(dueError)throw dueError;
-    for(const c of due??[]) {
-      await db.from("SpecialOfferCampaign").update({status:"active",startedAt:now,updatedAt:now}).eq("id",c.id);
-      for(const pid of c.productIds??[])await db.from("Product").update({isSpecialOffer:true,updatedAt:now}).eq("id",pid);
-    }
+    const {error:processError}=await db.rpc("process_special_offer_campaigns");
+    if(processError)throw processError;
     const {data,error}=await db.from("SpecialOfferCampaign").select("*").order("createdAt",{ascending:false}).limit(200);
     if(error)throw error;return reply(data??[],200,origin);
   }
   if(path==="/special-offers" && method==="GET") {
+    const {error:processError}=await db.rpc("process_special_offer_campaigns");
+    if(processError)throw processError;
     const now=new Date().toISOString();
-    const {data:due,error:dueError}=await db.from("SpecialOfferCampaign").select("id,productIds").eq("status","scheduled").lte("startsAt",now).gt("endsAt",now);
-    if(dueError)throw dueError;
-    for(const c of due??[]) {
-      await db.from("SpecialOfferCampaign").update({status:"active",startedAt:now,updatedAt:now}).eq("id",c.id);
-      for(const pid of c.productIds??[])await db.from("Product").update({isSpecialOffer:true,updatedAt:now}).eq("id",pid);
-    }
-    const {data:expired,error:expiredError}=await db.from("SpecialOfferCampaign").select("id,productIds").in("status",["active","scheduled"]).lte("endsAt",now);
-    if(expiredError)throw expiredError;
-    for(const c of expired??[]) {
-      await db.from("SpecialOfferCampaign").update({status:"ended",endedAt:now,updatedAt:now}).eq("id",c.id);
-      for(const pid of c.productIds??[]) {
-        const {data:other,error}=await db.from("SpecialOfferCampaign").select("id").neq("id",c.id).eq("status","active").contains("productIds",[pid]).gt("endsAt",now).limit(1);
-        if(error)throw error;if(!other?.length)await db.from("Product").update({isSpecialOffer:false,updatedAt:now}).eq("id",pid);
-      }
-    }
     const {data,error}=await db.from("SpecialOfferCampaign").select("*").eq("status","active").lte("startsAt",now).gt("endsAt",now).order("createdAt",{ascending:false}).limit(30);
     if(error)throw error;
     const ids=[...new Set((data??[]).flatMap((c:any)=>c.productIds??[]))];
@@ -889,36 +862,33 @@ async function dispatch(req: Request, origin: string | null) {
     const {data,error}=await db.from("SpecialOfferCampaign").insert(row).select("*").single();
     if(error)throw error;await recordUserActivity(auth.user.id,"SPECIAL_OFFER_CREATED","Created a Special Offer campaign",{campaignId:data.id,title:data.title,productCount:data.productIds.length});return reply(data,201,origin);
   }
-  const specialOfferMatch=path.match(/^\/admin\/special-offers\/([^/]+)$/);
+  const specialOfferMatch=path.match(new RegExp("^/admin/special-offers/([^/]+)$"));
   if(specialOfferMatch && method==="PATCH") {
     const auth=await requireRole(req,["SUPER_ADMIN"]),id=decodeURIComponent(specialOfferMatch[1]);
     const b=z.object({action:z.enum(["edit","approve","reject","start","end"]),title:z.string().trim().min(3).max(140).optional(),description:z.string().max(5000).optional(),bannerImage:z.string().trim().url().max(1000).optional().or(z.literal("")),productIds:z.array(z.string().min(1)).min(1).max(50).optional(),startsAt:z.string().datetime().optional(),endsAt:z.string().datetime().optional(),adminNotes:z.string().max(1000).optional()}).strict().parse(await bodyJson(req));
+    if(b.action!=="edit") {
+      const {data,error}=await db.rpc("transition_special_offer_campaign",{p_campaign_id:id,p_action:b.action,p_admin_id:auth.user.id,p_admin_notes:b.adminNotes??null});
+      if(error){if(["22023","P0001","P0002","23505"].includes(error.code))fail(error.message,409);throw error;}
+      if(!data)fail("Special Offer campaign changed before this action. Refresh and try again.",409);
+      await recordUserActivity(auth.user.id,"SPECIAL_OFFER_UPDATED",`Special Offer campaign action: ${b.action}`,{campaignId:id,status:data.status});
+      return reply(data,200,origin);
+    }
     const {data:c,error:readError}=await db.from("SpecialOfferCampaign").select("*").eq("id",id).maybeSingle();
     if(readError)throw readError;if(!c)fail("Special Offer campaign not found.",404);
-    const now=new Date().toISOString();let patch:any={updatedAt:now};
-    if(b.action==="edit") {
-      if(["active","ended"].includes(c.status))fail("End an active offer before editing it.",409);
-      const start=b.startsAt??c.startsAt,end=b.endsAt??c.endsAt;if(new Date(end)<=new Date(start))fail("Offer end date must be after its start date.",400);
-      if(b.productIds) {const {data:ps,error}=await db.from("Product").select("id,approvalStatus").in("id",b.productIds);if(error)throw error;if((ps??[]).length!==new Set(b.productIds).size||(ps??[]).some((p:any)=>p.approvalStatus!=="APPROVED"))fail("Select existing approved products only.",400);}
-      patch={...patch,title:b.title??c.title,description:b.description??c.description,bannerImage:b.bannerImage===undefined?c.bannerImage:(b.bannerImage||null),productIds:b.productIds??c.productIds,startsAt:start,endsAt:end,status:"pending_approval"};
-    } else if(b.action==="approve") {
-      if(c.status!=="pending_approval")fail("Only offers awaiting approval can be approved.",409);
-      patch={...patch,status:new Date(c.startsAt)>new Date(now)?"scheduled":"approved",approvedBy:auth.user.id,approvedAt:now,adminNotes:b.adminNotes??null};
-    } else if(b.action==="reject") {
-      if(c.status!=="pending_approval")fail("Only offers awaiting approval can be rejected.",409);
-      patch={...patch,status:"rejected",approvedBy:auth.user.id,approvedAt:now,adminNotes:b.adminNotes??"Rejected by administrator"};
-    } else if(b.action==="start") {
-      if(!["approved","scheduled"].includes(c.status))fail("Approve this offer before starting it.",409);
-      if(new Date(c.endsAt)<=new Date(now))fail("This offer has passed its end date.",409);
-      if(new Date(c.startsAt)>new Date(now))patch={...patch,status:"scheduled"};
-      else {patch={...patch,status:"active",startedAt:now};for(const pid of c.productIds??[])await db.from("Product").update({isSpecialOffer:true,updatedAt:now}).eq("id",pid);}
-    } else if(b.action==="end") {
-      if(!["active","scheduled","approved"].includes(c.status))fail("This offer cannot be ended from its current status.",409);
-      patch={...patch,status:"ended",endedAt:now};
-      for(const pid of c.productIds??[]) {const {data:other,error}=await db.from("SpecialOfferCampaign").select("id").neq("id",id).eq("status","active").contains("productIds",[pid]).gt("endsAt",now).limit(1);if(error)throw error;if(!other?.length)await db.from("Product").update({isSpecialOffer:false,updatedAt:now}).eq("id",pid);}
+    if(["active","ended"].includes(c.status))fail("End an active offer before editing it.",409);
+    const start=b.startsAt??c.startsAt,end=b.endsAt??c.endsAt;
+    if(new Date(end)<=new Date(start))fail("Offer end date must be after its start date.",400);
+    if(b.productIds) {
+      const {data:ps,error}=await db.from("Product").select("id,approvalStatus").in("id",b.productIds);
+      if(error)throw error;
+      if((ps??[]).length!==new Set(b.productIds).size||(ps??[]).some((p:any)=>p.approvalStatus!=="APPROVED"))fail("Select existing approved products only.",400);
     }
-    const {data,error}=await db.from("SpecialOfferCampaign").update(patch).eq("id",id).select("*").single();
-    if(error)throw error;await recordUserActivity(auth.user.id,"SPECIAL_OFFER_UPDATED",`Special Offer campaign action: ${b.action}`,{campaignId:id,status:data.status});return reply(data,200,origin);
+    const now=new Date().toISOString();
+    const patch={title:b.title??c.title,description:b.description??c.description,bannerImage:b.bannerImage===undefined?c.bannerImage:(b.bannerImage||null),productIds:b.productIds??c.productIds,startsAt:start,endsAt:end,status:"pending_approval",approvedBy:null,approvedAt:null,adminNotes:null,updatedAt:now};
+    const {data,error}=await db.from("SpecialOfferCampaign").update(patch).eq("id",id).eq("updatedAt",c.updatedAt).in("status",["draft","pending_approval","approved","scheduled","rejected"]).select("*").maybeSingle();
+    if(error)throw error;if(!data)fail("Campaign changed while you were editing it. Refresh and review the latest version.",409);
+    await recordUserActivity(auth.user.id,"SPECIAL_OFFER_UPDATED","Special Offer campaign edited and resubmitted",{campaignId:id,status:data.status});
+    return reply(data,200,origin);
   }
 
   if(path==="/admin/products/pending" && method==="GET") {
