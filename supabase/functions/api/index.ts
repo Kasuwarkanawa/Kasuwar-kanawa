@@ -73,6 +73,29 @@ function clearSessionCookie() {
 async function bodyJson(req: Request) {
   try { return await req.json(); } catch { return fail("A valid JSON request body is required.", 400); }
 }
+async function readBodyLimited(req: Request, maxBytes: number) {
+  const reader = req.body?.getReader();
+  if (!reader) fail("An image file is required.", 400);
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      fail("Image must be 5MB or smaller.", 413);
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return bytes;
+}
 function safeUser(user: Record<string, any>) {
   const { passwordHash: _secret, role, status, ...safe } = user;
   return { ...safe, status: String(status).toLowerCase(), accountType: role === "BUYER" ? "buyer" : role === "SELLER" ? "seller" : role === "LOGISTICS" ? "logistics" : "admin" };
@@ -471,8 +494,8 @@ async function dispatch(req: Request, origin: string | null) {
     const contentType=(req.headers.get("content-type")??"").split(";")[0].trim().toLowerCase();
     const allowed=["image/jpeg","image/png","image/webp"];
     if(!allowed.includes(contentType))fail("Upload a JPG, PNG or WebP image.",415);
-    const bytes=new Uint8Array(await req.arrayBuffer());
-    if(bytes.length<12 || bytes.length>5*1024*1024)fail("Image must be between 12 bytes and 5MB.",413);
+    const bytes=await readBodyLimited(req,5*1024*1024);
+    if(bytes.length<12)fail("Image must be between 12 bytes and 5MB.",413);
     const starts=(signature:number[])=>signature.every((value,index)=>bytes[index]===value);
     const valid=contentType==="image/jpeg"?starts([255,216,255]):contentType==="image/png"?starts([137,80,78,71,13,10,26,10]):new TextDecoder().decode(bytes.slice(0,4))==="RIFF" && new TextDecoder().decode(bytes.slice(8,12))==="WEBP";
     if(!valid)fail("File content does not match its selected image type.",400);
