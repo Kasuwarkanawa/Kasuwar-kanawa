@@ -402,9 +402,9 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
       setShowAddProductModal(false);
       setEditingProduct(null);
       triggerRefresh();
-      alert('Product saved. It is now awaiting Admin approval before appearing in the public store.');
+      setSellerFeedback({ type: 'success', message: 'Product saved. It is now awaiting Admin approval before appearing in the public store.' });
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Unable to save product. Please try again.');
+      setSellerFeedback({ type: 'error', message: error instanceof Error ? error.message : 'Unable to save product. Please try again.' });
     }
   };
 
