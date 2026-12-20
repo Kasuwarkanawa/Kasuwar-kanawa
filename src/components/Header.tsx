@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { User } from '../types';
 import { UserAvatar } from './UserAvatar';
+import { NotificationCenter } from './NotificationCenter';
 
 interface HeaderProps {
   searchQuery: string;
@@ -106,6 +107,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
               <button type="button" onClick={() => onOpenAuth('register')} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#06381C] px-3 text-xs font-extrabold text-white hover:bg-[#075b31] sm:px-4 sm:text-sm"><UserPlus className="h-4 w-4" /><span className="hidden sm:inline">Sign up</span></button>
             </div>}
           </div>
+          {currentUser && <NotificationCenter user={currentUser} />}
           <button type="button" onClick={onOpenCart} aria-label={`Open cart, ${cartCount} items`} className="relative flex min-h-10 items-center gap-1.5 rounded-lg border border-[#06381C]/15 px-2.5 text-[#06381C] transition hover:border-emerald-300 hover:bg-emerald-50 sm:px-3">
             <ShoppingCart className="h-5 w-5" /><span className="hidden text-xs font-bold sm:inline">Cart</span><span className="hidden text-[11px] font-semibold text-slate-500 lg:inline">₦{cartTotal.toLocaleString("en-NG")}</span>
             {cartCount > 0 && <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#f68b1e] px-1 text-[10px] font-black text-white">{cartCount}</span>}
