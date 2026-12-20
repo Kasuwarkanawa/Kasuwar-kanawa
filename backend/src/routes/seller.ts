@@ -93,11 +93,16 @@ sellerRouter.patch('/products/:id', async (req, res, next) => {
     const subcategoryId = body.subcategoryId !== undefined ? body.subcategoryId : existing.subcategoryId;
     const taxonomyError = await validateProductTaxonomy(categoryId, subcategoryId);
     if (taxonomyError) return res.status(400).json({ error: taxonomyError });
-    const updated = await prisma.product.update({
-      where: { id: existing.id },
+    const updateResult = await prisma.product.updateMany({
+      where: { id: req.params.id, sellerId: req.authUser!.id },
       data: { ...body, categoryId, subcategoryId, ...(body.images ? { images: body.images } : {}), ...(body.colors ? { colors: body.colors } : {}), ...(body.sizes ? { sizes: body.sizes } : {}), ...(body.variations ? { variations: body.variations as Prisma.InputJsonValue } : {}), approvalStatus: 'PENDING_APPROVAL' },
+    });
+    if (updateResult.count === 0) return res.status(404).json({ error: 'Product not found.' });
+    const updated = await prisma.product.findFirst({
+      where: { id: req.params.id, sellerId: req.authUser!.id },
       include: productInclude,
     });
+    if (!updated) return res.status(404).json({ error: 'Product not found.' });
     return res.json(serializeProduct(updated));
   } catch (error) { return next(error); }
 });
