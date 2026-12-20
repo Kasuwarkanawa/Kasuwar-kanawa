@@ -14,7 +14,7 @@ const productSchema = z.object({
   image: z.string().trim().min(1).max(1000), images: z.array(z.string().max(1000)).max(20).optional(),
   colors: z.array(z.string().max(80)).max(50).optional(), sizes: z.array(z.string().max(80)).max(50).optional(), variations: z.array(z.object({ name: z.string().trim().min(1).max(120), options: z.array(z.string().trim().min(1).max(120)).max(50) }).strict()).max(100).optional(),
   badge: z.string().max(80).nullable().optional(), stockQuantity: z.number().int().min(0).max(100000).optional(),
-  isFlashSale: z.boolean().optional(), isPopular: z.boolean().optional(), isNew: z.boolean().optional(), isSpecialOffer: z.boolean().optional(), description: z.string().max(10000).optional(),
+  description: z.string().max(10000).optional(),
 }).strict();
 const productInclude = { reviews: { select: { rating: true } }, subcategoryRef: { select: { id: true, name: true, categoryId: true } } } as const;
 
@@ -77,8 +77,8 @@ sellerRouter.post('/products', async (req, res, next) => {
       name: body.name, category: body.category, categoryId, subcategoryId, price: body.price, originalPrice: body.originalPrice ?? 0,
       discountPercentage: body.discountPercentage ?? 0, image: body.image, images: body.images ?? [],
       colors: body.colors ?? [], sizes: body.sizes ?? [], variations: (body.variations ?? []) as Prisma.InputJsonValue, badge: body.badge,
-      stockQuantity: body.stockQuantity, isFlashSale: body.isFlashSale ?? false, isPopular: body.isPopular ?? false,
-      isNew: body.isNew ?? false, isSpecialOffer: body.isSpecialOffer ?? false, description: body.description ?? '',
+      stockQuantity: body.stockQuantity, isFlashSale: false, isPopular: false,
+      isNew: true, isSpecialOffer: false, description: body.description ?? '',
       sellerId: req.authUser!.id, approvalStatus: 'PENDING_APPROVAL',
     }, include: productInclude });
     return res.status(201).json(serializeProduct(product));

@@ -497,14 +497,14 @@ async function dispatch(req: Request, origin: string | null) {
     }).strict().parse(await bodyJson(req));
     const now=new Date().toISOString();
     const {data:category}=await db.from("Category").select("id").eq("name",s.category).maybeSingle();
-    const row={id:crypto.randomUUID(),...s,categoryId:category?.id??null,originalPrice:s.originalPrice??0,discountPercentage:s.discountPercentage??0,images:s.images??[],colors:s.colors??[],sizes:s.sizes??[],variations:s.variations??[],isFlashSale:s.isFlashSale??false,isPopular:s.isPopular??false,isNew:true,isSpecialOffer:s.isSpecialOffer??false,description:s.description??"",sellerId:auth.user.id,approvalStatus:"PENDING_APPROVAL",createdAt:now,updatedAt:now};
+    const row={id:crypto.randomUUID(),...s,categoryId:category?.id??null,originalPrice:s.originalPrice??0,discountPercentage:s.discountPercentage??0,images:s.images??[],colors:s.colors??[],sizes:s.sizes??[],variations:s.variations??[],isFlashSale:false,isPopular:false,isNew:true,isSpecialOffer:false,description:s.description??"",sellerId:auth.user.id,approvalStatus:"PENDING_APPROVAL",createdAt:now,updatedAt:now};
     const {data,error}=await db.from("Product").insert(row).select("*").single(); if(error) throw error;
     await recordUserActivity(auth.user.id,"SELLER_PRODUCT_CREATED","Submitted a new product for Admin approval",{productId:data.id,name:data.name});
     return reply(serializeProduct(data),201,origin);
   }
   if(sellerProductMatch && method==="PATCH") {
     const auth=await requireRole(req,["SELLER"]); const id=decodeURIComponent(sellerProductMatch[1]);
-    const input=await bodyJson(req); const allowed=["name","category","price","originalPrice","discountPercentage","image","images","colors","sizes","variations","badge","stockQuantity","isFlashSale","isPopular","isNew","isSpecialOffer","description"];
+    const input=await bodyJson(req); const allowed=["name","category","price","originalPrice","discountPercentage","image","images","colors","sizes","variations","badge","stockQuantity","description"];
     const update:any={}; for(const k of allowed) if(Object.prototype.hasOwnProperty.call(input,k)) update[k]=input[k];
     if(!Object.keys(update).length) fail("At least one product field is required.",400);
     if(update.category){const {data:category}=await db.from("Category").select("id").eq("name",update.category).maybeSingle();update.categoryId=category?.id??null;}
