@@ -79,6 +79,8 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
   const [reportingOrder, setReportingOrder] = useState<Order | null>(null);
   const [rejectingOrder, setRejectingOrder] = useState<Order | null>(null);
   const [sellerOperationModal, setSellerOperationModal] = useState<{ mode: 'fulfillment' | 'dispatch'; orderId: string } | null>(null);
+  const [pendingProductDelete, setPendingProductDelete] = useState<string | null>(null);
+  const [sellerFeedback, setSellerFeedback] = useState<{ type: 'success' | 'error' | 'info'; message: string } | null>(null);
   const [sellerRejectionReason, setSellerRejectionReason] = useState('Item is temporarily out of stock in our Kano store.');
 
   // Add / Edit Product Form State
@@ -400,9 +402,9 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
       setShowAddProductModal(false);
       setEditingProduct(null);
       triggerRefresh();
-      alert('Product saved. It is now awaiting Admin approval before appearing in the public store.');
+      setSellerFeedback({ type: 'success', message: 'Product saved. It is now awaiting Admin approval before appearing in the public store.' });
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Unable to save product. Please try again.');
+      setSellerFeedback({ type: 'error', message: error instanceof Error ? error.message : 'Unable to save product. Please try again.' });
     }
   };
 
@@ -443,13 +445,19 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
     setShowAddProductModal(true);
   };
 
-  const handleDeleteProduct = async (productId: string) => {
-    if (!window.confirm('Are you sure you want to delete this product? This action cannot be undone.')) return;
+  const handleDeleteProduct = (productId: string) => {
+    setPendingProductDelete(productId);
+  };
+
+  const handleConfirmDeleteProduct = async () => {
+    if (!pendingProductDelete) return;
     try {
-      await marketplaceApi.sellerProducts.remove(productId);
+      await marketplaceApi.sellerProducts.remove(pendingProductDelete);
+      setPendingProductDelete(null);
+      setSellerFeedback({ type: 'success', message: 'Product deleted successfully.' });
       triggerRefresh();
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Unable to delete product. Please try again.');
+      setSellerFeedback({ type: 'error', message: error instanceof Error ? error.message : 'Unable to delete product. Please try again.' });
     }
   };
 
@@ -459,7 +467,7 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
       await marketplaceApi.orders.sellerStatus(orderId, 'processing');
       triggerRefresh();
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Unable to accept this order.');
+      setSellerFeedback({ type: 'error', message: error instanceof Error ? error.message : 'Unable to accept this order.' });
     }
   };
 
@@ -472,7 +480,7 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
   };
 
   const handleDeliverOrder = (_orderId: string) => {
-    alert('Delivery completion is confirmed by the Admin after the logistics provider reports delivery.');
+    setSellerFeedback({ type: 'info', message: 'Delivery completion is confirmed by the Admin after the logistics provider reports delivery.' });
   };
 
   const handleOpenSellerReject = (ord: Order) => {
@@ -488,7 +496,7 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
       setRejectingOrder(null);
       triggerRefresh();
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Unable to reject this order.');
+      setSellerFeedback({ type: 'error', message: error instanceof Error ? error.message : 'Unable to reject this order.' });
     }
   };
 
@@ -505,15 +513,33 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
       });
       setReportingOrder(null);
       setReportDetails('');
-      alert('Buyer report submitted successfully to Super Admin for verification.');
+      setSellerFeedback({ type: 'success', message: 'Buyer report submitted successfully to Super Admin for verification.' });
       triggerRefresh();
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Unable to submit buyer report.');
+      setSellerFeedback({ type: 'error', message: error instanceof Error ? error.message : 'Unable to submit buyer report.' });
     }
   };
 
   return (
     <div className="kk-seller-dashboard fixed inset-0 z-50 overflow-hidden bg-[#062d21]">
+      {sellerFeedback && (
+        <div role="status" aria-live="polite" className={"fixed right-4 top-4 z-[130] flex max-w-md items-start gap-3 rounded-2xl border p-4 text-sm font-semibold shadow-2xl " + (sellerFeedback.type === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-900" : sellerFeedback.type === "error" ? "border-red-200 bg-red-50 text-red-900" : "border-blue-200 bg-blue-50 text-blue-900")}>
+          <span className="flex-1">{sellerFeedback.message}</span>
+          <button type="button" onClick={() => setSellerFeedback(null)} aria-label="Dismiss notification" className="rounded-lg p-1 hover:bg-black/5"><X className="h-4 w-4" /></button>
+        </div>
+      )}
+      {pendingProductDelete && (
+        <div className="fixed inset-0 z-[125] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm">
+          <section role="alertdialog" aria-modal="true" aria-labelledby="seller-delete-title" aria-describedby="seller-delete-description" className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-2xl">
+            <div className="mb-3 flex items-center gap-2 text-red-700"><AlertTriangle className="h-5 w-5" /><h3 id="seller-delete-title" className="font-black">Delete product?</h3></div>
+            <p id="seller-delete-description" className="text-sm leading-6 text-slate-600">This product will be removed from your seller catalogue. This action cannot be undone.</p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button type="button" onClick={() => setPendingProductDelete(null)} className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50">Cancel</button>
+              <button type="button" onClick={handleConfirmDeleteProduct} className="rounded-xl bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-700">Delete product</button>
+            </div>
+          </section>
+        </div>
+      )}
       <div className="relative mx-auto flex h-[100dvh] w-full max-w-[1500px] flex-col overflow-hidden bg-[#0A4A26] text-white shadow-2xl sm:my-3 sm:h-[calc(100dvh-24px)] sm:rounded-[28px]">
         {showSellerWelcome && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
@@ -2005,7 +2031,7 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
                     setCurrentSeller(result.user as User);
                     triggerRefresh();
                   } catch (error) {
-                    alert(error instanceof Error ? error.message : 'Unable to update store profile image.');
+                    setSellerFeedback({ type: 'error', message: error instanceof Error ? error.message : 'Unable to update store profile image.' });
                   }
                 }}
                 name={currentSeller.businessName || currentSeller.fullName}
