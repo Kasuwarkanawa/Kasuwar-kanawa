@@ -53,7 +53,6 @@ import { CODSettlementPanel } from './CODSettlementPanel';
 import { TransferPayoutPanel } from './TransferPayoutPanel';
 import { SubscriptionCenter } from './SubscriptionCenter';
 import { SpecialOffersDashboard } from './SpecialOffersDashboard';
-import { SUPABASE_PUBLIC_KEY } from '../utils/apiConfig';
 import {
   User,
   Product,
@@ -308,38 +307,12 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
   const handleProductGalleryUpload = async (file?: File) => {
     if (!file) return;
     setProductImageUploadError('');
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      setProductImageUploadError('Please choose a JPG, PNG or WebP image.');
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      setProductImageUploadError('Image must be 5MB or smaller.');
-      return;
-    }
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) { setProductImageUploadError('Please choose a JPG, PNG or WebP image.'); return; }
+    if (file.size > 5 * 1024 * 1024) { setProductImageUploadError('Image must be 5MB or smaller.'); return; }
     setIsUploadingProductImage(true);
-    try {
-      const extension = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-      const fileName = `${crypto.randomUUID()}.${extension}`;
-      const response = await fetch(`https://efirbpzfimzmpchsovbz.supabase.co/storage/v1/object/product-images/${fileName}`, {
-        method: 'POST',
-        headers: {
-          apikey: SUPABASE_PUBLIC_KEY,
-          Authorization: `Bearer ${SUPABASE_PUBLIC_KEY}`,
-          'Content-Type': file.type,
-          'x-upsert': 'false',
-        },
-        body: file,
-      });
-      if (!response.ok) {
-        const detail = await response.json().catch(() => ({}));
-        throw new Error(detail.message || detail.error || `Upload failed (${response.status}).`);
-      }
-      setProdImage(`https://efirbpzfimzmpchsovbz.supabase.co/storage/v1/object/public/product-images/${fileName}`);
-    } catch (error) {
-      setProductImageUploadError(error instanceof Error ? error.message : 'Could not upload image. Please try again.');
-    } finally {
-      setIsUploadingProductImage(false);
-    }
+    try { const { url } = await marketplaceApi.media.upload('product-image', file); setProdImage(url); }
+    catch (error) { setProductImageUploadError(error instanceof Error ? error.message : 'Could not upload image. Please try again.'); }
+    finally { setIsUploadingProductImage(false); }
   };
 
   // Category Management Modals
@@ -356,38 +329,12 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
   const handleCategoryImageUpload = async (file?: File) => {
     if (!file) return;
     setCategoryImageUploadError('');
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      setCategoryImageUploadError('Choose a JPG, PNG or WebP image.');
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      setCategoryImageUploadError('Image must be 5MB or smaller.');
-      return;
-    }
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) { setCategoryImageUploadError('Choose a JPG, PNG or WebP image.'); return; }
+    if (file.size > 5 * 1024 * 1024) { setCategoryImageUploadError('Image must be 5MB or smaller.'); return; }
     setIsUploadingCategoryImage(true);
-    try {
-      const extension = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-      const fileName = `${crypto.randomUUID()}.${extension}`;
-      const response = await fetch(`https://efirbpzfimzmpchsovbz.supabase.co/storage/v1/object/product-images/${fileName}`, {
-        method: 'POST',
-        headers: {
-          apikey: SUPABASE_PUBLIC_KEY,
-          Authorization: `Bearer ${SUPABASE_PUBLIC_KEY}`,
-          'Content-Type': file.type,
-          'x-upsert': 'false',
-        },
-        body: file,
-      });
-      if (!response.ok) {
-        const detail = await response.json().catch(() => ({}));
-        throw new Error(detail.message || detail.error || `Upload failed (${response.status}).`);
-      }
-      setCatImage(`https://efirbpzfimzmpchsovbz.supabase.co/storage/v1/object/public/product-images/${fileName}`);
-    } catch (error) {
-      setCategoryImageUploadError(error instanceof Error ? error.message : 'Could not upload category image.');
-    } finally {
-      setIsUploadingCategoryImage(false);
-    }
+    try { const { url } = await marketplaceApi.media.upload('category-image', file); setCatImage(url); }
+    catch (error) { setCategoryImageUploadError(error instanceof Error ? error.message : 'Could not upload category image.'); }
+    finally { setIsUploadingCategoryImage(false); }
   };
 
   // Flash Sale States
@@ -439,11 +386,8 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
   const uploadAdminContentImage = async (file: File): Promise<string> => {
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error('Choose a JPG, PNG or WebP image.');
     if (file.size > 5 * 1024 * 1024) throw new Error('Image must be 5MB or smaller.');
-    const extension = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-    const fileName = `${crypto.randomUUID()}.${extension}`;
-    const response = await fetch(`https://efirbpzfimzmpchsovbz.supabase.co/storage/v1/object/product-images/${fileName}`, { method: 'POST', headers: { apikey: SUPABASE_PUBLIC_KEY, Authorization: `Bearer ${SUPABASE_PUBLIC_KEY}`, 'Content-Type': file.type, 'x-upsert': 'false' }, body: file });
-    if (!response.ok) { const detail = await response.json().catch(() => ({})); throw new Error(detail.message || detail.error || `Upload failed (${response.status}).`); }
-    return `https://efirbpzfimzmpchsovbz.supabase.co/storage/v1/object/public/product-images/${fileName}`;
+    const { url } = await marketplaceApi.media.upload('content-image', file);
+    return url;
   };
   const handleAdImageUpload = async (file?: File) => {
     if (!file) return; setAdImageUploadError(''); setIsUploadingAdImage(true);
