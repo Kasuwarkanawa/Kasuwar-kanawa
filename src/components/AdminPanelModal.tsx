@@ -1418,30 +1418,6 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
               </div>
             </div>
 
-            {/* Dashboard Summary Preview: keep key figures visible before the navigation grid */}
-            {activeTab === 'dashboard' && (
-              <div className="bg-white px-3 sm:px-4 pt-3">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {[
-                    { label: 'Users', value: allUsers.length, tab: 'users' },
-                    { label: 'Buyers', value: totalBuyers, tab: 'buyers' },
-                    { label: 'Sellers', value: totalSellers, tab: 'sellers' },
-                    { label: 'Orders', value: totalOrders, tab: 'orders' },
-                  ].map((item) => (
-                    <button
-                      key={item.tab}
-                      type="button"
-                      onClick={() => setActiveTab(item.tab as any)}
-                      className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-left hover:border-[#E6007E] transition-colors"
-                    >
-                      <p className="text-[11px] font-bold text-slate-500">{item.label}</p>
-                      <p className="text-xl font-black text-[#0B172E]">{item.value}</p>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
             {/* Main menu: show only navigation buttons until a section is selected. */}
             {activeTab === 'menu' && (
             <div className="flex flex-1 items-start overflow-y-auto overscroll-contain bg-[radial-gradient(circle_at_top_right,_rgba(226,194,116,.16),_transparent_32%),#f5f8f4] p-4 [touch-action:pan-y] sm:p-7">
@@ -1537,6 +1513,15 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
+                        onClick={() => setRefreshKey((value) => value + 1)}
+                        aria-label="Refresh dashboard data"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/20"
+                      >
+                        <RefreshCw className="h-3.5 w-3.5" />
+                        <span>Refresh Data</span>
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => setActiveTab('payments')}
                         className="px-3 py-1.5 bg-[#E6007E] hover:bg-pink-700 text-white rounded-xl text-xs font-black shadow-xs cursor-pointer flex items-center gap-1.5"
                       >
@@ -1549,7 +1534,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                   {/* 8 Statistics Cards (Phase 8 Section 2 Specification) */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                     {/* 1. Total Buyers */}
-                    <div
+                    <button type="button"
                       onClick={() => setActiveTab('buyers')}
                       className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-[#E6007E] transition-all cursor-pointer"
                     >
@@ -1559,10 +1544,10 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       </div>
                       <div className="text-2xl font-black text-[#0B172E]">{totalBuyers}</div>
                       <p className="text-[10px] text-slate-400 mt-0.5">Registered Customers</p>
-                    </div>
+                    </button>
 
                     {/* 2. Total Sellers */}
-                    <div
+                    <button type="button"
                       onClick={() => setActiveTab('sellers')}
                       className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-emerald-500 transition-all cursor-pointer"
                     >
@@ -1572,10 +1557,10 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       </div>
                       <div className="text-2xl font-black text-[#0B172E]">{totalSellers}</div>
                       <p className="text-[10px] text-slate-400 mt-0.5">Approved Merchants</p>
-                    </div>
+                    </button>
 
                     {/* 3. Total Products */}
-                    <div
+                    <button type="button"
                       onClick={() => setActiveTab('products')}
                       className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-blue-500 transition-all cursor-pointer"
                     >
@@ -1585,10 +1570,10 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       </div>
                       <div className="text-2xl font-black text-[#0B172E]">{totalProducts}</div>
                       <p className="text-[10px] text-slate-400 mt-0.5">Listed Marketplace Items</p>
-                    </div>
+                    </button>
 
                     {/* 4. Total Orders */}
-                    <div
+                    <button type="button"
                       onClick={() => setActiveTab('orders')}
                       className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-purple-500 transition-all cursor-pointer"
                     >
@@ -1598,10 +1583,10 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       </div>
                       <div className="text-2xl font-black text-[#0B172E]">{totalOrders}</div>
                       <p className="text-[10px] text-slate-400 mt-0.5">All Time Placed</p>
-                    </div>
+                    </button>
 
                     {/* 5. Total Paid Orders */}
-                    <div
+                    <button type="button"
                       onClick={() => setActiveTab('orders')}
                       className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-emerald-500 transition-all cursor-pointer"
                     >
@@ -1611,10 +1596,10 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       </div>
                       <div className="text-2xl font-black text-emerald-600">{totalPaidOrders}</div>
                       <p className="text-[10px] text-slate-400 mt-0.5">Verified & Settled</p>
-                    </div>
+                    </button>
 
                     {/* 6. Pending Payments */}
-                    <div
+                    <button type="button"
                       onClick={() => setActiveTab('payments')}
                       className="bg-white p-4 rounded-xl border border-amber-300 shadow-xs hover:border-amber-500 transition-all cursor-pointer bg-amber-50/20"
                     >
@@ -1624,10 +1609,10 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       </div>
                       <div className="text-2xl font-black text-amber-600">{pendingPayments.length}</div>
                       <p className="text-[10px] text-amber-600 font-bold mt-0.5">Needs Super Admin Action</p>
-                    </div>
+                    </button>
 
                     {/* 7. Delivered Orders */}
-                    <div
+                    <button type="button"
                       onClick={() => setActiveTab('deliveries')}
                       className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-emerald-500 transition-all cursor-pointer"
                     >
@@ -1637,10 +1622,10 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       </div>
                       <div className="text-2xl font-black text-[#0B172E]">{deliveredOrders}</div>
                       <p className="text-[10px] text-slate-400 mt-0.5">Completed Parcels</p>
-                    </div>
+                    </button>
 
                     {/* 8. Pending Orders */}
-                    <div
+                    <button type="button"
                       onClick={() => setActiveTab('orders')}
                       className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-blue-500 transition-all cursor-pointer"
                     >
@@ -1651,7 +1636,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       <div className="text-2xl font-black text-blue-600">{pendingOrders}</div>
                       <p className="text-[10px] text-slate-400 mt-0.5">In Processing / Transit</p>
                     </div>
-                  </div>
+                  </button>
 
                   {/* Kano Commercial Markets Strip */}
                   <div className="bg-white p-4 rounded-xl border border-slate-200">
