@@ -1534,108 +1534,108 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                   {/* 8 Statistics Cards (Phase 8 Section 2 Specification) */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                     {/* 1. Total Buyers */}
-                    <button type="button"
+                    <div
                       onClick={() => setActiveTab('buyers')}
-                      className="w-full text-left bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-[#E6007E] transition-all cursor-pointer"
+                      className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-[#E6007E] transition-all cursor-pointer"
                     >
-                      <span className="flex items-center justify-between text-slate-500 mb-2">
+                      <div className="flex items-center justify-between text-slate-500 mb-2">
                         <span className="text-xs font-bold">Total Buyers</span>
                         <UserCheck className="w-4 h-4 text-pink-600" />
-                      </span>
-                      <span className="block text-2xl font-black text-[#0B172E]">{totalBuyers}</span>
-                      <span className="block text-[10px] text-slate-400 mt-0.5">Registered Customers</span>
-                    </button>
+                      </div>
+                      <div className="text-2xl font-black text-[#0B172E]">{totalBuyers}</div>
+                      <p className="text-[10px] text-slate-400 mt-0.5">Registered Customers</p>
+                    </div>
 
                     {/* 2. Total Sellers */}
-                    <button type="button"
+                    <div
                       onClick={() => setActiveTab('sellers')}
-                      className="w-full text-left bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-emerald-500 transition-all cursor-pointer"
+                      className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-emerald-500 transition-all cursor-pointer"
                     >
-                      <span className="flex items-center justify-between text-slate-500 mb-2">
+                      <div className="flex items-center justify-between text-slate-500 mb-2">
                         <span className="text-xs font-bold">Total Sellers</span>
                         <Store className="w-4 h-4 text-emerald-600" />
-                      </span>
-                      <span className="block text-2xl font-black text-[#0B172E]">{totalSellers}</span>
-                      <span className="block text-[10px] text-slate-400 mt-0.5">Approved Merchants</span>
-                    </button>
+                      </div>
+                      <div className="text-2xl font-black text-[#0B172E]">{totalSellers}</div>
+                      <p className="text-[10px] text-slate-400 mt-0.5">Approved Merchants</p>
+                    </div>
 
                     {/* 3. Total Products */}
-                    <button type="button"
+                    <div
                       onClick={() => setActiveTab('products')}
-                      className="w-full text-left bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-blue-500 transition-all cursor-pointer"
+                      className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-blue-500 transition-all cursor-pointer"
                     >
-                      <span className="flex items-center justify-between text-slate-500 mb-2">
+                      <div className="flex items-center justify-between text-slate-500 mb-2">
                         <span className="text-xs font-bold">Total Products</span>
                         <Package className="w-4 h-4 text-blue-600" />
-                      </span>
-                      <span className="block text-2xl font-black text-[#0B172E]">{totalProducts}</span>
-                      <span className="block text-[10px] text-slate-400 mt-0.5">Listed Marketplace Items</span>
-                    </button>
+                      </div>
+                      <div className="text-2xl font-black text-[#0B172E]">{totalProducts}</div>
+                      <p className="text-[10px] text-slate-400 mt-0.5">Listed Marketplace Items</p>
+                    </div>
 
                     {/* 4. Total Orders */}
-                    <button type="button"
+                    <div
                       onClick={() => setActiveTab('orders')}
-                      className="w-full text-left bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-purple-500 transition-all cursor-pointer"
+                      className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-purple-500 transition-all cursor-pointer"
                     >
-                      <span className="flex items-center justify-between text-slate-500 mb-2">
+                      <div className="flex items-center justify-between text-slate-500 mb-2">
                         <span className="text-xs font-bold">Total Orders</span>
                         <ShoppingBag className="w-4 h-4 text-purple-600" />
-                      </span>
-                      <span className="block text-2xl font-black text-[#0B172E]">{totalOrders}</span>
-                      <span className="block text-[10px] text-slate-400 mt-0.5">All Time Placed</span>
-                    </button>
+                      </div>
+                      <div className="text-2xl font-black text-[#0B172E]">{totalOrders}</div>
+                      <p className="text-[10px] text-slate-400 mt-0.5">All Time Placed</p>
+                    </div>
 
                     {/* 5. Total Paid Orders */}
-                    <button type="button"
+                    <div
                       onClick={() => setActiveTab('orders')}
-                      className="w-full text-left bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-emerald-500 transition-all cursor-pointer"
+                      className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-emerald-500 transition-all cursor-pointer"
                     >
-                      <span className="flex items-center justify-between text-slate-500 mb-2">
+                      <div className="flex items-center justify-between text-slate-500 mb-2">
                         <span className="text-xs font-bold">Total Paid Orders</span>
                         <CheckCircle className="w-4 h-4 text-emerald-600" />
-                      </span>
-                      <span className="block text-2xl font-black text-emerald-600">{totalPaidOrders}</span>
-                      <span className="block text-[10px] text-slate-400 mt-0.5">Verified & Settled</span>
-                    </button>
+                      </div>
+                      <div className="text-2xl font-black text-emerald-600">{totalPaidOrders}</div>
+                      <p className="text-[10px] text-slate-400 mt-0.5">Verified & Settled</p>
+                    </div>
 
                     {/* 6. Pending Payments */}
-                    <button type="button"
+                    <div
                       onClick={() => setActiveTab('payments')}
-                      className="w-full text-left bg-white p-4 rounded-xl border border-amber-300 shadow-xs hover:border-amber-500 transition-all cursor-pointer bg-amber-50/20"
+                      className="bg-white p-4 rounded-xl border border-amber-300 shadow-xs hover:border-amber-500 transition-all cursor-pointer bg-amber-50/20"
                     >
-                      <span className="flex items-center justify-between text-slate-500 mb-2">
+                      <div className="flex items-center justify-between text-slate-500 mb-2">
                         <span className="text-xs font-bold text-amber-700">Pending Payments</span>
                         <Clock className="w-4 h-4 text-amber-600" />
-                      </span>
-                      <span className="block text-2xl font-black text-amber-600">{pendingPayments.length}</span>
-                      <span className="block text-[10px] text-amber-600 font-bold mt-0.5">Needs Super Admin Action</span>
-                    </button>
+                      </div>
+                      <div className="text-2xl font-black text-amber-600">{pendingPayments.length}</div>
+                      <p className="text-[10px] text-amber-600 font-bold mt-0.5">Needs Super Admin Action</p>
+                    </div>
 
                     {/* 7. Delivered Orders */}
-                    <button type="button"
+                    <div
                       onClick={() => setActiveTab('deliveries')}
-                      className="w-full text-left bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-emerald-500 transition-all cursor-pointer"
+                      className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-emerald-500 transition-all cursor-pointer"
                     >
-                      <span className="flex items-center justify-between text-slate-500 mb-2">
+                      <div className="flex items-center justify-between text-slate-500 mb-2">
                         <span className="text-xs font-bold">Delivered Orders</span>
                         <Truck className="w-4 h-4 text-emerald-600" />
-                      </span>
-                      <span className="block text-2xl font-black text-[#0B172E]">{deliveredOrders}</span>
-                      <span className="block text-[10px] text-slate-400 mt-0.5">Completed Parcels</span>
-                    </button>
+                      </div>
+                      <div className="text-2xl font-black text-[#0B172E]">{deliveredOrders}</div>
+                      <p className="text-[10px] text-slate-400 mt-0.5">Completed Parcels</p>
+                    </div>
 
                     {/* 8. Pending Orders */}
-                    <button type="button"
+                    <div
                       onClick={() => setActiveTab('orders')}
-                      className="w-full text-left bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-blue-500 transition-all cursor-pointer"
+                      className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-blue-500 transition-all cursor-pointer"
                     >
-                      <span className="flex items-center justify-between text-slate-500 mb-2">
+                      <div className="flex items-center justify-between text-slate-500 mb-2">
                         <span className="text-xs font-bold">Pending Orders</span>
                         <AlertCircle className="w-4 h-4 text-blue-600" />
-                      </span>
-                      <span className="block text-2xl font-black text-blue-600">{pendingOrders}</span>
-                      <span className="block text-[10px] text-slate-400 mt-0.5">In Processing / Transit</span>
-                    </button>
+                      </div>
+                      <div className="text-2xl font-black text-blue-600">{pendingOrders}</div>
+                      <p className="text-[10px] text-slate-400 mt-0.5">In Processing / Transit</p>
+                    </div>
                   </div>
 
                   {/* Kano Commercial Markets Strip */}
