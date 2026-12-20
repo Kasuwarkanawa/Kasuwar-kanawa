@@ -18,14 +18,16 @@ export const SubscriptionCenter: React.FC<Props> = ({ role }) => {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [selectedPlan, setSelectedPlan] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<'bank_transfer' | 'paystack'>('bank_transfer');
+  const [paymentMethod] = useState<'bank_transfer'>('bank_transfer');
   const [paymentReference, setPaymentReference] = useState('');
   const [receipt, setReceipt] = useState<File | null>(null);
   const [planName, setPlanName] = useState('');
   const [planDescription, setPlanDescription] = useState('');
-  const [planPrice, setPlanPrice] = useState('0');
+  const [planPrice, setPlanPrice] = useState('1500');
   const [planDuration, setPlanDuration] = useState('30');
   const [planGrace, setPlanGrace] = useState('7');
+  const [editingPlanId, setEditingPlanId] = useState<string | null>(null);
+  const [renewTarget, setRenewTarget] = useState<any | null>(null);
 
   const load = async () => {
     setLoading(true); setError('');
@@ -88,19 +90,24 @@ export const SubscriptionCenter: React.FC<Props> = ({ role }) => {
   const createPlan = async () => {
     setBusy('plan'); setError(''); setNotice('');
     try {
-      await marketplaceApi.subscriptions.createPlan({ name: planName, description: planDescription, price: Number(planPrice), durationDays: Number(planDuration), graceDays: Number(planGrace), isActive: true });
-      setPlanName(''); setPlanDescription(''); setNotice('Subscription plan created.'); await load();
-    } catch (e) { setError(e instanceof Error ? e.message : 'Unable to create plan.'); }
+      const payload = { name: planName.trim(), description: planDescription.trim(), price: Number(planPrice), durationDays: Number(planDuration), graceDays: Number(planGrace) };
+      if (editingPlanId) {
+        await marketplaceApi.subscriptions.updatePlan(editingPlanId, payload);
+        setNotice('Subscription plan updated.');
+      } else {
+        await marketplaceApi.subscriptions.createPlan({ ...payload, isActive: true });
+        setNotice('Subscription plan created.');
+      }
+      setEditingPlanId(null); setPlanName(''); setPlanDescription(''); setPlanPrice('1500'); setPlanDuration('30'); setPlanGrace('7'); await load();
+    } catch (e) { setError(e instanceof Error ? e.message : 'Unable to save plan.'); }
     finally { setBusy(null); }
   };
   const renew = async (sub: any) => {
-    const sellerName = sellerOf(sub.seller)?.businessName || sellerOf(sub.seller)?.fullName || 'this seller';
-    if (!window.confirm(`Renew subscription for ${sellerName} for another ${planOf(sub.plan)?.durationDays || 30} days?`)) return;
     setBusy(`renew:${sub.id}`); setError(''); setNotice('');
     try {
       const updated = await marketplaceApi.subscriptions.renew(sub.id);
       setNotice(`Subscription renewed. New expiry: ${date(updated.expiresAt)}. Seller notification sent.`);
-      await load();
+      setRenewTarget(null); await load();
     } catch (e) { setError(e instanceof Error ? e.message : 'Unable to renew subscription.'); }
     finally { setBusy(null); }
   };
@@ -155,7 +162,7 @@ export const SubscriptionCenter: React.FC<Props> = ({ role }) => {
             </label>)}
           </div>}
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="text-xs font-bold text-slate-600">Payment method<select value={paymentMethod} onChange={e => setPaymentMethod(e.target.value as any)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm"><option value="bank_transfer">Bank transfer</option><option value="paystack">Paystack</option></select></label>
+            <label className="text-xs font-bold text-slate-600">Payment method<select value={paymentMethod} disabled className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm"><option value="bank_transfer">Bank transfer</option></select></label>
             <label className="text-xs font-bold text-slate-600">Payment reference (optional)<input value={paymentReference} onChange={e => setPaymentReference(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" placeholder="Transaction reference" /></label>
           </div>
           <button type="button" disabled={!selectedPlan || !!busy || ['pending_payment','pending_approval'].includes(current?.status)} onClick={() => void createRequest()} className="w-full rounded-xl bg-[#E6007E] px-4 py-3 text-sm font-black text-white disabled:opacity-50">{busy === 'request' ? 'Creating request…' : 'Request subscription'}</button>
@@ -168,7 +175,7 @@ export const SubscriptionCenter: React.FC<Props> = ({ role }) => {
         {notifications.length > 0 && <section className="rounded-2xl border border-slate-200 bg-white p-4"><h3 className="mb-3 font-black">Notifications</h3><div className="space-y-2">{notifications.map(n => <div key={n.id} className={`rounded-xl p-3 ${n.readAt ? 'bg-slate-50' : 'bg-pink-50'}`}><div className="flex justify-between gap-2"><p className="text-sm font-bold">{n.title}</p>{!n.readAt && <button type="button" onClick={() => void markRead(n.id)} className="text-[11px] font-bold text-pink-700">Mark read</button>}</div><p className="mt-1 text-xs text-slate-600">{n.message}</p><p className="mt-1 text-[10px] text-slate-400">{date(n.createdAt)}</p></div>)}</div></section>}
       </> : <>
         <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
-          <h3 className="font-black">Create subscription plan</h3>
+          <h3 className="font-black">{editingPlanId ? 'Edit subscription plan' : 'Create subscription plan'}</h3>
           <div className="grid gap-3 sm:grid-cols-2">
             <input value={planName} onChange={e => setPlanName(e.target.value)} placeholder="Plan name" className="rounded-lg border border-slate-300 p-2.5 text-sm" />
             <input value={planPrice} onChange={e => setPlanPrice(e.target.value)} type="number" min="0" placeholder="Price (NGN)" className="rounded-lg border border-slate-300 p-2.5 text-sm" />
@@ -176,17 +183,17 @@ export const SubscriptionCenter: React.FC<Props> = ({ role }) => {
             <input value={planGrace} onChange={e => setPlanGrace(e.target.value)} type="number" min="0" max="30" placeholder="Grace days (default 7)" className="rounded-lg border border-slate-300 p-2.5 text-sm" />
           </div>
           <textarea value={planDescription} onChange={e => setPlanDescription(e.target.value)} placeholder="Plan description" className="w-full rounded-lg border border-slate-300 p-2.5 text-sm" rows={2} />
-          <button type="button" disabled={!planName.trim() || !!busy} onClick={() => void createPlan()} className="rounded-xl bg-[#E6007E] px-4 py-2.5 text-sm font-black text-white disabled:opacity-50">{busy === 'plan' ? 'Saving…' : 'Create plan'}</button>
+          <div className="flex flex-wrap gap-2"><button type="button" disabled={!planName.trim() || Number(planPrice) < 0 || Number(planDuration) < 1 || Number(planGrace) < 0 || !!busy} onClick={() => void createPlan()} className="rounded-xl bg-[#E6007E] px-4 py-2.5 text-sm font-black text-white disabled:opacity-50">{busy === 'plan' ? 'Saving…' : editingPlanId ? 'Save plan changes' : 'Create plan'}</button>{editingPlanId && <button type="button" disabled={!!busy} onClick={() => { setEditingPlanId(null); setPlanName(''); setPlanDescription(''); setPlanPrice('1500'); setPlanDuration('30'); setPlanGrace('7'); }} className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold">Cancel edit</button>}</div>
         </section>
         <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
           <h3 className="font-black">Existing plans</h3>
-          {plans.length === 0 ? <p className="text-sm text-slate-500">No plans created yet.</p> : plans.map(plan => <div key={plan.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 py-3 last:border-0"><div><p className="font-bold">{plan.name} · {money(plan.price)}</p><p className="text-xs text-slate-500">{plan.durationDays} days · {plan.graceDays} grace days · {plan.description}</p></div><button type="button" disabled={!!busy} onClick={async () => { setBusy(plan.id); try { await marketplaceApi.subscriptions.updatePlan(plan.id,{isActive:!plan.isActive}); await load(); } catch(e) { setError(e instanceof Error ? e.message : 'Plan update failed.'); } finally { setBusy(null); } }} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold">{plan.isActive ? 'Deactivate' : 'Activate'}</button></div>)}
+          {plans.length === 0 ? <p className="text-sm text-slate-500">No plans created yet.</p> : plans.map(plan => <div key={plan.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 py-3 last:border-0"><div><p className="font-bold">{plan.name} · {money(plan.price)}</p><p className="text-xs text-slate-500">{plan.durationDays} days · {plan.graceDays} grace days · {plan.description}</p></div><div className="flex gap-2"><button type="button" disabled={!!busy} onClick={() => { setEditingPlanId(plan.id); setPlanName(plan.name); setPlanDescription(plan.description || ''); setPlanPrice(String(plan.price)); setPlanDuration(String(plan.durationDays)); setPlanGrace(String(plan.graceDays ?? 7)); }} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold">Edit</button><button type="button" disabled={!!busy} onClick={async () => { setBusy(plan.id); try { await marketplaceApi.subscriptions.updatePlan(plan.id,{isActive:!plan.isActive}); await load(); } catch(e) { setError(e instanceof Error ? e.message : 'Plan update failed.'); } finally { setBusy(null); } }} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold">{plan.isActive ? 'Deactivate' : 'Activate'}</button></div></div>)}
         </section>
         <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-black">Subscribed Sellers & Expiry Dates</h3><p className="mt-1 text-xs text-slate-500">Latest subscription record for each seller, including active, grace and expired accounts.</p></div><span className="rounded-full bg-pink-50 px-3 py-1 text-xs font-black text-pink-700">{new Map(subscriptions.map((item: any) => [item.sellerId, item])).size} sellers</span></div>
           {subscriptions.length === 0 ? <p className="text-sm text-slate-500">No seller subscriptions found.</p> : subscriptions.filter((item: any, index: number, all: any[]) => all.findIndex((candidate: any) => candidate.sellerId === item.sellerId) === index).map((sub: any) => <div key={sub.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-3">
             <div className="min-w-0"><p className="font-bold">{sellerOf(sub.seller)?.businessName || sellerOf(sub.seller)?.fullName || 'Seller'}</p><p className="text-xs text-slate-500">{sellerOf(sub.seller)?.email || '—'} · {sellerOf(sub.seller)?.phone || '—'}</p><p className="mt-1 text-xs text-slate-600">Plan: {planOf(sub.plan)?.name || '—'} · Expires: <b>{date(sub.expiresAt)}</b></p><p className="text-[11px] text-slate-500">Grace ends: {date(sub.graceEndsAt)} · Status: {sub.status}</p></div>
-            <div className="flex items-center gap-2"><span className={`rounded-full px-2.5 py-1 text-[10px] font-black uppercase ${sub.status === 'active' ? 'bg-emerald-100 text-emerald-700' : sub.status === 'grace' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700'}`}>{sub.status}</span>{['active','grace','expired'].includes(sub.status) && <button type="button" disabled={!!busy} onClick={() => void renew(sub)} className="rounded-lg bg-[#E6007E] px-3 py-2 text-xs font-black text-white disabled:opacity-50">{busy === `renew:${sub.id}` ? 'Renewing…' : 'Renew'}</button>}</div>
+            <div className="flex items-center gap-2"><span className={`rounded-full px-2.5 py-1 text-[10px] font-black uppercase ${sub.status === 'active' ? 'bg-emerald-100 text-emerald-700' : sub.status === 'grace' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700'}`}>{sub.status}</span>{['active','grace','expired'].includes(sub.status) && <button type="button" disabled={!!busy} onClick={() => setRenewTarget(sub)} className="rounded-lg bg-[#E6007E] px-3 py-2 text-xs font-black text-white disabled:opacity-50">{busy === `renew:${sub.id}` ? 'Renewing…' : 'Renew'}</button>}</div>
           </div>)}
         </section>
         <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
@@ -199,6 +206,13 @@ export const SubscriptionCenter: React.FC<Props> = ({ role }) => {
           </div>)}
         </section>
       </>}
+      {renewTarget && <div className="fixed inset-0 z-[130] flex items-center justify-center bg-slate-950/60 p-4" onClick={() => !busy && setRenewTarget(null)}>
+        <section role="dialog" aria-modal="true" aria-labelledby="subscription-renew-title" className="w-full max-w-md rounded-2xl bg-white p-5 text-slate-900 shadow-2xl" onClick={event => event.stopPropagation()}>
+          <h3 id="subscription-renew-title" className="text-lg font-black">Confirm seller renewal</h3>
+          <p className="mt-2 text-sm text-slate-600">Renew {sellerOf(renewTarget.seller)?.businessName || sellerOf(renewTarget.seller)?.fullName || 'this seller'} for {planOf(renewTarget.plan)?.durationDays || 30} days? This is an Admin-authorized manual renewal.</p>
+          <div className="mt-4 flex justify-end gap-2"><button type="button" disabled={!!busy} onClick={() => setRenewTarget(null)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold">Cancel</button><button type="button" disabled={!!busy} onClick={() => void renew(renewTarget)} className="rounded-lg bg-[#E6007E] px-4 py-2 text-sm font-black text-white">{busy === `renew:${renewTarget.id}` ? 'Renewing…' : 'Confirm renewal'}</button></div>
+        </section>
+      </div>}
     </div>
   );
 };

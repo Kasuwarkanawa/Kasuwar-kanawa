@@ -63,7 +63,7 @@ export const marketplaceApi = {
   },
   subscriptions: {
     sellerOverview: () => request<any>('/seller/subscription'),
-    createRequest: (data: { planId: string; paymentMethod: 'bank_transfer' | 'paystack'; paymentReference?: string }) =>
+    createRequest: (data: { planId: string; paymentMethod: 'bank_transfer'; paymentReference?: string }) =>
       request<any>('/seller/subscription', { method: 'POST', body: JSON.stringify(data) }),
     uploadReceipt: (id: string, file: File) =>
       request<any>(`/seller/subscription/${encodeURIComponent(id)}/receipt`, { method: 'POST', headers: { 'Content-Type': file.type }, body: file }),
