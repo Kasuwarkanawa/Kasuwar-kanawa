@@ -16,6 +16,9 @@ declare
   v_changed integer := 0;
   v_now timestamptz := clock_timestamp();
 begin
+  -- Serialize lifecycle workers and admin actions to avoid cross-campaign product-flag races.
+  perform pg_advisory_xact_lock(7138241::bigint);
+
   -- Start due campaigns exactly once; row locks prevent overlapping workers.
   for v_campaign in
     select id, "productIds"
@@ -102,6 +105,9 @@ declare
   v_now timestamptz := clock_timestamp();
   v_product_id text;
 begin
+  -- Use the same transaction lock as the scheduler so product flags remain consistent.
+  perform pg_advisory_xact_lock(7138241::bigint);
+
   if p_action is null or p_action not in ('approve','reject','start','end') then
     raise exception 'Unsupported Special Offer action.' using errcode = '22023';
   end if;
