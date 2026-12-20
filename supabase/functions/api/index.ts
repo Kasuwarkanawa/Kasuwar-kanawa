@@ -862,7 +862,7 @@ async function dispatch(req: Request, origin: string | null) {
     const {data,error}=await db.from("SpecialOfferCampaign").insert(row).select("*").single();
     if(error)throw error;await recordUserActivity(auth.user.id,"SPECIAL_OFFER_CREATED","Created a Special Offer campaign",{campaignId:data.id,title:data.title,productCount:data.productIds.length});return reply(data,201,origin);
   }
-  const specialOfferMatch=path.match(/^\\/admin\\/special-offers\\/([^/]+)$/);
+  const specialOfferMatch=path.match(new RegExp("^/admin/special-offers/([^/]+)$"));
   if(specialOfferMatch && method==="PATCH") {
     const auth=await requireRole(req,["SUPER_ADMIN"]),id=decodeURIComponent(specialOfferMatch[1]);
     const b=z.object({action:z.enum(["edit","approve","reject","start","end"]),title:z.string().trim().min(3).max(140).optional(),description:z.string().max(5000).optional(),bannerImage:z.string().trim().url().max(1000).optional().or(z.literal("")),productIds:z.array(z.string().min(1)).min(1).max(50).optional(),startsAt:z.string().datetime().optional(),endsAt:z.string().datetime().optional(),adminNotes:z.string().max(1000).optional()}).strict().parse(await bodyJson(req));
