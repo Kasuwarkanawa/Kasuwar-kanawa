@@ -61,6 +61,10 @@ export const marketplaceApi = {
     profile: () => request<{ user: any }>('/buyer/profile'),
     updateProfile: (data: Record<string, unknown>) => request<{ user: any }>('/buyer/profile', { method: 'PATCH', body: JSON.stringify(data) }),
   },
+  notifications: {
+    list: () => request<any[]>('/notifications/mine'),
+    markRead: (id: string) => request<{ id: string; readAt: string }>(`/notifications/${encodeURIComponent(id)}/read`, { method: 'PATCH' }),
+  },
   subscriptions: {
     sellerOverview: () => request<any>('/seller/subscription'),
     createRequest: (data: { planId: string; paymentMethod: 'bank_transfer'; paymentReference?: string }) =>
