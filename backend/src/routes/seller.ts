@@ -108,9 +108,10 @@ sellerRouter.patch('/products/:id', async (req, res, next) => {
 });
 sellerRouter.delete('/products/:id', async (req, res, next) => {
   try {
-    const product = await prisma.product.findFirst({ where: { id: req.params.id, sellerId: req.authUser!.id } });
-    if (!product) return res.status(404).json({ error: 'Product not found.' });
-    await prisma.product.delete({ where: { id: product.id } });
+    const result = await prisma.product.deleteMany({
+      where: { id: req.params.id, sellerId: req.authUser!.id },
+    });
+    if (result.count === 0) return res.status(404).json({ error: 'Product not found.' });
     return res.json({ success: true });
   } catch (error) { return next(error); }
 });
