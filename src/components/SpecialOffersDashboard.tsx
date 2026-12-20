@@ -36,11 +36,13 @@ export const SpecialOffersDashboard: React.FC<SpecialOffersDashboardProps> = ({
   const [startsAt, setStartsAt] = useState(localDateValue(new Date(Date.now() + 5 * 60000)));
   const [endsAt, setEndsAt] = useState(localDateValue(new Date(Date.now() + 24 * 60 * 60000)));
   const [adminNotes, setAdminNotes] = useState('');
+  const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [confirmAction, setConfirmAction] = useState<{ campaign: SpecialOfferCampaign; action: 'approve' | 'reject' | 'start' | 'end' } | null>(null);
 
   const loadCampaigns = async () => {
     setLoading(true);
     try { setCampaigns(await marketplaceApi.specialOffers.adminList()); }
-    catch (error) { window.alert(error instanceof Error ? error.message : 'Unable to load Special Offer campaigns.'); }
+    catch (error) { setFeedback({ type: 'error', message: error instanceof Error ? error.message : 'Unable to load Special Offer campaigns.' }); }
     finally { setLoading(false); }
   };
   useEffect(() => { void loadCampaigns(); }, []);
@@ -68,33 +70,37 @@ export const SpecialOffersDashboard: React.FC<SpecialOffersDashboardProps> = ({
   };
   const submitCampaign = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!title.trim() || productIds.length === 0) { window.alert('Enter an offer title and select at least one approved product.'); return; }
-    if (new Date(endsAt) <= new Date(startsAt)) { window.alert('End date must be after start date.'); return; }
+    if (!title.trim() || productIds.length === 0) { setFeedback({ type: 'error', message: 'Enter an offer title and select at least one approved product.' }); return; }
+    if (new Date(endsAt) <= new Date(startsAt)) { setFeedback({ type: 'error', message: 'End date must be after start date.' }); return; }
     setSaving(true);
     try {
       const payload = { title: title.trim(), description, bannerImage: bannerImage.trim(), productIds, startsAt: new Date(startsAt).toISOString(), endsAt: new Date(endsAt).toISOString() };
       if (editing) {
         await marketplaceApi.specialOffers.action(editing.id, { action: 'edit', ...payload });
-        window.alert('Offer changes saved. The campaign has returned to Pending Approval.');
+        setFeedback({ type: 'success', message: 'Offer changes saved. The campaign has returned to Pending Approval.' });
       } else {
         await marketplaceApi.specialOffers.create(payload);
-        window.alert('Offer campaign created and sent for approval.');
+        setFeedback({ type: 'success', message: 'Offer campaign created and sent for approval.' });
       }
       resetForm(); await loadCampaigns();
-    } catch (error) { window.alert(error instanceof Error ? error.message : 'Unable to save the offer campaign.'); }
+    } catch (error) { setFeedback({ type: 'error', message: error instanceof Error ? error.message : 'Unable to save the offer campaign.' }); }
     finally { setSaving(false); }
   };
-  const runAction = async (campaign: SpecialOfferCampaign, action: 'approve' | 'reject' | 'start' | 'end') => {
-    const confirmText: Record<string, string> = {
-      approve: 'Approve this Special Offer campaign?', reject: 'Reject this Special Offer campaign?',
-      start: 'Start this offer now or schedule it for its start time?', end: 'End this offer campaign now?',
-    };
-    if (!window.confirm(confirmText[action])) return;
+  const runAction = (campaign: SpecialOfferCampaign, action: 'approve' | 'reject' | 'start' | 'end') => {
+    setAdminNotes('');
+    setConfirmAction({ campaign, action });
+  };
+  const confirmAndRunAction = async () => {
+    if (!confirmAction) return;
+    const { campaign, action } = confirmAction;
     setSaving(true);
     try {
-      await marketplaceApi.specialOffers.action(campaign.id, { action, adminNotes: adminNotes || undefined });
+      await marketplaceApi.specialOffers.action(campaign.id, { action, adminNotes: adminNotes.trim() || undefined });
+      setConfirmAction(null);
+      setAdminNotes('');
+      setFeedback({ type: 'success', message: `Campaign ${action === 'end' ? 'ended' : action === 'start' ? 'started or scheduled' : action === 'approve' ? 'approved' : 'rejected'} successfully.` });
       await loadCampaigns();
-    } catch (error) { window.alert(error instanceof Error ? error.message : 'The offer action could not be completed.'); }
+    } catch (error) { setFeedback({ type: 'error', message: error instanceof Error ? error.message : 'The offer action could not be completed.' }); }
     finally { setSaving(false); }
   };
   const productsById = new Map(products.map(p => [p.id, p]));
@@ -112,6 +118,10 @@ export const SpecialOffersDashboard: React.FC<SpecialOffersDashboardProps> = ({
         @keyframes offerSweep { 0%,55% { left:-45%; } 100% { left:140%; } }
         @media(prefers-reduced-motion:reduce){.special-offers-admin .offer-vfx:after{animation:none}}
       `}</style>
+
+      {feedback && <div role={feedback.type === 'error' ? 'alert' : 'status'} aria-live="polite" className={`rounded-xl border px-4 py-3 text-xs font-semibold ${feedback.type === 'error' ? 'border-red-300 bg-red-50 text-red-800' : 'border-emerald-300 bg-emerald-50 text-emerald-900'}`}>
+        <div className="flex items-start justify-between gap-3"><span>{feedback.message}</span><button type="button" onClick={() => setFeedback(null)} className="shrink-0 underline">Dismiss</button></div>
+      </div>}
 
       <header className="offer-panel offer-vfx rounded-2xl p-5 sm:p-6">
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
@@ -183,6 +193,14 @@ export const SpecialOffersDashboard: React.FC<SpecialOffersDashboardProps> = ({
             </div>
           </article>;
         })}</div>}
+      {confirmAction && <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-4" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !saving) setConfirmAction(null); }}>
+        <section role="alertdialog" aria-modal="true" aria-labelledby="special-offer-confirm-title" aria-describedby="special-offer-confirm-description" className="w-full max-w-md rounded-2xl border border-emerald-200 bg-white p-5 text-slate-900 shadow-2xl">
+          <h3 id="special-offer-confirm-title" className="text-base font-black">Confirm campaign action</h3>
+          <p id="special-offer-confirm-description" className="mt-2 text-sm text-slate-600">{({ approve: 'Approve this campaign?', reject: 'Reject this campaign?', start: 'Start this offer now or keep it scheduled until its start time?', end: 'End this campaign now?' } as const)[confirmAction.action]} <strong>{confirmAction.campaign.title}</strong></p>
+          {confirmAction.action === 'reject' && <label className="mt-4 block text-xs font-bold text-slate-700">Reason or admin note (optional)<textarea value={adminNotes} onChange={event => setAdminNotes(event.target.value)} maxLength={1000} rows={3} className="mt-1 w-full rounded-lg border border-slate-300 p-2 text-sm" /></label>}
+          <div className="mt-5 flex justify-end gap-2"><button type="button" disabled={saving} onClick={() => setConfirmAction(null)} className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-bold">Cancel</button><button type="button" disabled={saving} onClick={() => void confirmAndRunAction()} className="rounded-lg bg-emerald-800 px-4 py-2 text-xs font-black text-white disabled:opacity-50">{saving ? 'Working…' : 'Confirm'}</button></div>
+        </section>
+      </div>}
     </section>
   );
 };
