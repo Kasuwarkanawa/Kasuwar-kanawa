@@ -456,27 +456,6 @@ async function dispatch(req: Request, origin: string | null) {
   }
 
 
-  // Buyer and seller profile APIs.
-  if (path === "/buyer/profile" && method === "GET") {
-    const auth=await requireRole(req,["BUYER"]); return reply({user:safeUser(auth.user)},200,origin);
-  }
-  if (path === "/seller/profile" && method === "GET") {
-    const auth=await requireRole(req,["SELLER"]); return reply({user:safeUser(auth.user)},200,origin);
-  }
-  if ((path === "/buyer/profile" || path === "/seller/profile") && method === "PATCH") {
-    const role=path.startsWith("/buyer") ? "BUYER" : "SELLER";
-    const auth=await requireRole(req,[role]);
-    const allowed=role==="BUYER" ? ["fullName","phone","address","city","state","area","profileImage"] : ["fullName","businessName","whatsAppNumber","address","businessAddress","city","state","area","productCategory","profileImage"];
-    const input=await bodyJson(req); const update:any={};
-    for(const key of allowed) if(Object.prototype.hasOwnProperty.call(input,key)) update[key]=input[key];
-    if(!Object.keys(update).length) fail("At least one profile field is required.",400);
-    if(update.phone) update.phone=String(update.phone).replace(/[\s()-]/g,"");
-    if(update.whatsAppNumber) update.whatsAppNumber=String(update.whatsAppNumber).replace(/[\s()-]/g,"");
-    update.updatedAt=new Date().toISOString();
-    const {data,error}=await db.from("User").update(update).eq("id",auth.user.id).select("*").single();
-    if(error) throw error; return reply({user:safeUser(data)},200,origin);
-  }
-
   // Seller catalog management. Every changed product returns to Admin approval.
   if(path==="/seller/products" && method==="GET") {
     const auth=await requireRole(req,["SELLER"]);
