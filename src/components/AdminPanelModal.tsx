@@ -1636,6 +1636,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       <span className="block text-2xl font-black text-blue-600">{pendingOrders}</span>
                       <span className="block text-[10px] text-slate-400 mt-0.5">In Processing / Transit</span>
                     </button>
+                  </div>
 
                   {/* Kano Commercial Markets Strip */}
                   <div className="bg-white p-4 rounded-xl border border-slate-200">
