@@ -1757,8 +1757,8 @@ async function dispatch(req: Request, origin: string | null) {
     if(row.status!=="awaiting_admin_logistics_confirmation")fail("This Logistics receipt is not awaiting Admin confirmation.",409);
     if(b.decision==="reject"&&!b.notes)fail("Add a reason before rejecting the receipt.",400);
     const now=new Date().toISOString();
-    const {data:updated,error:updateError}=await db.from("CODSettlement").update({status:b.decision==="confirm"?"awaiting_seller_payout":"logistics_receipt_rejected",logisticsConfirmedAt:b.decision==="confirm"?now:null,adminNotes:b.notes??null,updatedAt:now}).eq("id",id).select("*").single();
-    if(updateError)throw updateError;await recordUserActivity(auth.user.id,"COD_LOGISTICS_REMITTANCE_REVIEWED",`Reviewed COD logistics remittance: ${b.decision}`,{settlementId:id,decision:b.decision,notes:b.notes??"",amount:row.logisticsAmount??null});return reply(await settlementDetails(updated),200,origin);
+    const {data:updated,error:updateError}=await db.from("CODSettlement").update({status:b.decision==="confirm"?"awaiting_seller_payout":"logistics_receipt_rejected",logisticsConfirmedAt:b.decision==="confirm"?now:null,adminNotes:b.notes??null,updatedAt:now}).eq("id",id).eq("status","awaiting_admin_logistics_confirmation").select("*").maybeSingle();
+    if(updateError)throw updateError;if(!updated)fail("COD settlement changed while it was being reviewed. Refresh and try again.",409);await recordUserActivity(auth.user.id,"COD_LOGISTICS_REMITTANCE_REVIEWED",`Reviewed COD logistics remittance: ${b.decision}`,{settlementId:id,decision:b.decision,notes:b.notes??"",amount:row.logisticsAmount??null});return reply(await settlementDetails(updated),200,origin);
   }
   const adminSellerReceipt=path.match(/^\/admin\/cod-settlements\/([^/]+)\/seller-receipt$/);
   if(adminSellerReceipt && method==="POST") {
@@ -1770,8 +1770,8 @@ async function dispatch(req: Request, origin: string | null) {
     const objectPath="cod-settlements/"+id+"/seller/"+crypto.randomUUID().replaceAll("-","")+"."+ext;
     const {error:uploadError}=await db.storage.from("payment-receipts").upload(objectPath,bytes,{contentType,upsert:false});
     if(uploadError)throw uploadError;
-    const {data:updated,error:updateError}=await db.from("CODSettlement").update({sellerTransferReceiptPath:objectPath,status:"awaiting_seller_confirmation",sellerTransferredAt:now,updatedAt:now,adminNotes:null}).eq("id",id).select("*").single();
-    if(updateError){await db.storage.from("payment-receipts").remove([objectPath]);throw updateError;}
+    const {data:updated,error:updateError}=await db.from("CODSettlement").update({sellerTransferReceiptPath:objectPath,status:"awaiting_seller_confirmation",sellerTransferredAt:now,updatedAt:now,adminNotes:null}).eq("id",id).in("status",["awaiting_seller_payout","seller_receipt_rejected"]).select("*").maybeSingle();
+    if(updateError || !updated){await db.storage.from("payment-receipts").remove([objectPath]);if(updateError)throw updateError;fail("COD settlement changed while the receipt was uploading. Refresh and try again.",409);}
     await recordUserActivity(auth.user.id,"COD_SELLER_PAYOUT_RECEIPT_UPLOADED","Uploaded seller payout receipt",{settlementId:id,sellerId:row.sellerId,amount:row.sellerPayoutAmount??null});
     return reply(await settlementDetails(updated),200,origin);
   }
@@ -1810,8 +1810,8 @@ async function dispatch(req: Request, origin: string | null) {
     if(error)throw error;if(!row)fail("COD settlement not found.",404);
     if(row.status!=="awaiting_seller_confirmation")fail("There is no seller transfer awaiting your acceptance.",409);
     const now=new Date().toISOString();
-    const {data:updated,error:updateError}=await db.from("CODSettlement").update({status:"completed",sellerAcceptedAt:now,updatedAt:now}).eq("id",id).select("*").single();
-    if(updateError)throw updateError;await recordUserActivity(auth.user.id,"COD_SELLER_PAYOUT_ACCEPTED","Accepted COD seller payout",{settlementId:id,amount:row.sellerPayoutAmount??null});return reply(await settlementDetails(updated),200,origin);
+    const {data:updated,error:updateError}=await db.from("CODSettlement").update({status:"completed",sellerAcceptedAt:now,updatedAt:now}).eq("id",id).eq("sellerId",auth.user.id).eq("status","awaiting_seller_confirmation").select("*").maybeSingle();
+    if(updateError)throw updateError;if(!updated)fail("COD payout status changed. Refresh before confirming receipt.",409);await recordUserActivity(auth.user.id,"COD_SELLER_PAYOUT_ACCEPTED","Accepted COD seller payout",{settlementId:id,amount:row.sellerPayoutAmount??null});return reply(await settlementDetails(updated),200,origin);
   }
 
   const transferPayoutDetails=async(row:any)=>{
@@ -1837,8 +1837,8 @@ async function dispatch(req: Request, origin: string | null) {
     if(!["awaiting_admin_payout","seller_receipt_rejected"].includes(row.status))fail("This seller payout is not awaiting an Admin transfer receipt.",409);
     const {bytes,contentType,ext}=await receiptContent(req),now=new Date().toISOString(),objectPath="transfer-payouts/"+id+"/seller/"+crypto.randomUUID().replaceAll("-","")+"."+ext;
     const {error:uploadError}=await db.storage.from("payment-receipts").upload(objectPath,bytes,{contentType,upsert:false});if(uploadError)throw uploadError;
-    const {data:updated,error:updateError}=await db.from("TransferPayout").update({sellerTransferReceiptPath:objectPath,status:"awaiting_seller_confirmation",sellerTransferredAt:now,updatedAt:now,adminNotes:null}).eq("id",id).select("*").single();
-    if(updateError){await db.storage.from("payment-receipts").remove([objectPath]);throw updateError;}await recordUserActivity(auth.user.id,"TRANSFER_PAYOUT_RECEIPT_UPLOADED","Uploaded bank transfer seller payout receipt",{payoutId:id,sellerId:row.sellerId,amount:row.sellerPayoutAmount??null});return reply(await transferPayoutDetails(updated),200,origin);
+    const {data:updated,error:updateError}=await db.from("TransferPayout").update({sellerTransferReceiptPath:objectPath,status:"awaiting_seller_confirmation",sellerTransferredAt:now,updatedAt:now,adminNotes:null}).eq("id",id).in("status",["awaiting_admin_payout","seller_receipt_rejected"]).select("*").maybeSingle();
+    if(updateError || !updated){await db.storage.from("payment-receipts").remove([objectPath]);if(updateError)throw updateError;fail("Transfer payout changed while the receipt was uploading. Refresh and try again.",409);}await recordUserActivity(auth.user.id,"TRANSFER_PAYOUT_RECEIPT_UPLOADED","Uploaded bank transfer seller payout receipt",{payoutId:id,sellerId:row.sellerId,amount:row.sellerPayoutAmount??null});return reply(await transferPayoutDetails(updated),200,origin);
   }
   const adminTransferReceiptView=path.match(/^\/admin\/transfer-payouts\/([^/]+)\/receipt$/);
   if(adminTransferReceiptView && method==="GET") {
@@ -1862,8 +1862,8 @@ async function dispatch(req: Request, origin: string | null) {
     const {data:row,error}=await db.from("TransferPayout").select("*").eq("id",id).eq("sellerId",auth.user.id).maybeSingle();
     if(error)throw error;if(!row)fail("Transfer payout not found.",404);
     if(row.status!=="awaiting_seller_confirmation")fail("There is no Bank Transfer payout awaiting your confirmation.",409);
-    const now=new Date().toISOString(),{data:updated,error:updateError}=await db.from("TransferPayout").update({status:"completed",sellerAcceptedAt:now,updatedAt:now}).eq("id",id).select("*").single();
-    if(updateError)throw updateError;await recordUserActivity(auth.user.id,"TRANSFER_PAYOUT_ACCEPTED","Accepted bank transfer seller payout",{payoutId:id,amount:row.sellerPayoutAmount??null});return reply(await transferPayoutDetails(updated),200,origin);
+    const now=new Date().toISOString(),{data:updated,error:updateError}=await db.from("TransferPayout").update({status:"completed",sellerAcceptedAt:now,updatedAt:now}).eq("id",id).eq("sellerId",auth.user.id).eq("status","awaiting_seller_confirmation").select("*").maybeSingle();
+    if(updateError)throw updateError;if(!updated)fail("Transfer payout status changed. Refresh before confirming receipt.",409);await recordUserActivity(auth.user.id,"TRANSFER_PAYOUT_ACCEPTED","Accepted bank transfer seller payout",{payoutId:id,amount:row.sellerPayoutAmount??null});return reply(await transferPayoutDetails(updated),200,origin);
   }
 
   // Order read endpoints. Sensitive fields are filtered per role.
