@@ -29,7 +29,6 @@ import {
 } from 'lucide-react';
 import { User, Product, Order, OrderStatus, BuyerReport, SellerFulfillment } from '../types';
 import { marketplaceApi } from '../utils/marketplaceApi';
-import { SUPABASE_PUBLIC_KEY } from '../utils/apiConfig';
 import { UserAvatar } from './UserAvatar';
 import { CODSettlementPanel } from './CODSettlementPanel';
 import { TransferPayoutPanel } from './TransferPayoutPanel';
@@ -97,48 +96,16 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
   const handleProductGalleryUpload = async (file?: File, setAsMain = true) => {
     if (!file) return;
     setProductImageUploadError('');
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      setProductImageUploadError('Please choose a JPG, PNG or WebP image.');
-      return;
-    }
-    if (!setAsMain && prodGalleryImages.length >= 4) {
-      setProductImageUploadError('You can add up to 4 sample/design photos for one product.');
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      setProductImageUploadError('Image must be 5MB or smaller.');
-      return;
-    }
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) { setProductImageUploadError('Please choose a JPG, PNG or WebP image.'); return; }
+    if (!setAsMain && prodGalleryImages.length >= 4) { setProductImageUploadError('You can add up to 4 sample/design photos for one product.'); return; }
+    if (file.size > 5 * 1024 * 1024) { setProductImageUploadError('Image must be 5MB or smaller.'); return; }
     setIsUploadingProductImage(true);
     try {
-      const extension = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-      const fileName = `${crypto.randomUUID()}.${extension}`;
-      const response = await fetch(`https://efirbpzfimzmpchsovbz.supabase.co/storage/v1/object/product-images/${fileName}`, {
-        method: 'POST',
-        headers: {
-          apikey: SUPABASE_PUBLIC_KEY,
-          Authorization: `Bearer ${SUPABASE_PUBLIC_KEY}`,
-          'Content-Type': file.type,
-          'x-upsert': 'false',
-        },
-        body: file,
-      });
-      if (!response.ok) {
-        const detail = await response.json().catch(() => ({}));
-        throw new Error(detail.message || detail.error || `Upload failed (${response.status}).`);
-      }
-      const uploadedUrl = `https://efirbpzfimzmpchsovbz.supabase.co/storage/v1/object/public/product-images/${fileName}`;
-      if (setAsMain) {
-        setProdImage(uploadedUrl);
-        setProdGalleryImages((current) => current.filter((image) => image !== uploadedUrl));
-      } else {
-        setProdGalleryImages((current) => current.includes(uploadedUrl) ? current : [...current, uploadedUrl]);
-      }
-    } catch (error) {
-      setProductImageUploadError(error instanceof Error ? error.message : 'Could not upload image. Please try again.');
-    } finally {
-      setIsUploadingProductImage(false);
-    }
+      const { url: uploadedUrl } = await marketplaceApi.media.upload('product-image', file);
+      if (setAsMain) { setProdImage(uploadedUrl); setProdGalleryImages((current) => current.filter((image) => image !== uploadedUrl)); }
+      else setProdGalleryImages((current) => current.includes(uploadedUrl) ? current : [...current, uploadedUrl]);
+    } catch (error) { setProductImageUploadError(error instanceof Error ? error.message : 'Could not upload image. Please try again.'); }
+    finally { setIsUploadingProductImage(false); }
   };
 
   const [prodDescription, setProdDescription] = useState('');

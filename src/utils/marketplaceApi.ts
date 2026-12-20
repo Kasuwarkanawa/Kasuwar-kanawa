@@ -48,6 +48,12 @@ export const marketplaceApi = {
       return request<Product[]>(`/products${suffix ? `?${suffix}` : ''}`);
     },
   },
+  media: {
+    upload: async (kind: 'product-image' | 'category-image' | 'content-image', file: File) => {
+      if (!(file instanceof Blob)) throw new Error('A valid image file is required.');
+      return request<{ url: string }>(`/media/${kind}`, { method: 'POST', headers: { 'Content-Type': file.type }, body: file });
+    },
+  },
   categories: {
     list: () => request<Category[]>('/categories'),
   },

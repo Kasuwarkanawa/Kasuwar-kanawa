@@ -73,6 +73,29 @@ function clearSessionCookie() {
 async function bodyJson(req: Request) {
   try { return await req.json(); } catch { return fail("A valid JSON request body is required.", 400); }
 }
+async function readBodyLimited(req: Request, maxBytes: number) {
+  const reader = req.body?.getReader();
+  if (!reader) fail("An image file is required.", 400);
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      fail("Image must be 5MB or smaller.", 413);
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return bytes;
+}
 function safeUser(user: Record<string, any>) {
   const { passwordHash: _secret, role, status, ...safe } = user;
   return { ...safe, status: String(status).toLowerCase(), accountType: role === "BUYER" ? "buyer" : role === "SELLER" ? "seller" : role === "LOGISTICS" ? "logistics" : "admin" };
@@ -455,6 +478,36 @@ async function dispatch(req: Request, origin: string | null) {
     if(readError) throw readError; return reply({success:true,id:existing.id},201,origin);
   }
 
+
+  // Phase 16: authenticated image uploads through the Edge API.
+  const mediaUploadMatch=path.match(/^\/media\/(product-image|category-image|content-image)$/);
+  if(mediaUploadMatch && method==="POST") {
+    const kind=mediaUploadMatch[1];
+    const roles=kind==="product-image"?["SELLER","SUPER_ADMIN"]:["SUPER_ADMIN"];
+    const auth=await requireRole(req,roles);
+    const bucket="media:"+await sha256(auth.user.id+":"+kind);
+    const {data:uploadAllowed,error:rateLimitError}=await db.rpc("edge_consume_rate_limit",{p_bucket:bucket,p_limit:30,p_window_seconds:900});
+    if(rateLimitError)throw rateLimitError;
+    if(!uploadAllowed)fail("Too many image uploads. Try again in 15 minutes.",429);
+    const declaredLength=Number(req.headers.get("content-length")??0);
+    if(Number.isFinite(declaredLength) && declaredLength>5*1024*1024)fail("Image must be 5MB or smaller.",413);
+    const contentType=(req.headers.get("content-type")??"").split(";")[0].trim().toLowerCase();
+    const allowed=["image/jpeg","image/png","image/webp"];
+    if(!allowed.includes(contentType))fail("Upload a JPG, PNG or WebP image.",415);
+    const bytes=await readBodyLimited(req,5*1024*1024);
+    if(bytes.length<12)fail("Image must be between 12 bytes and 5MB.",413);
+    const starts=(signature:number[])=>signature.every((value,index)=>bytes[index]===value);
+    const valid=contentType==="image/jpeg"?starts([255,216,255]):contentType==="image/png"?starts([137,80,78,71,13,10,26,10]):new TextDecoder().decode(bytes.slice(0,4))==="RIFF" && new TextDecoder().decode(bytes.slice(8,12))==="WEBP";
+    if(!valid)fail("File content does not match its selected image type.",400);
+    const extension=contentType==="image/jpeg"?"jpg":contentType==="image/png"?"png":"webp";
+    const folder=kind==="product-image"?"products":kind==="category-image"?"categories":"content";
+    const objectPath=folder+"/"+auth.user.id+"/"+crypto.randomUUID()+"."+extension;
+    const {error:uploadError}=await db.storage.from("product-images").upload(objectPath,bytes,{contentType,upsert:false});
+    if(uploadError)throw uploadError;
+    const {data:publicData}=db.storage.from("product-images").getPublicUrl(objectPath);
+    await recordUserActivity(auth.user.id,"IMAGE_UPLOADED","Uploaded marketplace image",{kind,objectPath,contentType,sizeBytes:bytes.length});
+    return reply({url:publicData.publicUrl},201,origin);
+  }
 
   // Seller catalog management. Every changed product returns to Admin approval.
   if(path==="/seller/products" && method==="GET") {
