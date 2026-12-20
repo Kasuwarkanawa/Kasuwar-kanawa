@@ -31,7 +31,7 @@ export interface SpecialOfferCampaign {
   adminNotes?: string | null; createdAt: string; updatedAt: string;
 }
 export type SellerProductInput = Pick<Product, 'name' | 'category' | 'price' | 'image'> &
-  Partial<Pick<Product, 'originalPrice' | 'discountPercentage' | 'images' | 'colors' | 'sizes' | 'variations' | 'badge' | 'stockQuantity' | 'isFlashSale' | 'isPopular' | 'isNew' | 'isSpecialOffer' | 'description'>>;
+  Partial<Pick<Product, 'originalPrice' | 'discountPercentage' | 'images' | 'colors' | 'sizes' | 'variations' | 'badge' | 'stockQuantity' | 'description'>>;
 
 export const marketplaceApi = {
   catalog: {
