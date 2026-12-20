@@ -462,6 +462,12 @@ async function dispatch(req: Request, origin: string | null) {
     const kind=mediaUploadMatch[1];
     const roles=kind==="product-image"?["SELLER","SUPER_ADMIN"]:["SUPER_ADMIN"];
     const auth=await requireRole(req,roles);
+    const bucket="media:"+await sha256(auth.user.id+":"+kind);
+    const {data:uploadAllowed,error:rateLimitError}=await db.rpc("edge_consume_rate_limit",{p_bucket:bucket,p_limit:30,p_window_seconds:900});
+    if(rateLimitError)throw rateLimitError;
+    if(!uploadAllowed)fail("Too many image uploads. Try again in 15 minutes.",429);
+    const declaredLength=Number(req.headers.get("content-length")??0);
+    if(Number.isFinite(declaredLength) && declaredLength>5*1024*1024)fail("Image must be 5MB or smaller.",413);
     const contentType=(req.headers.get("content-type")??"").split(";")[0].trim().toLowerCase();
     const allowed=["image/jpeg","image/png","image/webp"];
     if(!allowed.includes(contentType))fail("Upload a JPG, PNG or WebP image.",415);
