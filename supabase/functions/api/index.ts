@@ -457,7 +457,7 @@ async function dispatch(req: Request, origin: string | null) {
 
 
   // Phase 16: authenticated image uploads through the Edge API.
-  const mediaUploadMatch=path.match(/^\\/media\\/(product-image|category-image|content-image)$/);
+  const mediaUploadMatch=path.match(/^\/media\/(product-image|category-image|content-image)$/);
   if(mediaUploadMatch && method==="POST") {
     const kind=mediaUploadMatch[1];
     const roles=kind==="product-image"?["SELLER","SUPER_ADMIN"]:["SUPER_ADMIN"];
