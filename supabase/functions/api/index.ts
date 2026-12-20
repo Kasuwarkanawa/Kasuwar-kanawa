@@ -604,16 +604,18 @@ async function dispatch(req: Request, origin: string | null) {
       db.from("MarketplacePayoutSettings").select("bankName,accountName,accountNumber").eq("id","default").maybeSingle()
     ]);
     if(planError)throw planError;if(subError)throw subError;if(notificationError)throw notificationError;if(paymentAccountError)throw paymentAccountError;
-    const current=(rows??[]).find((row:any)=>["active","grace","pending_payment","pending_approval"].includes(row.status))??null;
+    const current=(rows??[]).find((row:any)=>["active","grace","pending_payment","pending_approval"].includes(row.status))??(rows??[])[0]??null;
     if(current?.status==="active" && current.expiresAt) {
       const days=Math.ceil((new Date(current.expiresAt).getTime()-Date.now())/86400000);
-      for(const threshold of [7,3,1]) if(days<=threshold && days>=0) await notifySubscriptionSeller(auth.user.id,"subscription_expiry","Subscription ending soon",`WARNING: Your seller subscription expires in ${days} day(s). If you do not renew, it will enter a 7-day grace period. If payment is not approved before that grace period ends, your seller selling access will be suspended and all listings hidden from buyers. Your saved products and account data will not be deleted.`,`subscription:${current.id}:expiry:${threshold}`,{subscriptionId:current.id,expiresAt:current.expiresAt});
+      const currentPlan=Array.isArray(current.plan)?current.plan[0]:current.plan;
+      const graceDays=Number(currentPlan?.graceDays??7);
+      for(const threshold of [7,3,1]) if(days<=threshold && days>=0) await notifySubscriptionSeller(auth.user.id,"subscription_expiry","Subscription ending soon",`WARNING: Your seller subscription expires in ${days} day(s). If you do not renew, it will enter a ${graceDays}-day grace period. If payment is not approved before that grace period ends, your seller selling access will be suspended and all listings hidden from buyers. Your saved products and account data will not be deleted.`,`subscription:${current.id}:expiry:${threshold}`,{subscriptionId:current.id,expiresAt:current.expiresAt,graceDays});
     }
     return reply({plans:plans??[],subscription:current,subscriptions:rows??[],notifications:notifications??[],paymentAccount:paymentAccount??null},200,origin);
   }
   if(path==="/seller/subscription" && method==="POST") {
     const auth=await requireRole(req,["SELLER"]);
-    const b=z.object({planId:z.string().min(1).max(120),paymentMethod:z.enum(["bank_transfer","paystack"]),paymentReference:z.string().trim().max(160).optional()}).strict().parse(await bodyJson(req));
+    const b=z.object({planId:z.string().min(1).max(120),paymentMethod:z.enum(["bank_transfer"]),paymentReference:z.string().trim().max(160).optional()}).strict().parse(await bodyJson(req));
     const {data:plan,error:planError}=await db.from("SellerSubscriptionPlan").select("*").eq("id",b.planId).eq("isActive",true).maybeSingle();
     if(planError)throw planError;if(!plan)fail("This subscription plan is not available.",404);
     const {data:existing,error:existingError}=await db.from("SellerSubscription").select("id,status").eq("sellerId",auth.user.id).in("status",["pending_payment","pending_approval"]).limit(1).maybeSingle();
@@ -623,6 +625,7 @@ async function dispatch(req: Request, origin: string | null) {
       id:crypto.randomUUID(),sellerId:auth.user.id,planId:plan.id,status:"pending_payment",amountPaid:plan.price,
       paymentMethod:b.paymentMethod,paymentReference:b.paymentReference??null,createdAt:now,updatedAt:now
     }).select("*,plan:SellerSubscriptionPlan(*)").single();
+    if(error?.code==="23505")fail("A subscription request is already awaiting payment or approval.",409);
     if(error)throw error;
     await recordUserActivity(auth.user.id,"SUBSCRIPTION_REQUESTED","Requested seller subscription",{subscriptionId:data.id,planId:plan.id,amount:plan.price,paymentMethod:b.paymentMethod});
     await notifySubscriptionSeller(auth.user.id,"subscription_request","Subscription request created","Your subscription request was created. Submit payment proof and wait for Admin approval.",`subscription:${data.id}:created`,{subscriptionId:data.id});
@@ -642,8 +645,8 @@ async function dispatch(req: Request, origin: string | null) {
     const objectPath=`subscriptions/${auth.user.id}/${id}-${crypto.randomUUID()}.${extension}`;
     const {error:uploadError}=await db.storage.from("payment-receipts").upload(objectPath,bytes,{contentType,upsert:false});
     if(uploadError)throw uploadError;
-    const {data,error}=await db.from("SellerSubscription").update({paymentReceiptPath:objectPath,status:"pending_approval",updatedAt:new Date().toISOString()}).eq("id",id).select("id,status,paymentReceiptPath,updatedAt").single();
-    if(error){await db.storage.from("payment-receipts").remove([objectPath]);throw error;}
+    const {data,error}=await db.from("SellerSubscription").update({paymentReceiptPath:objectPath,status:"pending_approval",updatedAt:new Date().toISOString()}).eq("id",id).in("status",["pending_payment","pending_approval"]).select("id,status,paymentReceiptPath,updatedAt").maybeSingle();
+    if(error || !data){await db.storage.from("payment-receipts").remove([objectPath]);if(error)throw error;fail("Subscription status changed while the receipt was uploading. Refresh and try again.",409);}
     await recordUserActivity(auth.user.id,"SUBSCRIPTION_RECEIPT_UPLOADED","Uploaded seller subscription payment proof",{subscriptionId:id});
     return reply(data,200,origin);
   }
@@ -675,22 +678,14 @@ async function dispatch(req: Request, origin: string | null) {
   if(adminSubRenewMatch && method==="POST") {
     const admin=await requireRole(req,["SUPER_ADMIN"]);
     const id=decodeURIComponent(adminSubRenewMatch[1]);
-    const {data:sub,error:subError}=await db.from("SellerSubscription").select("*,plan:SellerSubscriptionPlan(*)").eq("id",id).maybeSingle();
-    if(subError)throw subError;if(!sub)fail("Subscription record not found.",404);
-    const joinedPlan=Array.isArray(sub.plan)?sub.plan[0]:sub.plan;
-    if(!joinedPlan || !Number(joinedPlan.durationDays))fail("A valid subscription plan is required before renewal.",409);
-    if(!["active","grace","expired"].includes(sub.status))fail("Only active, grace or expired subscriptions can be renewed.",409);
-    const now=new Date(),nowIso=now.toISOString();
-    const currentExpiry=sub.expiresAt?new Date(sub.expiresAt):now;
-    const renewalStart=currentExpiry>now?currentExpiry:now;
-    const expiresAt=new Date(renewalStart.getTime()+Number(joinedPlan.durationDays)*86400000).toISOString();
-    const {error:cancelError}=await db.from("SellerSubscription").update({status:"cancelled",updatedAt:nowIso}).eq("sellerId",sub.sellerId).in("status",["active","grace"]).neq("id",id);
-    if(cancelError)throw cancelError;
-    const {data,error}=await db.from("SellerSubscription").update({status:"active",startsAt:renewalStart.toISOString(),expiresAt,graceEndsAt:null,approvedBy:admin.user.id,approvedAt:nowIso,updatedAt:nowIso}).eq("id",id).select("*,plan:SellerSubscriptionPlan(*),seller:User!SellerSubscription_sellerId_fkey(id,fullName,businessName,email,phone)").single();
-    if(error)throw error;
-    await recordUserActivity(sub.sellerId,"SUBSCRIPTION_RENEWED","Super Admin manually renewed seller subscription",{subscriptionId:id,renewedBy:admin.user.id,expiresAt,durationDays:Number(joinedPlan.durationDays)});
-    await notifySubscriptionSeller(sub.sellerId,"subscription_renewed","Subscription renewed",`Your seller subscription has been renewed. Your new expiry date is ${new Date(expiresAt).toLocaleDateString("en-NG")}.`,`subscription:${id}:renewed:${expiresAt}`,{subscriptionId:id,expiresAt,durationDays:Number(joinedPlan.durationDays)});
-    return reply(data,200,origin);
+    const {data,error}=await db.rpc("activate_seller_subscription",{p_subscription_id:id,p_admin_id:admin.user.id,p_mode:"renew"});
+    if(error){if(["P0001","P0002","23505"].includes(error.code))fail(error.message,409);throw error;}
+    if(!data)fail("Subscription could not be renewed. Refresh and try again.",409);
+    const updated=data as any,joinedPlan=updated.plan;
+    const durationDays=Number(joinedPlan?.durationDays??30);
+    await recordUserActivity(updated.sellerId,"SUBSCRIPTION_RENEWED","Super Admin manually renewed seller subscription",{subscriptionId:id,renewedBy:admin.user.id,expiresAt:updated.expiresAt,durationDays});
+    await notifySubscriptionSeller(updated.sellerId,"subscription_renewed","Subscription renewed",`Your seller subscription has been renewed. Your new expiry date is ${new Date(updated.expiresAt).toLocaleDateString("en-NG")}.`,`subscription:${id}:renewed:${updated.expiresAt}`,{subscriptionId:id,expiresAt:updated.expiresAt,durationDays});
+    return reply(updated,200,origin);
   }
   const adminSubReceiptMatch=path.match(/^\/admin\/subscriptions\/([^/]+)\/receipt$/);
   if(adminSubReceiptMatch && method==="GET") {
@@ -706,26 +701,19 @@ async function dispatch(req: Request, origin: string | null) {
     const admin=await requireRole(req,["SUPER_ADMIN"]);
     const b=z.object({decision:z.enum(["approve","reject"]),adminNotes:z.string().trim().max(1000).optional()}).strict().parse(await bodyJson(req));
     const id=decodeURIComponent(adminSubDecisionMatch[1]);
-    const {data:sub,error:subError}=await db.from("SellerSubscription").select("*,plan:SellerSubscriptionPlan(*)").eq("id",id).maybeSingle();
-    if(subError)throw subError;if(!sub)fail("Subscription request not found.",404);
-    if(!["pending_payment","pending_approval"].includes(sub.status))fail("Only pending subscription requests can be decided.",409);
-    const now=new Date(),nowIso=now.toISOString();
     if(b.decision==="approve") {
-      const {error:cancelError}=await db.from("SellerSubscription").update({status:"cancelled",updatedAt:nowIso}).eq("sellerId",sub.sellerId).in("status",["active","grace"]);
-      if(cancelError)throw cancelError;
-      const joinedPlan=Array.isArray(sub.plan)?sub.plan[0]:sub.plan;
-      if(!joinedPlan) fail("Subscription plan could not be loaded.",500);
-      const expiresAt=new Date(now.getTime()+Number(joinedPlan.durationDays)*86400000).toISOString();
-      const {data,error}=await db.from("SellerSubscription").update({status:"active",startsAt:nowIso,expiresAt,graceEndsAt:null,approvedBy:admin.user.id,approvedAt:nowIso,updatedAt:nowIso}).eq("id",id).select("*,plan:SellerSubscriptionPlan(*)").single();
-      if(error)throw error;
-      await recordUserActivity(sub.sellerId,"SUBSCRIPTION_APPROVED","Super Admin approved seller subscription",{subscriptionId:id,approvedBy:admin.user.id,expiresAt});
-      await notifySubscriptionSeller(sub.sellerId,"subscription_approved","Subscription approved","Your seller subscription is active. You can continue selling on Kasuwar Kanawa.",`subscription:${id}:approved`,{subscriptionId:id,expiresAt});
-      return reply(data,200,origin);
+      const {data,error}=await db.rpc("activate_seller_subscription",{p_subscription_id:id,p_admin_id:admin.user.id,p_mode:"approve"});
+      if(error){if(["P0001","P0002","23505"].includes(error.code))fail(error.message,409);throw error;}
+      if(!data)fail("Subscription request changed before approval. Refresh and try again.",409);
+      const updated=data as any;
+      await recordUserActivity(updated.sellerId,"SUBSCRIPTION_APPROVED","Super Admin approved seller subscription",{subscriptionId:id,approvedBy:admin.user.id,expiresAt:updated.expiresAt});
+      await notifySubscriptionSeller(updated.sellerId,"subscription_approved","Subscription approved","Your seller subscription is active. You can continue selling on Kasuwar Kanawa.",`subscription:${id}:approved`,{subscriptionId:id,expiresAt:updated.expiresAt});
+      return reply(updated,200,origin);
     }
-    const {data,error}=await db.from("SellerSubscription").update({status:"rejected",updatedAt:nowIso}).eq("id",id).select("*,plan:SellerSubscriptionPlan(*)").single();
-    if(error)throw error;
-    await recordUserActivity(sub.sellerId,"SUBSCRIPTION_REJECTED","Super Admin rejected seller subscription",{subscriptionId:id,rejectedBy:admin.user.id,notes:b.adminNotes??""});
-    await notifySubscriptionSeller(sub.sellerId,"subscription_rejected","Subscription request declined",b.adminNotes||"Your subscription request was declined. Contact Admin for details.",`subscription:${id}:rejected`,{subscriptionId:id});
+    const {data,error}=await db.from("SellerSubscription").update({status:"rejected",updatedAt:new Date().toISOString()}).eq("id",id).in("status",["pending_payment","pending_approval"]).select("*,plan:SellerSubscriptionPlan(*)").maybeSingle();
+    if(error)throw error;if(!data)fail("Subscription request changed before rejection. Refresh and try again.",409);
+    await recordUserActivity(data.sellerId,"SUBSCRIPTION_REJECTED","Super Admin rejected seller subscription",{subscriptionId:id,rejectedBy:admin.user.id,notes:b.adminNotes??""});
+    await notifySubscriptionSeller(data.sellerId,"subscription_rejected","Subscription request declined",b.adminNotes||"Your subscription request was declined. Contact Admin for details.",`subscription:${id}:rejected`,{subscriptionId:id});
     return reply(data,200,origin);
   }
   if(path==="/notifications/mine" && method==="GET") {
