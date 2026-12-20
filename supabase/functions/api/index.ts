@@ -1632,6 +1632,8 @@ async function dispatch(req: Request, origin: string | null) {
     if(error)throw error;if(!shipment)fail("Shipment not found.",404);
     if(["delivered","cancelled"].includes(shipment.status))fail("This shipment is already closed.",409);
     if(shipment.status==="failed")fail("This failed delivery must be reviewed by Admin before another attempt. Ask Admin to approve a retry.",409);
+    const allowedNextStatuses:Record<string,string[]>={awaiting_pickup:["picked_up","failed"],picked_up:["in_transit","failed"],in_transit:["out_for_delivery","failed"],out_for_delivery:["delivered","failed"]};
+    if(!allowedNextStatuses[shipment.status]?.includes(b.status))fail(`Invalid shipment status transition from ${shipmentStatusLabels[shipment.status]??shipment.status} to ${shipmentStatusLabels[b.status]??b.status}. Follow the delivery sequence or ask Admin to approve a retry.`,409);
     const {data:linkedOrder,error:linkedOrderError}=await db.from("Order").select("id,status").eq("id",shipment.orderId).maybeSingle();
     if(linkedOrderError)throw linkedOrderError;
     if(!linkedOrder)fail("Linked order not found.",404);
