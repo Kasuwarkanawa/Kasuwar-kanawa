@@ -493,7 +493,7 @@ async function dispatch(req: Request, origin: string | null) {
       colors:z.array(z.string().max(80)).max(50).optional(),sizes:z.array(z.string().max(80)).max(50).optional(),
       variations:z.array(z.object({name:z.string().trim().min(1).max(120),options:z.array(z.string().trim().min(1).max(120)).max(50)}).strict()).max(100).optional(),
       badge:z.string().max(80).nullable().optional(),stockQuantity:z.number().int().min(0).max(100000).default(0),
-      isFlashSale:z.boolean().optional(),isPopular:z.boolean().optional(),isNew:z.boolean().optional(),isSpecialOffer:z.boolean().optional(),description:z.string().max(10000).optional(),
+      description:z.string().max(10000).optional(),
     }).strict().parse(await bodyJson(req));
     const now=new Date().toISOString();
     const {data:category}=await db.from("Category").select("id").eq("name",s.category).maybeSingle();
