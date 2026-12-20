@@ -511,7 +511,7 @@ async function dispatch(req: Request, origin: string | null) {
     const {data:existing}=await db.from("Product").select("id").eq("id",id).eq("sellerId",auth.user.id).maybeSingle();
     if(!existing) fail("Product not found.",404);
     update.approvalStatus="PENDING_APPROVAL"; update.updatedAt=new Date().toISOString();
-    const {data,error}=await db.from("Product").update(update).eq("id",id).select("*").single(); if(error) throw error;
+    const {data,error}=await db.from("Product").update(update).eq("id",id).eq("sellerId",auth.user.id).select("*").single(); if(error) throw error;
     return reply(serializeProduct(data),200,origin);
   }
   if(sellerProductMatch && method==="DELETE") {
